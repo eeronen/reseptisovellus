@@ -1,0 +1,42 @@
+@import './color-themes/blue.scss';
+
+$dark-text-color: #1D3557;
+
+//navbar-colors
+$navbar-item-color:         $color-primary-0;
+$navbar-hover-color:        $color-primary-3;
+$navbar-background-color:   $color-primary-1;
+
+//recipelist colors
+$recipelist-background-color:       $color-secondary-1-1;
+$recipelist-hover-background-color: $color-secondary-1-2;
+$recipelist-text-color:             $color-primary-4;
+
+//categorylist colors
+$category-background-color:       $color-secondary-2-1;
+$category-hover-background-color: $color-secondary-2-2;
+$category-text-color:             $color-primary-4;
+
+//Recipedetail colors
+$ingredient-quantity-color:         $color-primary-4;
+$portionchanger-background-color:   $color-primary-3;
+$portionchanger-text-color:         $color-primary-0;
+$description-background-color:      $color-secondary-1-1;
+
+//Edit recipes colors
+$edit-recipes-background-color:             $color-secondary-2-1;
+$edit-recipes-selected-background-color:    $color-secondary-2-2;
+$edit-recipes-text-color:                   $color-primary-4;
+
+//recipeform colors
+$invalid-value-background-color:        $color-secondary-2-1;
+$invalid-value-border-color:            red;
+
+//modal window
+$modal-header-background-color:     $color-primary-1;
+$modal-text-background-color:       white;
+$modal-footer-background-color:     $color-primary-2;
+
+$modal-header-text-color:     $color-primary-0;
+$modal-text-text-color:       black;
+$modal-footer-text-color:     $color-primary-0;

@@ -1,0 +1,27 @@
+@import './colors';
+@import './common';
+
+nav {
+    a {
+        padding: 5px 10px;
+        text-decoration: none;
+        display: inline-block;
+        background-color: $navbar-item-color;
+        color: $dark-text-color;
+        border-radius: 4px;
+        margin: 0.3em;
+    }
+    a:visited, a:link {
+        color: $dark-text-color;
+    }
+    a:hover {
+        color: $dark-text-color;
+        background-color: $navbar-hover-color;
+    }
+}
+
+.navigation-bar{
+    background-color: $navbar-background-color;
+    padding: 0.7em;
+}
+  

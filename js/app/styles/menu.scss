@@ -24,4 +24,15 @@ nav {
     background-color: $navbar-background-color;
     padding: 0.7em;
 }
-  
+
+h1 {
+    font-size: 1.2em;
+    color: $dark-text-color;
+    margin-bottom: 0;
+}
+
+h2 {
+    font-size: 2em;
+    margin-top: 0;
+    padding-top: 0;
+}

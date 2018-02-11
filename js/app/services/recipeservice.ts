@@ -13,10 +13,23 @@ export default class recipeservice {
     constructor() {
         this.serverUrl = environment.apiUrl;
     }
+    
+    getRecipes(): Promise<Recipe[]> {
+        return $.ajax({
+            url: this.serverUrl + '/getRecipes',
+            dataType: 'json'
+        });
+    }
 
-    getRecipes(): Promise<Recipe> {
-        return $.get(this.serverUrl + '/getRecipes', response => {
-            return response.json() as Recipe[];
+    getCategories(): Promise<String[]> {
+        return this.getRecipes().then(recipes => {
+            let categories = ['Kaikki']
+            for (let i = 0; i < recipes.length; i++) {
+                if (categories.indexOf(recipes[i].category) === -1) {
+                    categories.push(recipes[i].category);
+                }
+            }
+            return categories
         });
     }
 }

@@ -32,4 +32,19 @@ export default class recipeservice {
             return categories
         });
     }
+
+    getRecipesWithCategory(category: string): Promise<Recipe[]> {
+        return this.getRecipes().then(recipes => {
+            if(category === "Kaikki") {
+                return recipes;
+            }
+            let wantedRecipes = [];
+            for(let i = 0; i < recipes.length; i++) {
+                if(recipes[i].category === category) {
+                    wantedRecipes.push(recipes[i]);
+                }
+            }
+            return wantedRecipes;
+        });
+    }
 }

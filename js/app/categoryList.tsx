@@ -18,9 +18,12 @@ export class CategoryList extends React.Component<{}, { categories: JSX.Element[
     updateCategories() {
         this.recipeService.getCategories().then( categories => {
             this.setState({
-                categories: categories.map((category, i) => 
-                    <li className="category-item" key={i}>{category}</li>
-                )
+                categories: categories.map((category, i) => {
+                    const link = '#/reseptit/' + category;
+                    return (<li className="category-item" key={i}>
+                        <a href={link} >{category}</a>
+                    </li>)
+                })
             })
         });
     }

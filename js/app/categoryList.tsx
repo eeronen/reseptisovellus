@@ -1,5 +1,5 @@
 import React from 'react';
-import RecipeService from './services/recipeservice';
+import { RecipeService } from './services/recipeservice';
 import { Link } from "react-router-dom";
 
 export class CategoryList extends React.Component<{}, { categories: JSX.Element[] }> {

@@ -3,6 +3,7 @@ import { HashRouter, Route, Link } from "react-router-dom";
 import { Menu } from './menu';
 import { CategoryList } from "./categoryList";
 import { RecipeList } from "./recipeList";
+import { RecipeView } from "./recipeView";
 
 export class App extends React.Component {
     render() {
@@ -12,6 +13,7 @@ export class App extends React.Component {
                 <div>
                     <Route exact path="/" component={CategoryList} />
                     <Route path="/reseptit/:category" component={recipeListComponent} />
+                    <Route path="/resepti/:recipeName" component={recipeViewComponent} />
                 </div>
             </HashRouter>
         </div>
@@ -21,4 +23,8 @@ export class App extends React.Component {
 
 const recipeListComponent = ({match}) => {
     return <RecipeList category={match.params.category} />
+}
+
+const recipeViewComponent = ({match}) => {
+    return <RecipeView recipeName={match.params.recipeName} />
 }

@@ -1,5 +1,5 @@
 import React from 'react';
-import RecipeService from './services/recipeservice';
+import { RecipeService } from './services/recipeservice';
 import { Link } from "react-router-dom";
 
 export class RecipeList extends React.Component<{ category: string }, { recipes: JSX.Element[] }> {
@@ -23,7 +23,7 @@ export class RecipeList extends React.Component<{ category: string }, { recipes:
             this.setState({
                 recipes: recipes.map((recipe, i) => 
                     <li className="recipelist-item" key={i}>
-                        <Link to={"/reseptit/" + recipe.name}>{recipe.name}</Link>
+                        <Link to={"/resepti/" + recipe.name}>{recipe.name}</Link>
                     </li>
                 )
             })
@@ -31,6 +31,6 @@ export class RecipeList extends React.Component<{ category: string }, { recipes:
     }
 
     render() {
-        return <ul className="recipelist-list">{this.state.recipes}</ul>
+        return <ul className="recipe-list">{this.state.recipes}</ul>
     }
 }

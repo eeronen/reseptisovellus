@@ -1,0 +1,33 @@
+@import 'colors';
+@import 'common';
+
+h4 {
+  position: relative;
+}
+.recipe-list {
+  margin: 0 0 2em 0;
+  list-style-type: none;
+  padding: 0;
+  width: 15em;
+
+  li {
+    cursor: pointer;
+    position: relative;
+    left: 0;
+    background-color: $category-background-color;
+    color: $category-text-color;
+    margin: .5em;
+    padding: .3em;
+    height: 2em;
+    border-radius: 0.2em;
+  }
+  li:hover {
+    color: $category-text-color;
+    background-color: $category-hover-background-color;
+    left: .1em;
+  }
+  .text {
+    position: relative;
+    top: -3px;
+  }
+}

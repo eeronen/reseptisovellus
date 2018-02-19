@@ -7,7 +7,7 @@ import { Recipe } from '../recipe';
 import { environment } from '../../environments/environment'
 import * as $ from 'jquery';
 
-export default class recipeservice {
+export class RecipeService {
     private serverUrl: string;
 
     constructor() {
@@ -46,5 +46,10 @@ export default class recipeservice {
             }
             return wantedRecipes;
         });
+    }
+
+    async getRecipe(name) {
+         const recipes = await this.getRecipes();
+         return recipes.find(recipe => recipe.name === name);
     }
 }

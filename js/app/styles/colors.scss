@@ -8,14 +8,14 @@ $navbar-hover-color:        $color-primary-3;
 $navbar-background-color:   $color-primary-1;
 
 //recipelist colors
-$recipelist-background-color:       $color-secondary-1-1;
-$recipelist-hover-background-color: $color-secondary-1-2;
+$recipelist-background-color:       $color-primary-1;
 $recipelist-text-color:             $color-primary-4;
+$recipelist-active-color:           $color-primary-2;
 
 //categorylist colors
 $category-background-color:       $color-secondary-2-1;
-$category-hover-background-color: $color-secondary-2-2;
-$category-text-color:             $color-primary-4;
+$category-text-color:             $color-secondary-2-0;
+$category-active-color:           $color-secondary-2-2;
 
 //Recipedetail colors
 $ingredient-quantity-color:         $color-primary-4;

@@ -1,8 +1,9 @@
 import React from 'react';
 import { RecipeService } from './services/recipeservice';
 import { Link } from "react-router-dom";
+import { LoadingSpinner } from "./commonComponents/loadSpinner";
 
-export class CategoryList extends React.Component<{}, { categories: JSX.Element[] }> {
+export class CategoryList extends React.Component<{}, { categories: String[] }> {
     private recipeService: RecipeService;
 
     constructor(props) {
@@ -19,16 +20,26 @@ export class CategoryList extends React.Component<{}, { categories: JSX.Element[
     updateCategories() {
         this.recipeService.getCategories().then( categories => {
             this.setState({
-                categories: categories.map((category, i) => 
-                    <li className="category-item" key={i}>
-                        <Link to={'/reseptit/' + category} >{category}</Link>
-                    </li>
-                )
+                categories: categories
             })
         });
     }
 
     render() {
-        return <ul className="category-list">{this.state.categories}</ul>
+        if(this.state.categories.length !== 0) {
+            return <ul className="category-list">
+                <CategoryListItems categories={this.state.categories}/>
+            </ul>
+        } else {
+            return <LoadingSpinner />
+        }
     }
+}
+
+function CategoryListItems(props:{categories: string[]}): any {
+    return props.categories.map((category, i) => 
+        <li className="category-item" key={i}>
+            <Link to={'/reseptit/' + category} className="category-item__link">{category}</Link>
+        </li>
+    );
 }

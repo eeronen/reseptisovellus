@@ -1,0 +1,82 @@
+@import 'colors';
+@import 'common';
+
+li {
+    color: #1D3557;
+}
+.recipe-details__header {
+    font-size: 1.5em;
+    color: $dark-text-color;
+    margin-top: 0.5em;
+    margin-bottom: 1em;
+    font-weight: bold;
+
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.portion-control{
+    &__container {
+        display: flex;
+        align-items: center;
+    }
+
+    &__portions-label {
+        width: 80px;
+        color: $dark-text-color;
+        font-size: 16px;
+        font-weight: normal;
+        display: inline-block;
+    }
+
+    &__change-portions {
+        font-size: 20px;
+        background-color: $portionchanger-background-color;
+        height: 1.5em;
+        width: 1.5em;
+        border-radius: 0.5em;
+        text-align: center;
+        margin: 5px;
+        cursor: pointer;
+    }
+
+    &__portion-number{
+        background-color: transparent;
+        font-weight: bold;
+        cursor: default;
+    }
+}
+
+.ingredientList{
+    margin-top: 30px;
+    list-style-type:none;
+
+    &__ingredient-subtitle {
+        color: $dark-text-color;
+        font-weight: bold;
+        margin-top: 2em;
+        margin-bottom: 0.5em;
+        font-size: 1.2em;
+    }
+
+    &__ingredient-quantity {
+        display: inline-block;
+        width: 90px;
+        margin: .5em 0;
+        color: $ingredient-quantity-color;
+        font-weight: bold;
+    }
+}
+
+.instructionsList {
+    &__instruction {
+        color: black;
+        margin-top: 5px;
+        margin-bottom: 5px;
+    }
+}
+.description{
+    background-color: $description-background-color;
+    padding: 1em;
+    border-radius: 0.5em;
+    margin: 20px 0 10px 0;
+}

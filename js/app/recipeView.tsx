@@ -3,8 +3,15 @@ import { Link } from "react-router-dom";
 import { RecipeService } from "./services/recipeservice";
 import { Recipe, Ingredient } from "./recipe";
 import { LoadingSpinner } from "./commonComponents/loadSpinner";
+import { RoundTo2Decimals } from "./utils/maths";
 
-export class RecipeView extends React.Component<{recipeName: string}, {recipe: Recipe}>  {
+interface RecipeViewState {
+    recipe: Recipe,
+    portions: number,
+    portionMultiplier: number
+}
+
+export class RecipeView extends React.Component<{recipeName: string}, RecipeViewState>  {
     private recipeService: RecipeService;
     private recipeName: string;
 
@@ -13,8 +20,10 @@ export class RecipeView extends React.Component<{recipeName: string}, {recipe: R
         this.recipeName = this.props.recipeName;
         this.recipeService = new RecipeService();
         this.state = {
-            recipe: new Recipe()
-        };
+            recipe: new Recipe(),
+            portions: 0,
+            portionMultiplier: 1
+        };        
 
         this.updateRecipe();
     }
@@ -22,36 +31,64 @@ export class RecipeView extends React.Component<{recipeName: string}, {recipe: R
     async updateRecipe() {
         const recipe = await this.recipeService.getRecipe(this.recipeName);
         this.setState({
-            recipe: recipe
+            recipe: recipe,
+            portions: recipe.portions,
         });
     }
 
     render() {
-        return <div className="recipe-details">
-            <div className="recipe-name-header">{this.recipeName}</div>
-            <IngredientList ingredients={this.state.recipe.ingredients} />
-            <InstructionList instructions={this.state.recipe.instructions} />
+        return <div className="recipe-details__content">
+            <div className="recipe-details__header">{this.recipeName}</div>
+
+            <PortionControl portions={this.state.portions}
+                            updatePortions={this.updatePortions.bind(this)} />
+
+            <ul className="ingredientList">
+                <IngredientList ingredients={this.state.recipe.ingredients}
+                                portionMultiplier={this.state.portionMultiplier} />
+            </ul>
+
+            <ol>
+                <InstructionList instructions={this.state.recipe.instructions} />
+            </ol>
         </div>;
+    }
+
+    updatePortions(newPortions) {
+        if (newPortions > 0) {
+            const newPortionMultiplier = newPortions !== 0 ? newPortions / this.state.recipe.portions : 1
+            this.setState({
+                portions : newPortions,
+                portionMultiplier: newPortionMultiplier
+            });
+        }
     }
 }
 
 function InstructionList(props: {instructions: string[]}): any {
     if(props.instructions) {
         return props.instructions.map((instruction, i) => {
-            return <li key={i}>{instruction}</li>
+            return <li className="instructionsList__instruction" key={i}>{instruction}</li>
         });
     } else {
-        return <LoadingSpinner />
+        return null;
     }
 }
 
-function IngredientList(props: {ingredients: Ingredient[]}): any {
+function IngredientList(props: {ingredients: Ingredient[], portionMultiplier: number}): any {
     if(props.ingredients) {
-        return props.ingredients.map(ingredient => {
+        return props.ingredients.map((ingredient, index) => {
             if (ingredient.subtitle) {
-                return <li key={ingredient.subtitle}>{ingredient.subtitle}</li>
+                return <div className="ingredientList__ingredient-subtitle" key={index}>{ingredient.subtitle}</div>
             } else {
-                return <IngredientLine ingredient={ingredient} key={ingredient.name} />
+                return <li key={index}>
+                        <div className="ingredientList__ingredient-quantity">
+                            {ingredient.quantity !== 0 && 
+                                RoundTo2Decimals(ingredient.quantity * props.portionMultiplier)} {ingredient.unit
+                            }
+                        </div>
+                    {ingredient.name}
+                </li>
             }
         });
     } else {
@@ -59,6 +96,18 @@ function IngredientList(props: {ingredients: Ingredient[]}): any {
     }
 }
 
-function IngredientLine(props: {ingredient: Ingredient}): JSX.Element {
-    return <li>{props.ingredient.quantity} {props.ingredient.unit} {props.ingredient.name}</li>
+function PortionControl(props: {portions: number, updatePortions: Function}): JSX.Element {
+    const handlePlusClick = () => props.updatePortions(props.portions + 1);
+    const handleMinusClick = () => props.updatePortions(props.portions - 1);  
+    
+    if (props.portions !== 0) {
+        return <div className="portion-control__container">
+            <label className="portion-control__portions-label">Annokset</label>
+            <div onClick={handleMinusClick} className="portion-control__change-portions">-</div>
+            <div className="portion-control__change-portions portion-control__portion-number">{props.portions}</div>
+            <div onClick={handlePlusClick} className="portion-control__change-portions">+</div>            
+        </div>
+    } else {
+        return null;
+    }
 }

@@ -1,0 +1,103 @@
+@import 'colors';
+@import 'common';
+
+.ingredient-block{
+    display: flex;
+}
+.instruction-block{
+    display: flex;
+    width: 100%;
+}
+.remove{
+    cursor: pointer;
+    height: 40px;
+    margin: 10px;
+}
+.submitbutton{
+    margin-top: 1em;
+    margin-bottom: 1em;
+
+    background-color: #7CFC00;
+    border: none;
+    border-radius: 6px;
+    text-align: center;
+    padding: 1em;
+    font-weight: bold;
+    &.reset{
+        background-color: #CD5C5C;
+    }
+}
+.movebutton{
+    height: 2em;
+    cursor: pointer;
+    background-color: $color-secondary-1-2;
+    border-radius: 0.6em;
+    margin: 0.1em;
+}
+.movebuttons-container{
+    width: 3em;
+    margin-bottom: 0.2em;
+    margin-top: 0.2em;
+}
+.form-group{
+    width: 100%;
+}
+.recipeform-block{
+    display: block;
+    margin-right: auto;
+    margin-left: auto;
+    width: 100%
+}
+
+.recipeform-header {
+    font-size: 1.5em;
+    color: $dark-text-color;
+    margin-top: 0.5em;
+    margin-bottom: 1em;
+    font-weight: bold;
+}
+
+.recipeform__input{
+    display: block;
+    width: 100%;
+    height: 2.3em;
+    padding: 0.5em 1em;
+    border-radius: 0.3em;
+    border-style: solid;
+    border-width: 1px;
+    border-color: #ccc;
+    background-color: white;
+    &:focus{
+        outline: 0;
+        border-color: $color-primary-0;
+        box-shadow: 0 0 2px 2px $color-primary-2;
+    }
+    &.ng-invalid{
+        background-color: $invalid-value-background-color;
+        border-color: $invalid-value-border-color;
+        &:focus{
+            box-shadow: 0 0 2px 2px $invalid-value-background-color;
+            border-width: 2px;
+        }
+    }
+}
+.recipeform-group{
+    background-color: $color-primary-1;
+    border-radius: 5px;
+    padding: 1em;
+    margin-bottom: 1em;
+}
+.form-add-button{
+    background-color: $color-primary-0;
+    border: none;
+    border-radius: 6px;
+    text-align: center;
+    padding: 0.5em;
+    font-weight: bold;
+}
+.description{
+    height: 5em;
+    resize: vertical;
+    margin-top: 0px;
+    margin-bottom: 0px;
+}

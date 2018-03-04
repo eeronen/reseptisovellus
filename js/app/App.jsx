@@ -4,16 +4,18 @@ import { Menu } from './menu';
 import { CategoryList } from "./categoryList";
 import { RecipeList } from "./recipeList";
 import { RecipeView } from "./recipeView";
+import { RecipeEditing } from "./recipeEditing";
 
 export class App extends React.Component {
     render() {
         return (<div className="main-content">
             <Menu />
             <HashRouter hashType="slash">
-                <div>
+                <div className="content-container">
                     <Route exact path="/" component={CategoryList} />
                     <Route path="/reseptit/:category" component={recipeListComponent} />
                     <Route path="/resepti/:recipeName" component={recipeViewComponent} />
+                    <Route path="/reseptin-muokkaus/:recipeName" component={RecipeEditing} />
                 </div>
             </HashRouter>
         </div>

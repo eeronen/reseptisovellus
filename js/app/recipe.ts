@@ -11,6 +11,16 @@ export class Recipe {
     ingredients: Ingredient[];
     instructions: string[];
     description: string;
+
+    constructor() {
+        this.name = '';
+        this.category = 'Muut';
+        this.portions = 0;
+        this.cookingTime = 0;
+        this.ingredients = [];
+        this.instructions = [];
+        this.description = "";
+    }
 }
   
 export class Ingredient {

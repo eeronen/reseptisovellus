@@ -39,4 +39,8 @@ export class Ingredient {
         }
     }
 }
+
+export function newSubtitle() {
+    return new Ingredient(false)
+}
   

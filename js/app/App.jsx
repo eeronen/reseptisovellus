@@ -4,7 +4,7 @@ import { Menu } from './menu';
 import { CategoryList } from "./categoryList";
 import { RecipeList } from "./recipeList";
 import { RecipeView } from "./recipeView";
-import { RecipeEditing } from "./recipeEditing";
+import { RecipeEditing } from "./recipeEditing/recipeEditing";
 
 export class App extends React.Component {
     render() {

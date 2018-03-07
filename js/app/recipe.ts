@@ -41,6 +41,10 @@ export class Ingredient {
 }
 
 export function newSubtitle() {
-    return new Ingredient(false)
+    return new Ingredient(false);
+}
+
+export function newIngredient() {
+    return new Ingredient(true);
 }
   

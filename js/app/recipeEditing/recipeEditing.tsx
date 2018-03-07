@@ -22,7 +22,7 @@ export class RecipeEditing extends React.Component <{recipeName: string}, Recipe
         }
 
         this.handleInputChange = this.handleInputChange.bind(this);
-        this.addIngredientHandler = this.addIngredientHandler.bind(this);
+        this.addIngredient = this.addIngredient.bind(this);
         this.handleIngredientChange = this.handleIngredientChange.bind(this);
         this.removeIngredient = this.removeIngredient.bind(this);
     }
@@ -41,19 +41,16 @@ export class RecipeEditing extends React.Component <{recipeName: string}, Recipe
         });
     }
 
-    addIngredientHandler(event): void {
-        this.state.ingredients.push(newSubtitle());
+    addIngredient(ingredient): void {
+        this.state.ingredients.push(ingredient);
         this.setState({
             ingredients: this.state.ingredients
         });
     }
 
-    handleIngredientChange(event): void {
-        const target = event.target;
-        const value = target.value;
-        const name = target.name;
-
-        this.state.ingredients[parseInt(name)].subtitle = value;
+    handleIngredientChange(index:number, property:string, newValue:string): void {
+        console.log(newValue)
+        this.state.ingredients[index][property] = newValue;
 
         this.setState({
             ingredients: this.state.ingredients
@@ -75,7 +72,7 @@ export class RecipeEditing extends React.Component <{recipeName: string}, Recipe
                 <BasicInfoForm recipe={this.state} changeHandler={this.handleInputChange} />
                 <IngredientListForm recipe={this.state} 
                                     valueChangeHandler={this.handleIngredientChange} 
-                                    addIngredientHandler={this.addIngredientHandler} 
+                                    addIngredient={this.addIngredient} 
                                     removeIngredient={this.removeIngredient} />
             </div>
         </div>;

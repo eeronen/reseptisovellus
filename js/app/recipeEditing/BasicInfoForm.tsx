@@ -4,7 +4,7 @@ import { Recipe } from "../recipe";
 export function BasicInfoForm(props: {recipe: Recipe, changeHandler: any}) {
     return <div className="recipeform-group recipeform_basic-info">
         <label className="recipeform-block">Reseptin nimi:
-            <input  className="recipeform_input"
+            <input  className="recipeform__input"
                     name="name"
                     value={props.recipe.name}
                     onChange={props.changeHandler} />
@@ -20,7 +20,7 @@ export function BasicInfoForm(props: {recipe: Recipe, changeHandler: any}) {
         </label>
 
         <label className="recipeform-block">Valmistusaika tunteina:
-            <input  className="recipeform_input"
+            <input  className="recipeform__input"
                     name="cookingTime"
                     type="number"
                     value={props.recipe.cookingTime}
@@ -28,7 +28,7 @@ export function BasicInfoForm(props: {recipe: Recipe, changeHandler: any}) {
         </label>
 
         <label className="recipeform-block">Annokset:
-            <input  className="recipeform_input"
+            <input  className="recipeform__input"
                     name="portions"
                     type="number"
                     value={props.recipe.portions}

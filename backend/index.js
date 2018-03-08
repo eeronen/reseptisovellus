@@ -71,7 +71,7 @@ app.post("/check_token", function (req, res) {
     }
 });
 
-app.put("/putRecipe", function (req, res) {
+app.post("/putRecipe", function (req, res) {
     let recipes = require("./assets/recipes.json");
     recipes[recipes.length] = req.body;
     recipes.sort(compareNameAlphabethically);

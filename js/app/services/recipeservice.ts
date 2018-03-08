@@ -52,4 +52,21 @@ export class RecipeService {
          const recipes = await this.getRecipes();
          return recipes.find(recipe => recipe.name === name);
     }
+    
+    putRecipe(data: any): any {
+        const datastring = JSON.stringify(data);
+        console.log(datastring);
+        return $.ajax({
+            type: "post",
+            url: this.serverUrl + '/putRecipe/',
+            data: JSON.stringify(data),
+            contentType: 'application/json'
+        })
+        .catch(this.handleError);
+    }
+
+    private handleError(error: any): Promise<any> {
+        console.error('virhe tapahtui', error);
+        return Promise.reject(error.message || error);
+    }
 }

@@ -35,6 +35,7 @@
     "babel-preset-typescript": "^7.0.0-alpha.19",
     "css-loader": "^0.28.9",
     "eslint": "^4.17.0",
+    "file-loader": "^1.1.11",
     "html-webpack-plugin": "^2.30.1",
     "node-sass": "^4.7.2",
     "sass-loader": "^6.0.6",

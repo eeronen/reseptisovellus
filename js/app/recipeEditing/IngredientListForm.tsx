@@ -1,41 +1,63 @@
 import React from "react";
 import { Recipe, Ingredient, newSubtitle, newIngredient } from "../recipe";
+import deleteIcon from "../../assets/trash-icon.png";
+import { MoveButtons } from "./recipeEditing";
 
 type IngredientListFormProps = {
     recipe: Recipe,
     valueChangeHandler: Function,
     addIngredient: Function,
-    removeIngredient:any
+    removeIngredient:any,
+    moveIngredient: Function
 }
 
 export function IngredientListForm(props:IngredientListFormProps):any {
     return <div className="recipeform-group ingredientlist">
+        <div className="recipeform-group__header">Työvaiheet:</div>
         <IngredientsList ingredients={props.recipe.ingredients}
                          valueChangeHandler={props.valueChangeHandler}
-                         removeIngredient={props.removeIngredient}/>
-        <button onClick={() => props.addIngredient(newSubtitle())}>Lisää alaotsikko</button>
-        <button onClick={() => props.addIngredient(newIngredient())}>Lisää aines</button>
+                         removeIngredient={props.removeIngredient}
+                         moveIngredient={props.moveIngredient}/>
+        <button className="recipeform-add-button"
+                type="button"
+                onClick={() => props.addIngredient(newSubtitle())}>Lisää alaotsikko</button>
+        <button className="recipeform-add-button" 
+                type="button"
+                onClick={() => props.addIngredient(newIngredient())}>Lisää aines</button>
     </div>
 }
 
-function IngredientsList(props:{ingredients:Ingredient[], valueChangeHandler: any, removeIngredient: any}):any {
+type IngredientListProps = {
+    ingredients:Ingredient[],
+    valueChangeHandler: any,
+    removeIngredient: any,
+    moveIngredient: Function
+}
+
+function IngredientsList(props:IngredientListProps):any {
     return props.ingredients.map((ingredient:Ingredient, index:number) => {
         if(ingredient.subtitle) {
             return <div className="ingredient-block" key={index}>
+            <MoveButtons index={index} moveFunction={props.moveIngredient} />
             <div className="recipeform-subtitle-group">
                 <label className="recipeform-block">Alaotsikko:
                         <input className="recipeform__input ingredient-subtitle-field"
                                onChange={(event) => props.valueChangeHandler(index, "subtitle", event.target.value)}
                                value={ingredient.subtitle} />
                 </label>
-                <button onClick={() => props.removeIngredient(index)}>Poista</button>
             </div>
+            <img src={deleteIcon}
+                    alt="Poista"
+                    className="remove"
+                    onClick={() => props.removeIngredient(index)} />
             </div>
         } else {
             return <div className="ingredient-block" key={index}>
+            <MoveButtons index={index} moveFunction={props.moveIngredient} /> 
             <div className="recipeform-ingredient-quantity-group">
                 <label className="recipeform-block">Määrä:
                     <input className="recipeform__input ingredient-quantity-field"
+                           type="number"
                            onChange={event => props.valueChangeHandler(index, "quantity", event.target.value)}
                            value={ingredient.quantity} />
                 </label>
@@ -54,7 +76,10 @@ function IngredientsList(props:{ingredients:Ingredient[], valueChangeHandler: an
                            value={ingredient.name} />
                 </label>
             </div>
-            <button onClick={() => props.removeIngredient(index)}>Poista</button>
+            <img src={deleteIcon}
+                 alt="Poista"
+                 className="remove"
+                 onClick={() => props.removeIngredient(index)}/>
             </div>
         }
     });

@@ -76,7 +76,7 @@ function InstructionList(props: {instructions: string[]}): any {
 }
 
 function IngredientList(props: {ingredients: Ingredient[], portionMultiplier: number}): any {
-    if(props.ingredients) {
+    if(props.ingredients.length !== 0) {
         return props.ingredients.map((ingredient, index) => {
             if (ingredient.subtitle) {
                 return <div className="ingredientList__ingredient-subtitle" key={index}>{ingredient.subtitle}</div>

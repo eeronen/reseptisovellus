@@ -1,0 +1,174 @@
+import React from "react";
+import { RecipeService } from "../services/recipeservice";
+import { Recipe, Ingredient, newSubtitle } from "../recipe";
+import { BasicInfoForm } from "./BasicInfoForm";
+import { IngredientListForm } from "./IngredientListForm";
+import { InstructionListForm } from "./InstructionsListForm";
+import arrowIcon from "../../assets/arrow-up.png"
+
+interface recipeEditingState {
+    recipe: Recipe;
+}
+
+export class RecipeEditing extends React.Component <{recipeName: string}, Recipe> {
+    private recipeService: RecipeService;
+    
+    constructor(props) {
+        super(props);
+        this.recipeService = new RecipeService();
+
+        this.state = new Recipe();
+
+        if (this.props.recipeName !== "uusi") {
+            this.updateRecipe();
+        }
+
+        this.handleInputChange = this.handleInputChange.bind(this);
+        this.addIngredient = this.addIngredient.bind(this);
+        this.handleIngredientChange = this.handleIngredientChange.bind(this);
+        this.removeIngredient = this.removeIngredient.bind(this);
+        this.moveIngredient = this.moveIngredient.bind(this);
+        this.handleInstructionChange = this.handleInstructionChange.bind(this);
+        this.moveInstruction = this.moveInstruction.bind(this);
+        this.removeInstruction = this.removeInstruction.bind(this);
+        this.addInstruction = this.addInstruction.bind(this);
+        this.onSubmit = this.onSubmit.bind(this);
+    }
+
+    updateRecipe() {
+
+    }
+
+    handleInputChange(event): void {
+        const target = event.target;
+        const value = target.type === 'checkbox' ? target.checked : target.value;
+        const name = target.name;
+
+        this.setState({
+            [name]: value
+        });
+    }
+
+    addIngredient(ingredient): void {
+        this.state.ingredients.push(ingredient);
+        this.setState({
+            ingredients: this.state.ingredients
+        });
+    }
+
+    handleIngredientChange(index:number, property:string, newValue:string): void {
+        console.log(newValue)
+        this.state.ingredients[index][property] = newValue;
+
+        this.setState({
+            ingredients: this.state.ingredients
+        });
+    }
+
+    removeIngredient(index:number): void {
+        this.state.ingredients.splice(index,1);
+
+        this.setState({
+            ingredients: this.state.ingredients
+        });
+    }
+
+    moveIngredient(index:number, direction:string) {
+        let swapIndex = index;
+        if (direction === "up") {
+            swapIndex--;
+        } else if (direction === "down") {
+            swapIndex++;
+        }
+
+        if(swapIndex < 0 || swapIndex >= this.state.instructions.length) {
+            return;
+        }
+
+        const movedValue = this.state.ingredients[index];
+        this.state.ingredients[index] = this.state.ingredients[swapIndex];
+        this.state.ingredients[swapIndex] = movedValue;
+
+        this.setState({
+            ingredients: this.state.ingredients
+        })
+    }
+
+    addInstruction() {
+        this.state.instructions.push("");
+        console.log("adding")
+        this.setState({
+            instructions: this.state.instructions
+        });
+        console.log(this.state.instructions)
+    }
+
+    removeInstruction(index) {
+        this.state.instructions.splice(index, 1);
+        this.setState({
+            instructions: this.state.instructions
+        });
+    }
+
+    moveInstruction(index:number, direction:string) {
+        let swapIndex = index;
+        if (direction === "up") {
+            swapIndex--;
+        } else if (direction === "down") {
+            swapIndex++;
+        }
+
+        if(swapIndex < 0 || swapIndex >= this.state.instructions.length) {
+            return;
+        }
+
+        const movedValue = this.state.instructions[index];
+        this.state.instructions[index] = this.state.instructions[swapIndex];
+        this.state.instructions[swapIndex] = movedValue;
+
+        this.setState({
+            instructions: this.state.instructions
+        });
+    }
+
+    handleInstructionChange(index:number, newValue:string): void {
+        this.state.instructions[index] = newValue;
+
+        this.setState({
+            instructions: this.state.instructions
+        });
+    }
+
+    onSubmit() {
+        console.log(this.state);
+        this.recipeService.putRecipe(this.state.valueOf())
+    }
+
+    render() {
+        return <div>
+            <div className="recipeform-header">Lisää Resepti</div>
+            <div className="recipeform">
+                <BasicInfoForm recipe={this.state} changeHandler={this.handleInputChange} />
+                <IngredientListForm recipe={this.state} 
+                                    valueChangeHandler={this.handleIngredientChange} 
+                                    addIngredient={this.addIngredient} 
+                                    removeIngredient={this.removeIngredient}
+                                    moveIngredient={this.moveIngredient} />
+                <InstructionListForm recipe={this.state}
+                                     valueChangeHandler={this.handleInstructionChange}
+                                     addInstruction={this.addInstruction}
+                                     removeInstruction={this.removeInstruction}
+                                     moveInstruction={this.moveInstruction} />
+            </div>
+            <button className="submitbutton submit" onClick={this.onSubmit}>Lisää</button>
+        </div>;
+    }
+}
+
+
+export function MoveButtons(props:{index:number,moveFunction:Function}):JSX.Element {
+    return <div className="movebuttons-container">
+        <img src={arrowIcon} className="movebutton moveup" onClick={() => props.moveFunction(props.index, "up")} />
+        <img src={arrowIcon} className="movebutton movedown" onClick={() => props.moveFunction(props.index, "down")} />  
+    </div>
+}

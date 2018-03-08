@@ -1,0 +1,51 @@
+import React from "react";
+import { Recipe } from "../recipe";
+import Image from "../../assets/trash-icon.png";
+import { MoveButtons } from "./recipeEditing";
+
+type InstructionListFormProps = {
+    recipe: Recipe,
+    valueChangeHandler: Function,
+    addInstruction: any,
+    removeInstruction:any,
+    moveInstruction: Function
+}
+
+export function InstructionListForm(props:InstructionListFormProps):any {
+    return <div className="recipeform-group ingredientlist">
+        <div className="recipeform-group__header">Työvaiheet:</div>
+        <InstructionList instructions={props.recipe.instructions}
+                         valueChangeHandler={props.valueChangeHandler}
+                         removeInstruction={props.removeInstruction}
+                         moveInstruction={props.moveInstruction} />
+        <button className="recipeform-add-button"
+                type="button"
+                onClick={props.addInstruction}>Lisää työvaihe</button>
+    </div>
+}
+
+type InstructionListProps = {
+    instructions:string[],
+    valueChangeHandler: any,
+    removeInstruction: any,
+    moveInstruction: Function
+}
+
+function InstructionList(props:InstructionListProps):any {
+    return props.instructions.map((instruction:string, index:number) => {
+        return <div className="instruction-block" key={index}>
+        <MoveButtons index={index} moveFunction={props.moveInstruction}/>            
+        <div className="recipeform-instruction-group">
+            <label className="recipeform-block">{index}:
+                    <input className="recipeform__input instruction-field"
+                            onChange={(event) => props.valueChangeHandler(index, event.target.value)}
+                            value={instruction} />
+            </label>
+        </div>
+        <img src={Image}
+                alt="Poista"
+                className="remove"
+                onClick={() => props.removeInstruction(index)} />
+        </div>
+    });
+}

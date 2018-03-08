@@ -1,0 +1,130 @@
+@import 'colors';
+@import 'common';
+
+.ingredient-block{
+    display: flex;
+}
+.instruction-block{
+    display: flex;
+    width: 100%;
+}
+
+.recipeform-instruction-group {
+    box-sizing: border-box;
+    width: 100%;
+}
+
+.remove{
+    cursor: pointer;
+    height: 20px;
+    margin: 10px;
+    padding: 10px;
+    border-radius: 50%;
+    background-color: #a9a9a9;
+}
+.submitbutton{
+    margin-top: 1em;
+    margin-bottom: 1em;
+
+    background-color: #7CFC00;
+    border: none;
+    border-radius: 6px;
+    text-align: center;
+    padding: 1em;
+    font-weight: bold;
+    &.reset{
+        background-color: #CD5C5C;
+    }
+}
+.movebutton{
+    height: 1.5em;
+    cursor: pointer;
+    background-color: #a9a9a9;
+    border-radius: 0.6em;
+    margin: 0.1em;
+
+    &.movedown {
+        transform: rotate(180deg)
+    }
+}
+.movebuttons-container{
+    width: 1.5em;
+    margin-bottom: 0.2em;
+    margin-top: 0.2em;
+    margin-right: 0.5em;
+}
+.form-group{
+    width: 100%;
+}
+.recipeform-block{
+    display: block;
+    margin-right: auto;
+    margin-left: auto;
+    width: 100%;
+    
+}
+
+label.recipeform-block{
+    max-width: 100%;
+    margin-bottom: 5px;
+    font-weight: 700;
+    font-size: 14px;
+}
+
+.recipeform-header {
+    font-size: 1.5em;
+    color: $dark-text-color;
+    margin-top: 0.5em;
+    margin-bottom: 1em;
+    font-weight: bold;
+}
+
+.recipeform__input{
+    display: block;
+    width: 100%;
+    height: 2.3em;
+    padding: 0.5em 1em;
+    border-radius: 0.3em;
+    border-style: solid;
+    border-width: 1px;
+    border-color: #ccc;
+    background-color: white;
+    box-sizing: border-box;
+    &:focus{
+        outline: 0;
+        border-color: $color-primary-0;
+        box-shadow: 0 0 2px 2px $color-primary-2;
+    }
+    &.ng-invalid{
+        background-color: $invalid-value-background-color;
+        border-color: $invalid-value-border-color;
+        &:focus{
+            box-shadow: 0 0 2px 2px $invalid-value-background-color;
+            border-width: 2px;
+        }
+    }
+}
+.recipeform-group{
+    background-color: $color-primary-1;
+    border-radius: 5px;
+    padding: 1em;
+    margin-bottom: 1em;
+    &__header {
+        margin-bottom: 1em;
+    }
+}
+.recipeform-add-button{
+    background-color: $color-primary-0;
+    border: none;
+    border-radius: 6px;
+    text-align: center;
+    padding: 0.5em;
+    font-weight: bold;
+    margin: 0.2em;
+}
+.description{
+    height: 5em;
+    resize: vertical;
+    margin-top: 0px;
+    margin-bottom: 0px;
+}

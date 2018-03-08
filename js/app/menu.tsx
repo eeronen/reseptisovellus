@@ -6,7 +6,7 @@ export class Menu extends React.Component {
             <nav className="navigation-bar">
                 <a href='#/'>Etusivu</a>
                 <a href='#/reseptit/Kaikki'>Kaikki reseptit</a>
-                <a>Uusi resepti</a>
+                <a href='#/reseptin-muokkaus/uusi'>Uusi resepti</a>
                 <a>Hallitse reseptejä</a>
             </nav>
         )

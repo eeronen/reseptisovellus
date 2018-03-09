@@ -5,6 +5,7 @@ import { CategoryList } from "./categoryList";
 import { RecipeList } from "./recipeList";
 import { RecipeView } from "./recipeView";
 import { RecipeEditing } from "./recipeEditing/recipeEditing";
+import { ManageRecipes } from "./manageRecipesView";
 
 export class App extends React.Component {
     render() {
@@ -15,7 +16,8 @@ export class App extends React.Component {
                     <Route exact path="/" component={CategoryList} />
                     <Route path="/reseptit/:category" component={recipeListComponent} />
                     <Route path="/resepti/:recipeName" component={recipeViewComponent} />
-                    <Route path="/reseptin-muokkaus/:recipeName" component={RecipeEditing} />
+                    <Route path="/reseptin-muokkaus/:recipeName" component={recipeEditingComponent} />
+                    <Route path="/hallitse" component={ManageRecipes} />
                 </div>
             </HashRouter>
         </div>
@@ -29,4 +31,8 @@ const recipeListComponent = ({match}) => {
 
 const recipeViewComponent = ({match}) => {
     return <RecipeView recipeName={match.params.recipeName} />
+}
+
+const recipeEditingComponent = ({match}) => {
+    return <RecipeEditing recipeName={match.params.recipeName} />
 }

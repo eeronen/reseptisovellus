@@ -54,8 +54,6 @@ export class RecipeService {
     }
     
     putRecipe(data: any): any {
-        const datastring = JSON.stringify(data);
-        console.log(datastring);
         return $.ajax({
             type: "post",
             url: this.serverUrl + '/putRecipe/',
@@ -63,6 +61,23 @@ export class RecipeService {
             contentType: 'application/json'
         })
         .catch(this.handleError);
+    }
+
+    editRecipe(data:Recipe) {
+        return $.ajax({
+            type: "post",
+            url: this.serverUrl + '/editRecipe/' + data.name,
+            data: JSON.stringify(data),
+            contentType: 'application/json'
+        })
+        .catch(this.handleError)
+    }
+
+    deleteRecipe(name:string) {
+        return $.ajax({
+            type: "delete",
+            url: this.serverUrl + '/removeRecipe/' + name,
+        }).catch(this.handleError);
     }
 
     private handleError(error: any): Promise<any> {

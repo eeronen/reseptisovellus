@@ -82,7 +82,7 @@ app.post("/putRecipe", function (req, res) {
     });
 });
 
-app.put("/editRecipe/:recipename", function (req, res) {
+app.post("/editRecipe/:recipename", function (req, res) {
     let recipes = require("./assets/recipes.json");
     var recipetomodify = recipes.filter(function(item) {
         return item.name == req.params.recipename;

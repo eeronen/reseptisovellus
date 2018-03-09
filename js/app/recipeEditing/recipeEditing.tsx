@@ -33,10 +33,12 @@ export class RecipeEditing extends React.Component <{recipeName: string}, Recipe
         this.removeInstruction = this.removeInstruction.bind(this);
         this.addInstruction = this.addInstruction.bind(this);
         this.onSubmit = this.onSubmit.bind(this);
+        this.deleteRecipe = this.deleteRecipe.bind(this);
     }
 
-    updateRecipe() {
-
+    async updateRecipe() {
+        const recipe = await this.recipeService.getRecipe(this.props.recipeName);
+        this.setState(recipe);
     }
 
     handleInputChange(event): void {
@@ -140,8 +142,22 @@ export class RecipeEditing extends React.Component <{recipeName: string}, Recipe
     }
 
     onSubmit() {
-        console.log(this.state);
-        this.recipeService.putRecipe(this.state.valueOf())
+        if (this.props.recipeName === "uusi") {
+            this.recipeService.putRecipe(this.state).then(this.redirectToFrontpage);
+        } else {
+            this.recipeService.editRecipe(this.state).then(this.redirectToFrontpage);
+        }
+    }
+
+    deleteRecipe() {
+        const confirmation = confirm('Haluatko varmasti poistaa tämän reseptin?');
+        if (confirmation) {
+            this.recipeService.deleteRecipe(this.props.recipeName).then(this.redirectToFrontpage);
+        }
+    }
+
+    redirectToFrontpage() {
+        window.location.replace(window.location.origin);
     }
 
     render() {
@@ -161,6 +177,10 @@ export class RecipeEditing extends React.Component <{recipeName: string}, Recipe
                                      moveInstruction={this.moveInstruction} />
             </div>
             <button className="submitbutton submit" onClick={this.onSubmit}>Lisää</button>
+            {this.props.recipeName !== "uusi" &&
+            <button className="submitbutton reset" onClick={this.updateRecipe}>Peru muutokset</button>}
+            {this.props.recipeName !== "uusi" &&
+            <button className="submitbutton delete" onClick={this.deleteRecipe}>Poista Resepti</button>}
         </div>;
     }
 }

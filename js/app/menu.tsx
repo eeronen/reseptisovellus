@@ -7,7 +7,7 @@ export class Menu extends React.Component {
                 <a href='#/'>Etusivu</a>
                 <a href='#/reseptit/Kaikki'>Kaikki reseptit</a>
                 <a href='#/reseptin-muokkaus/uusi'>Uusi resepti</a>
-                <a>Hallitse reseptejä</a>
+                <a href='#/hallitse'>Hallitse reseptejä</a>
             </nav>
         )
     }

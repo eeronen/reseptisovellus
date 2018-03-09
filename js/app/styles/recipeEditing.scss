@@ -25,6 +25,7 @@
 .submitbutton{
     margin-top: 1em;
     margin-bottom: 1em;
+    margin-right: 0.5em;
 
     background-color: #7CFC00;
     border: none;
@@ -33,6 +34,9 @@
     padding: 1em;
     font-weight: bold;
     &.reset{
+        background-color: #a9a9a9;
+    }
+    &.delete{
         background-color: #CD5C5C;
     }
 }

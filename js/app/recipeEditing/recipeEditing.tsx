@@ -59,7 +59,6 @@ export class RecipeEditing extends React.Component <{recipeName: string}, Recipe
     }
 
     handleIngredientChange(index:number, property:string, newValue:string): void {
-        console.log(newValue)
         this.state.ingredients[index][property] = newValue;
 
         this.setState({
@@ -98,11 +97,9 @@ export class RecipeEditing extends React.Component <{recipeName: string}, Recipe
 
     addInstruction() {
         this.state.instructions.push("");
-        console.log("adding")
         this.setState({
             instructions: this.state.instructions
         });
-        console.log(this.state.instructions)
     }
 
     removeInstruction(index) {

@@ -3,8 +3,16 @@
 // `ng build --env=prod` then `environment.prod.ts` will be used instead.
 // The list of which env maps to which file can be found in `.angular-cli.json`.
 
+let production = false;
+let apiUrl = 'http://localhost:8081';
+
+
+if (process.env.NODE_ENV === 'production') {
+    production = true,
+    apiUrl = 'https://reseptit.veerola.fi:8444'
+}
+
 export const environment = {
-    production: false,
-    apiUrl: 'http://localhost:8081'
-  };
-  
+    production: production,
+    apiUrl: apiUrl
+};

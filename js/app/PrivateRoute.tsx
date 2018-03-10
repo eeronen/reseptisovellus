@@ -66,7 +66,6 @@ function checkTokenValidity(token) {
         data: JSON.stringify({token}),
         contentType: "application/json"
     }).then((res: any) => {
-        console.log(res)
         if (res === "OK") {
             return true;
         } else {

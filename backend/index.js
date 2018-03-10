@@ -63,7 +63,6 @@ app.post("/login", function (req, res) {
 });
 
 app.post("/check_token", function (req, res) {
-    console.log("tokenintsekkaus");
     if (req.body.token == "kuuttituutti") {
         res.sendStatus(200);
     } else {

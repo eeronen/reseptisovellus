@@ -1,0 +1,15 @@
+{
+    "short_name": "Reseptit",
+    "name": "Reseptisovellus",
+    "icons": [
+        {
+            "src": "../favicon.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        }
+    ],
+    "start_url": "/#/etusivu",
+    "background_color": "#ffffff",
+    "theme_color": "#0888A0",
+    "display": "standalone"
+}

@@ -9,7 +9,7 @@ let apiUrl = 'http://localhost:8081';
 
 if (process.env.NODE_ENV === 'production') {
     production = true,
-    apiUrl = 'https://reseptit.veerola.fi:8444'
+    apiUrl = 'https://reseptit.veerola.fi/api'
 }
 
 export const environment = {

@@ -27,9 +27,12 @@ export class CategoryList extends React.Component<{}, { categories: String[] }> 
 
     render() {
         if(this.state.categories.length !== 0) {
-            return <ul className="category-list">
+            return <div>
+            <div className="category-list__header">Kategoriat</div>
+            <ul className="category-list">
                 <CategoryListItems categories={this.state.categories}/>
             </ul>
+            </div>
         } else {
             return <LoadingSpinner />
         }

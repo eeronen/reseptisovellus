@@ -1,7 +1,9 @@
 import React from "react";
 import { Recipe, Ingredient, newSubtitle, newIngredient } from "../recipe";
-import deleteIcon from "../../assets/trash-icon.png";
 import { MoveButtons } from "./recipeEditing";
+
+//@ts-ignore
+import deleteIcon from "../../assets/trash-icon.png";
 
 type IngredientListFormProps = {
     recipe: Recipe,

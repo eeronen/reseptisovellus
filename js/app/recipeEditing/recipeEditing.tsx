@@ -4,7 +4,10 @@ import { Recipe, Ingredient, newSubtitle } from "../recipe";
 import { BasicInfoForm } from "./BasicInfoForm";
 import { IngredientListForm } from "./IngredientListForm";
 import { InstructionListForm } from "./InstructionsListForm";
-import arrowIcon from "../../assets/arrow-up.png"
+import * as _ from "underscore";
+
+//@ts-ignore
+import arrowIcon from "../../assets/arrow-up.png";
 
 interface recipeEditingState {
     recipe: Recipe;
@@ -23,17 +26,20 @@ export class RecipeEditing extends React.Component <{recipeName: string}, Recipe
             this.updateRecipe();
         }
 
-        this.handleInputChange = this.handleInputChange.bind(this);
-        this.addIngredient = this.addIngredient.bind(this);
-        this.handleIngredientChange = this.handleIngredientChange.bind(this);
-        this.removeIngredient = this.removeIngredient.bind(this);
-        this.moveIngredient = this.moveIngredient.bind(this);
-        this.handleInstructionChange = this.handleInstructionChange.bind(this);
-        this.moveInstruction = this.moveInstruction.bind(this);
-        this.removeInstruction = this.removeInstruction.bind(this);
-        this.addInstruction = this.addInstruction.bind(this);
-        this.onSubmit = this.onSubmit.bind(this);
-        this.deleteRecipe = this.deleteRecipe.bind(this);
+        _.bindAll(this, 
+            "handleInputChange",
+            "addIngredient",
+            "handleIngredientChange",
+            "removeIngredient",
+            "moveIngredient",
+            "handleInstructionChange",
+            "moveInstruction",
+            "removeInstruction",
+            "addInstruction",
+            "onSubmit",
+            "deleteRecipe",
+            "updateRecipe"
+        );
     }
 
     componentWillReceiveProps(newProps) {

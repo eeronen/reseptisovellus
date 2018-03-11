@@ -1,4 +1,4 @@
 declare module "*.png" {
-    const Image:any;
+    const Image:string;
     export default Image;
 }

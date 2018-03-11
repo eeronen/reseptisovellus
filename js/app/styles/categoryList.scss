@@ -5,10 +5,17 @@ h4 {
     position: relative;
 }
 .category-list {
-    margin: 0 0 2em 0;
     list-style-type: none;
     padding: 0;
-    width: 15em;
+    width: 100%;
+    max-width: 20em;
+
+    &__header {
+        margin-top: 1em;
+        font-size: 1.5em;
+        font-weight: bold;
+        color: $category-text-color;
+    }
 }
 
 .category-item {
@@ -17,13 +24,13 @@ h4 {
     left: 0;
     background-color: $category-background-color;
     color: $category-text-color;
-    margin: .5em;
+    margin-top: .5em;
+    margin-bottom: .5em;
     border-radius: 0.2em;
 
     &__link {
         display: block;
         height: 100%;
-        width: 100%;
         text-decoration: none;
         padding: 0.7em 0.5em;
 

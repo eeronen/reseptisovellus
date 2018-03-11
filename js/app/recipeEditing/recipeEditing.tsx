@@ -36,6 +36,14 @@ export class RecipeEditing extends React.Component <{recipeName: string}, Recipe
         this.deleteRecipe = this.deleteRecipe.bind(this);
     }
 
+    componentWillReceiveProps(newProps) {
+        if (newProps.recipeName === "uusi") {
+            this.setState(new Recipe());
+        } else {
+            this.updateRecipe();
+        }
+    }
+
     async updateRecipe() {
         const recipe = await this.recipeService.getRecipe(this.props.recipeName);
         this.setState(recipe);
@@ -44,11 +52,16 @@ export class RecipeEditing extends React.Component <{recipeName: string}, Recipe
     handleInputChange(event): void {
         const target = event.target;
         const value = target.type === 'checkbox' ? target.checked : target.value;
+        const parsedValue = parseFloat(target.value) || target.value;
         const name = target.name;
 
         this.setState({
-            [name]: value
+            [name]: parsedValue
         });
+    }
+
+    isNewRecipe() {
+        return this.props.recipeName === "uusi";
     }
 
     addIngredient(ingredient): void {
@@ -59,7 +72,8 @@ export class RecipeEditing extends React.Component <{recipeName: string}, Recipe
     }
 
     handleIngredientChange(index:number, property:string, newValue:string): void {
-        this.state.ingredients[index][property] = newValue;
+        const parsedValue = parseFloat(newValue) || newValue;
+        this.state.ingredients[index][property] = parsedValue;
 
         this.setState({
             ingredients: this.state.ingredients
@@ -159,7 +173,7 @@ export class RecipeEditing extends React.Component <{recipeName: string}, Recipe
 
     render() {
         return <div>
-            <div className="recipeform-header">Lisää Resepti</div>
+            <div className="recipeform-header">{this.isNewRecipe() ? "Lisää Resepti" : "Muokkaa reseptiä"}</div>
             <div className="recipeform">
                 <BasicInfoForm recipe={this.state} changeHandler={this.handleInputChange} />
                 <IngredientListForm recipe={this.state} 
@@ -174,9 +188,9 @@ export class RecipeEditing extends React.Component <{recipeName: string}, Recipe
                                      moveInstruction={this.moveInstruction} />
             </div>
             <button className="submitbutton submit" onClick={this.onSubmit}>Lisää</button>
-            {this.props.recipeName !== "uusi" &&
+            {!this.isNewRecipe() &&
             <button className="submitbutton reset" onClick={this.updateRecipe}>Peru muutokset</button>}
-            {this.props.recipeName !== "uusi" &&
+            {!this.isNewRecipe() &&
             <button className="submitbutton delete" onClick={this.deleteRecipe}>Poista Resepti</button>}
         </div>;
     }

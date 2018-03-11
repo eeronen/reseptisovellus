@@ -20,30 +20,30 @@
     margin: 10px;
     padding: 10px;
     border-radius: 50%;
-    background-color: #a9a9a9;
+    background-color: $edit-remove-button-bg;
 }
 .submitbutton{
     margin-top: 1em;
     margin-bottom: 1em;
     margin-right: 0.5em;
 
-    background-color: #7CFC00;
+    background-color: $edit-recipes-submit-button-bg;
     border: none;
     border-radius: 6px;
     text-align: center;
     padding: 1em;
     font-weight: bold;
     &.reset{
-        background-color: #a9a9a9;
+        background-color: $edit-recipes-reset-button-bg;
     }
     &.delete{
-        background-color: #CD5C5C;
+        background-color: $edit-recipes-delete-button-bg;
     }
 }
 .movebutton{
     height: 1.5em;
     cursor: pointer;
-    background-color: #a9a9a9;
+    background-color: $edit-move-button-bg;
     border-radius: 0.6em;
     margin: 0.1em;
 
@@ -77,7 +77,7 @@ label.recipeform-block{
 
 .recipeform-header {
     font-size: 1.5em;
-    color: $dark-text-color;
+    color: $edit-recipes-header-color;
     margin-top: 0.5em;
     margin-bottom: 1em;
     font-weight: bold;
@@ -96,8 +96,8 @@ label.recipeform-block{
     box-sizing: border-box;
     &:focus{
         outline: 0;
-        border-color: $color-primary-0;
-        box-shadow: 0 0 2px 2px $color-primary-2;
+        border-color: $edit-input-focus-border;
+        box-shadow: 0 0 2px 2px $edit-input-focus-shadow;
     }
     &.ng-invalid{
         background-color: $invalid-value-background-color;
@@ -109,7 +109,7 @@ label.recipeform-block{
     }
 }
 .recipeform-group{
-    background-color: $color-primary-1;
+    background-color: $edit-recipes-background-color;
     border-radius: 5px;
     padding: 1em;
     margin-bottom: 1em;
@@ -118,7 +118,7 @@ label.recipeform-block{
     }
 }
 .recipeform-add-button{
-    background-color: $color-primary-0;
+    background-color: $edit-add-button-bg-color;
     border: none;
     border-radius: 6px;
     text-align: center;

@@ -1,42 +1,63 @@
-@import './color-themes/blue.scss';
+@import './color-theme';
 
+//common colors
 $dark-text-color: #1D3557;
 
 //navbar-colors
-$navbar-item-color:         $color-primary-0;
-$navbar-hover-color:        $color-primary-3;
-$navbar-background-color:   $color-primary-1;
+$navbar-text-color:         $green-1;
+$navbar-hover-color:        $green-3;
+$navbar-background-color:   $blue-1;
 
 //recipelist colors
-$recipelist-background-color:       $color-primary-1;
-$recipelist-text-color:             $color-primary-4;
-$recipelist-active-color:           $color-primary-2;
+$recipelist-background-color:       $green-1;
+$recipelist-text-color:             $green-5;
+$recipelist-active-color:           $green-3;
+$recipelist-hover-color:            $green-3;
 
 //categorylist colors
-$category-background-color:       $green-1;
-$category-text-color:             $green-5;
-$category-active-color:           $green-3;
+$categorylist-background-color:       $green-1;
+$categorylist-text-color:             $green-5;
+$categorylist-active-color:           $green-3;
+$categorylist-hover-color:            $green-3;
 
-//Recipedetail colors
-$ingredient-quantity-color:         $green-4;
-$portionchanger-background-color:   $green-2;
-$portionchanger-text-color:         $green-5;
-$description-background-color:      $color-secondary-1-1;
+//Recipe view colors
+$recipe-view-header-color:          $blue-5;
+
+$portionchanger-background-color:   $blue-3;
+$portionchanger-text-color:         $blue-5;
+
+$ingredient-subtitle-color:         $blue-5;
+$ingredient-quantity-color:         $blue-4;
+$description-background-color:      $yellow-1;
+
+$recipe-instruction-color:          black;
 
 //Edit recipes colors
-$edit-recipes-background-color:             $color-secondary-2-1;
-$edit-recipes-selected-background-color:    $color-secondary-2-2;
-$edit-recipes-text-color:                   $color-primary-4;
+$edit-input-focus-border:                   $blue-3;
+$edit-input-focus-shadow:                   $blue-2;
 
-//recipeform colors
-$invalid-value-background-color:        $color-secondary-2-1;
-$invalid-value-border-color:            red;
+$edit-recipes-header-color:                 $blue-5;
+
+$edit-recipes-background-color:             $blue-1;
+$edit-recipes-selected-background-color:    $red-2;
+$edit-recipes-text-color:                   $blue-5;
+
+$invalid-value-background-color:            $red-1;
+$invalid-value-border-color:                red;
+
+$edit-move-button-bg:                       $grey-1;
+$edit-remove-button-bg:                     $grey-1;
+$edit-add-button-bg-color:                  $blue-3;
+
+$edit-recipes-submit-button-bg:             $green-3;
+$edit-recipes-reset-button-bg:              $grey-2;
+$edit-recipes-delete-button-bg:             $red-3;
 
 //modal window
-$modal-header-background-color:     $color-primary-1;
+$modal-header-background-color:     $blue-1;
 $modal-text-background-color:       white;
-$modal-footer-background-color:     $color-primary-2;
+$modal-footer-background-color:     $blue-2;
 
-$modal-header-text-color:     $color-primary-0;
+$modal-header-text-color:     $blue-3;
 $modal-text-text-color:       black;
-$modal-footer-text-color:     $color-primary-0;
+$modal-footer-text-color:     $blue-3;

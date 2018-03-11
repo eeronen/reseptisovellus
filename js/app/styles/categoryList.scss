@@ -14,7 +14,7 @@ h4 {
         margin-top: 1em;
         font-size: 1.5em;
         font-weight: bold;
-        color: $category-text-color;
+        color: $categorylist-text-color;
     }
 }
 
@@ -22,8 +22,8 @@ h4 {
     cursor: pointer;
     position: relative;
     left: 0;
-    background-color: $category-background-color;
-    color: $category-text-color;
+    background-color: $categorylist-background-color;
+    color: $categorylist-text-color;
     margin-top: .5em;
     margin-bottom: .5em;
     border-radius: 0.2em;
@@ -40,13 +40,13 @@ h4 {
     }
 
     &:hover {
-        color: $category-background-color;
-        background-color: $category-text-color;
+        color: $categorylist-text-color;
+        background-color: $categorylist-hover-color;
         left: .1em;
     }
 
     &:active {
-        background-color: $category-active-color
+        background-color: $categorylist-active-color
     }
 
     .text {

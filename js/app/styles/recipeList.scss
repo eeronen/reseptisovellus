@@ -1,10 +1,6 @@
 @import 'colors';
 @import 'common';
 
-h4 {
-    position: relative;
-}
-
 .recipe-list {
     list-style-type: none;
     padding: 0;
@@ -41,8 +37,8 @@ h4 {
     }
 
     &:hover {
-        color: $recipelist-background-color;
-        background-color: $recipelist-text-color;
+        color: $recipelist-text-color;
+        background-color: $recipelist-hover-color;
         left: .1em;
     }
 

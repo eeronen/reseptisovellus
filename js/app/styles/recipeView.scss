@@ -1,15 +1,12 @@
 @import 'colors';
 @import 'common';
 
-li {
-    color: #1D3557;
-}
 ul {
     padding: 0;
 }
 .recipe-details__header {
     font-size: 1.5em;
-    color: $dark-text-color;
+    color: $recipe-view-header-color;
     margin-top: 0.5em;
     margin-bottom: 1em;
     font-weight: bold;
@@ -25,7 +22,7 @@ ul {
 
     &__portions-label {
         width: 80px;
-        color: $dark-text-color;
+        color: $portionchanger-text-color;
         font-size: 16px;
         font-weight: normal;
         display: inline-block;
@@ -54,7 +51,7 @@ ul {
     list-style-type:none;
 
     &__ingredient-subtitle {
-        color: $dark-text-color;
+        color: $ingredient-subtitle-color;
         font-weight: bold;
         margin-top: 2em;
         margin-bottom: 0.5em;
@@ -72,7 +69,7 @@ ul {
 
 .instructionsList {
     &__instruction {
-        color: black;
+        color: $recipe-instruction-color;
         margin-top: 5px;
         margin-bottom: 5px;
     }

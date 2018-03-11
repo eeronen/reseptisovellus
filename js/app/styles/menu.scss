@@ -6,7 +6,7 @@ nav {
         padding: 5px 10px;
         text-decoration: none;
         display: inline-block;
-        background-color: $navbar-item-color;
+        background-color: $navbar-text-color;
         color: $dark-text-color;
         border-radius: 4px;
         margin: 0.3em;
@@ -25,14 +25,3 @@ nav {
     padding: 0.7em;
 }
 
-h1 {
-    font-size: 1.2em;
-    color: $dark-text-color;
-    margin-bottom: 0;
-}
-
-h2 {
-    font-size: 2em;
-    margin-top: 0;
-    padding-top: 0;
-}

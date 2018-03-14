@@ -6,6 +6,7 @@
 import { Recipe } from '../recipe';
 import { environment } from '../../environments/environment'
 import * as $ from 'jquery';
+import { showErrorDialog } from "../commonComponents/modalDialog";
 
 export class RecipeService {
     private serverUrl: string;
@@ -18,7 +19,7 @@ export class RecipeService {
         return $.ajax({
             url: this.serverUrl + '/getRecipes',
             dataType: 'json'
-        });
+        }).catch(this.handleError);
     }
 
     getCategories(): Promise<String[]> {
@@ -30,7 +31,7 @@ export class RecipeService {
                 }
             }
             return categories
-        });
+        }).catch(this.handleError);
     }
 
     getRecipesWithCategory(category: string): Promise<Recipe[]> {
@@ -45,12 +46,16 @@ export class RecipeService {
                 }
             }
             return wantedRecipes;
-        });
+        }).catch(this.handleError);
     }
 
     async getRecipe(name) {
-         const recipes = await this.getRecipes();
-         return recipes.find(recipe => recipe.name === name);
+        try {
+            const recipes = await this.getRecipes();
+            return recipes.find(recipe => recipe.name === name);
+        } catch(error) {
+            this.handleError(error);
+        }
     }
     
     putRecipe(data: any): any {
@@ -81,7 +86,12 @@ export class RecipeService {
     }
 
     private handleError(error: any): Promise<any> {
-        console.error('virhe tapahtui', error);
+        console.log('virhe tapahtui', error);
+        error = {
+            header: "Virhe!",
+            msg: "Reseptiserveriin ei saatu yhteyttä, yritä hetken päästä uudestaan."
+        }
+        showErrorDialog(error);
         return Promise.reject(error.message || error);
     }
 }

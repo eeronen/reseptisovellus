@@ -1,0 +1,100 @@
+@import '../styles/colors';
+
+.modal-dialog{
+    width: 80%;
+    max-width: 400px;
+    margin: auto;
+    margin-top: 25%;
+    background-color: white;
+
+    &__background {
+        width: 100%;
+        height: 100%;
+        position: absolute;
+        top: 0;
+        left: 0;
+        background-color: rgba($color: #000000, $alpha: 0.4);
+    }
+
+    &__header {
+        background-color: $modal-header-background-color;
+        color: $modal-header-text-color;
+        padding: 1em;
+        font-weight: bold;
+    }
+
+    &__message {
+        background-color: $modal-text-background-color;
+        color: $modal-text-text-color;
+        padding: 2em 1em;
+        min-height: 4em;
+    }
+
+    &__footer {
+        background-color: $modal-footer-background-color;
+        color: $modal-footer-text-color;
+        padding: 1em;
+
+        &__buttons {
+            text-align: right;
+        }
+    }
+
+    &__primary-button {
+        border-radius: 5px;
+        background-color: $modal-primary-button-bg-color;
+        border-width: 0;
+        padding: 0.5em 1em;
+    }
+}
+
+.error-dialog{
+    width: 80%;
+    max-width: 400px;
+    margin: auto;
+    margin-top: 25%;
+    background-color: white;
+    overflow: hidden;
+    border-radius: 1em;
+
+    &__background {
+        width: 100%;
+        height: 100%;
+        position: absolute;
+        top: 0;
+        left: 0;
+        background-color: rgba($color: #000000, $alpha: 0.4);
+    }
+
+    &__header {
+        background-color: $error-header-background-color;
+        color: $error-header-text-color;
+        padding: 1em;
+        font-weight: bold;
+    }
+
+    &__message {
+        background-color: $error-text-background-color;
+        color: $error-text-text-color;
+        padding: 2em 1em;
+        min-height: 4em;
+        font-weight: bold;
+    }
+
+    &__footer {
+        background-color: $error-footer-background-color;
+        color: $error-footer-text-color;
+        padding: 1em;
+
+        &__buttons {
+            text-align: right;
+        }
+    }
+
+    &__primary-button {
+        border-radius: 5px;
+        background-color: $error-primary-button-bg-color;
+        border-width: 0;
+        padding: 0.5em 1em;
+    }
+}

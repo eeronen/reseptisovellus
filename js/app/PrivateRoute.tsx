@@ -71,6 +71,8 @@ function checkTokenValidity(token) {
         } else {
             return false;
         }
+    }).catch(() => {
+        return false;
     });
 }
 

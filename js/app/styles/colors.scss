@@ -53,11 +53,26 @@ $edit-recipes-submit-button-bg:             $green-3;
 $edit-recipes-reset-button-bg:              $grey-2;
 $edit-recipes-delete-button-bg:             $red-3;
 
-//modal window
-$modal-header-background-color:     $blue-1;
-$modal-text-background-color:       white;
-$modal-footer-background-color:     $blue-2;
+//modal dialog
+$modal-header-background-color: $blue-1;
+$modal-header-text-color:       $blue-4;
 
-$modal-header-text-color:     $blue-3;
-$modal-text-text-color:       black;
-$modal-footer-text-color:     $blue-3;
+$modal-text-background-color:   white;
+$modal-text-text-color:         black;
+
+$modal-footer-background-color: $blue-2;
+$modal-footer-text-color:       $blue-3;
+
+$modal-primary-button-bg-color: $green-2;
+
+//error dialog
+$error-header-background-color: $red-2;
+$error-header-text-color:       $red-5;
+
+$error-text-background-color:   white;
+$error-text-text-color:         $red-4;
+
+$error-footer-text-color:       $grey-5;
+$error-footer-background-color: $grey-1;
+
+$error-primary-button-bg-color: $grey-3;

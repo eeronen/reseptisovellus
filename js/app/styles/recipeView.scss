@@ -61,17 +61,28 @@ ul {
     &__ingredient-quantity {
         display: inline-block;
         width: 90px;
+        min-width: 90px;
+        height: 20px;
         margin: .5em 0;
         color: $ingredient-quantity-color;
         font-weight: bold;
+    }
+
+    &__ingredient-container {
+        display: flex;
+    }
+
+    &__ingredient-name {
+        align-self: center;
     }
 }
 
 .instructionsList {
     &__instruction {
         color: $recipe-instruction-color;
-        margin-top: 5px;
-        margin-bottom: 5px;
+        margin-top: 10px;
+        margin-bottom: 10px;
+        text-align: justify;
     }
 }
 .description{

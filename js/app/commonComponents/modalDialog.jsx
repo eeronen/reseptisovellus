@@ -1,5 +1,6 @@
 import React from "react";
 import ReactDOM from "react-dom";
+import _ from "underscore";
 
 export function showErrorDialog(error) {
     const errorHeader = error.header || "Otsikko";
@@ -11,7 +12,7 @@ export function showErrorDialog(error) {
     )
 }
 
-export function hideErrorDialog() {
+export function hideDialog() {
     ReactDOM.render(null, document.getElementById("modal-root"))
 }
 
@@ -22,14 +23,29 @@ function ErrorDialog(props) {
         <div className="error-dialog__message">{props.message}</div>
         <div className="error-dialog__footer">
             <div className="error-dialog__footer__buttons">
-                <button className="error-dialog__primary-button" onClick={hideErrorDialog}>Sulje</button>
+                <button className="error-dialog__primary-button" onClick={hideDialog}>Sulje</button>
             </div>
         </div>
     </div>
     </div>
 }
 
-export function ModalDialog(props) {
+export function showModalDialog(props) {
+    const headerText = props.header || "Imoitus";
+    const messageText = props.message || "";
+    const primaryAction = props.primaryAction || _.noop;
+
+    ReactDOM.render(
+        <ModalDialog header={headerText} message={messageText} primaryAction={primaryAction} />,
+        document.getElementById("modal-root")
+    );
+}
+
+function ModalDialog(props) {
+    const onPrimaryClick = () => {
+        props.primaryAction();
+        hideDialog();
+    }
     console.log("modal dialog")
     return <div className="modal-dialog__background">
     <div className="modal-dialog">
@@ -37,7 +53,7 @@ export function ModalDialog(props) {
         <div className="modal-dialog__message">{props.message}</div>
         <div className="modal-dialog__footer">
             <div className="modal-dialog__footer__buttons">
-                <button className="modal-dialog__primary-button" onClick={hideErrorDialog}>Sulje</button>
+                <button className="modal-dialog__primary-button" onClick={onPrimaryClick}>Ok</button>
             </div>
         </div>
     </div>

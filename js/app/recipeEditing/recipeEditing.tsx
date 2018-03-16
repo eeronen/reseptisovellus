@@ -4,6 +4,7 @@ import { Recipe, Ingredient, newSubtitle } from "../recipe";
 import { BasicInfoForm } from "./BasicInfoForm";
 import { IngredientListForm } from "./IngredientListForm";
 import { InstructionListForm } from "./InstructionsListForm";
+import { showModalDialog } from "../commonComponents/modalDialog";
 import * as _ from "underscore";
 
 //@ts-ignore
@@ -160,16 +161,34 @@ export class RecipeEditing extends React.Component <{recipeName: string}, Recipe
 
     onSubmit() {
         if (this.props.recipeName === "uusi") {
-            this.recipeService.putRecipe(this.state).then(this.redirectToFrontpage);
+            this.recipeService.putRecipe(this.state).then(() => {
+                showModalDialog({
+                    header: "Valmis",
+                    message: "Resepti lisätty onnistuneesti.",
+                    primaryAction: this.redirectToFrontpage
+                });
+            });
         } else {
-            this.recipeService.editRecipe(this.state).then(this.redirectToFrontpage);
+            this.recipeService.editRecipe(this.state).then(() => {
+                showModalDialog({
+                    header: "Valmis",
+                    message: "Resepti päivitetty onnistuneesti.",
+                    primaryAction: this.redirectToFrontpage
+                });
+            });
         }
     }
 
     deleteRecipe() {
         const confirmation = confirm('Haluatko varmasti poistaa tämän reseptin?');
         if (confirmation) {
-            this.recipeService.deleteRecipe(this.props.recipeName).then(this.redirectToFrontpage);
+            this.recipeService.deleteRecipe(this.props.recipeName).then(() => {
+                showModalDialog({
+                    header: "Valmis",
+                    message: "Resepti poistettu onnistuneesti.",
+                    primaryAction: this.redirectToFrontpage
+                });
+            });
         }
     }
 
@@ -193,7 +212,7 @@ export class RecipeEditing extends React.Component <{recipeName: string}, Recipe
                                      removeInstruction={this.removeInstruction}
                                      moveInstruction={this.moveInstruction} />
             </div>
-            <button className="submitbutton submit" onClick={this.onSubmit}>Lisää</button>
+            <button className="submitbutton submit" onClick={this.onSubmit}>{this.isNewRecipe() ? "Lisää" : "Tallenna"}</button>
             {!this.isNewRecipe() &&
             <button className="submitbutton reset" onClick={this.updateRecipe}>Peru muutokset</button>}
             {!this.isNewRecipe() &&

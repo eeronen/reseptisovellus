@@ -3,13 +3,13 @@
 
 nav {
     a {
-        padding: 5px 10px;
+        padding: 10px 10px;
         text-decoration: none;
         display: inline-block;
         background-color: $navbar-text-color;
         color: $dark-text-color;
         border-radius: 4px;
-        margin: 0.3em;
+        margin: 0.4em;
     }
     a:visited, a:link {
         color: $dark-text-color;
@@ -23,5 +23,17 @@ nav {
 .navigation-bar{
     background-color: $navbar-background-color;
     padding: 0.7em;
+
+    &__link-container {
+        display: flex;
+        flex-direction: column;
+        margin-top: 1em;
+    }
+
+    &__menu-icon {
+        height: 2em;
+        width: 2em;
+        margin-left: 0.3em;
+    }
 }
 

@@ -81,13 +81,15 @@ function IngredientList(props: {ingredients: Ingredient[], portionMultiplier: nu
             if (ingredient.subtitle) {
                 return <div className="ingredientList__ingredient-subtitle" key={index}>{ingredient.subtitle}</div>
             } else {
-                return <li key={index}>
-                        <div className="ingredientList__ingredient-quantity">
-                            {ingredient.quantity !== 0 && 
-                                RoundTo2Decimals(ingredient.quantity * props.portionMultiplier)} {ingredient.unit
-                            }
-                        </div>
-                    {ingredient.name}
+                return <li className="ingredientList__ingredient-container" key={index}>
+                    <div className="ingredientList__ingredient-quantity">
+                        {ingredient.quantity !== 0 && 
+                            RoundTo2Decimals(ingredient.quantity * props.portionMultiplier)} {ingredient.unit
+                        }
+                    </div>
+                    <div className="ingredientList__ingredient-name">
+                        {ingredient.name}
+                    </div>
                 </li>
             }
         });

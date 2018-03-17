@@ -19,7 +19,8 @@ export function IngredientListForm(props:IngredientListFormProps):any {
         <IngredientsList ingredients={props.recipe.ingredients}
                          valueChangeHandler={props.valueChangeHandler}
                          removeIngredient={props.removeIngredient}
-                         moveIngredient={props.moveIngredient}/>
+                         moveIngredient={props.moveIngredient}
+                         addIngredient={props.addIngredient}/>
         <button className="recipeform-add-button"
                 type="button"
                 onClick={() => props.addIngredient(newSubtitle())}>Lisää alaotsikko</button>
@@ -33,7 +34,8 @@ type IngredientListProps = {
     ingredients:Ingredient[],
     valueChangeHandler: any,
     removeIngredient: any,
-    moveIngredient: Function
+    moveIngredient: Function,
+    addIngredient: Function
 }
 
 function IngredientsList(props:IngredientListProps):any {
@@ -75,7 +77,8 @@ function IngredientsList(props:IngredientListProps):any {
                 <label className="recipeform-block">Nimi:
                     <input className="recipeform__input ingredient-name-field"
                            onChange={event => props.valueChangeHandler(index, "name", event.target.value)}
-                           value={ingredient.name} />
+                           value={ingredient.name}
+                           onKeyDown={(event) => {if (event.key = 'Enter') {props.addIngredient(newIngredient())}}} />
                 </label>
             </div>
             <img src={deleteIcon}

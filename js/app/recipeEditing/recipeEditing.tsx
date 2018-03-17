@@ -103,7 +103,7 @@ export class RecipeEditing extends React.Component <{recipeName: string}, Recipe
             swapIndex++;
         }
 
-        if(swapIndex < 0 || swapIndex >= this.state.instructions.length) {
+        if(swapIndex < 0 || swapIndex >= this.state.ingredients.length) {
             return;
         }
 

@@ -40,7 +40,7 @@ export class PrivateRoute extends React.Component<any,{isLoggedIn:boolean, isLoa
 
     render() {
         if(this.state.isLoaded) {
-            return <Route {...this.props.rest} render={props =>
+            return <Route path={this.props.path} render={props =>
                 this.state.isLoggedIn
                 ? <this.props.component {...props} />
                 : <this.LoginPage />

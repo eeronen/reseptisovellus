@@ -46,7 +46,6 @@ function ModalDialog(props) {
         props.primaryAction();
         hideDialog();
     }
-    console.log("modal dialog")
     return <div className="modal-dialog__background">
     <div className="modal-dialog">
         <div className="modal-dialog__header">{props.header}</div>

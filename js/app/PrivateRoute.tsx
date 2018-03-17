@@ -2,47 +2,80 @@ import React from "react";
 import { Redirect, Route } from "react-router-dom";
 import * as $ from 'jquery';
 import { environment } from '../environments/environment'
+import { LoadingSpinner } from "./commonComponents/loadSpinner";
+import _ from "underscore";
 
-const auth = {
-    isAuthenthicated: false,
-    login() {
-        this.isAuthenthicated = true;
-    },
-    logout() {
-        this.isAuthenthicated = false;
+
+export class PrivateRoute extends React.Component<any,{isLoggedIn:boolean, isLoaded:boolean, isFirstTry: boolean}> {
+    constructor(props) {
+        super(props);
+        this.state = {
+            isLoaded: false,
+            isLoggedIn: false,
+            isFirstTry: true
+        };
+
+        this.checkAuthenthication();
+
+        _.bindAll(this,
+            "handleLogin",
+            "LoginPage"
+        );
     }
-}
 
-export function PrivateRoute({component: Component, ...rest}) {
-    return <Route {...rest} render={props =>
-        auth.isAuthenthicated
-        ? <Component {...props} />
-        : <Redirect to={{pathname: "/kirjaudu"}} />
-    } />
-}
+    async checkAuthenthication() {
+        try {
+            const isValid = await checkTokenValidity(localStorage.getItem("auth_token"))
+            this.setState({
+                isLoaded: true,
+                isLoggedIn: isValid
+            });
+        } catch {
+            this.setState({
+                isLoaded: true,
+                isLoggedIn: false
+            });
+        }
+    }
 
-export function checkAuthenthication() {
-    checkTokenValidity(localStorage.getItem("auth_token")).then(isValid => {
-        auth.isAuthenthicated = isValid;
-    });
-}
+    render() {
+        if(this.state.isLoaded) {
+            return <Route {...this.props.rest} render={props =>
+                this.state.isLoggedIn
+                ? <this.props.component {...props} />
+                : <this.LoginPage />
+            } />
+        } else {
+            return <LoadingSpinner/>;
+        }
+    }
 
-export function LoginPage(props:any) {
-    return <div className="content">
-    <div className="login-header">Salasana vaaditaan
-        <input id="password-input" type="password" className="password-input" />
-        <button className="submitbutton submit" onClick={() => {
-            const password = (document.getElementById("password-input") as HTMLInputElement).value;
-            onSubmit(password)
-        }}>Kirjaudu</button>
-    </div>
-    </div>
-}
+    LoginPage() {
+        return <div className="content">
+        <div className="login-header">Salasana vaaditaan</div>
+        <div className="login-page__content">
+        <input  id="password-input" 
+                type="password" 
+                className={this.state.isFirstTry ? "password-input" : "password-input incorrect-password"} 
+                onKeyPress={(event) => {if (event.key === 'Enter') {this.handleLogin()}}}/>
+        <button className="submitbutton login" onClick={this.handleLogin}>Kirjaudu</button>
+        </div>
+        </div>
+    }
+    
+    async handleLogin() {
+        const password = (document.getElementById("password-input") as HTMLInputElement).value;
+        this.setState({
+            isLoaded: false
+        });
 
-function onSubmit(password:any) {
-    login(password).then(() => {
-        window.location.replace(window.location.origin + "/#/hallitse");        
-    });
+        await login(password);
+        
+        this.setState({
+            isLoggedIn: true,
+            isLoaded: true
+        });
+    }
 }
 
 function login(password: string) {
@@ -54,7 +87,6 @@ function login(password: string) {
     }).then((res: any) => {
         if (res !== "Unathorized") {
             localStorage.setItem('auth_token', res);
-            auth.login()
         }
     });
 }

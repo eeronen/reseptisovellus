@@ -58,6 +58,7 @@ export class PrivateRoute extends React.Component<any,{isLoggedIn:boolean, isLoa
                 type="password" 
                 className={this.state.isFirstTry ? "password-input" : "password-input incorrect-password"} 
                 onKeyPress={(event) => {if (event.key === 'Enter') {this.handleLogin()}}}/>
+        {this.state.isFirstTry ? null : <div className="login-incorrect-password-text">Virheellinen salasana</div>}
         <button className="submitbutton login" onClick={this.handleLogin}>Kirjaudu</button>
         </div>
         </div>
@@ -69,12 +70,20 @@ export class PrivateRoute extends React.Component<any,{isLoggedIn:boolean, isLoa
             isLoaded: false
         });
 
-        await login(password);
-        
-        this.setState({
-            isLoggedIn: true,
-            isLoaded: true
-        });
+        try {
+            await login(password);
+            
+            this.setState({
+                isLoggedIn: true,
+                isLoaded: true
+            });
+        } catch {
+            this.setState({
+                isLoggedIn:false,
+                isLoaded: true,
+                isFirstTry: false
+            });
+        }
     }
 }
 

@@ -19,15 +19,27 @@
     border-color: #ccc;
     background-color: white;
     box-sizing: border-box;
-    margin-bottom: 2em;
     &:focus{
         outline: 0;
         border-color: $login-input-focus-border;
         box-shadow: 0 0 2px 2px $login-input-focus-border;
     }
+    &.incorrect-password {
+        border-color: $login-input-incorrect-border;
+        outline: 0;
+        box-shadow: 0 0 2px 2px $login-input-incorrect-border;
+        
+    }
+}
+
+.login-incorrect-password-text {
+    margin-top: 5px;
+    font-size: 0.9em;
+    color: $login-input-incorrect-border;
 }
 
 .submitbutton.login {
+    margin-top: 2em;
     background-color: $login-submit-bg-color;
     color: $login-submit-text-color;
 }

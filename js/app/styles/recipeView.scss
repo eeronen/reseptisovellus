@@ -66,6 +66,7 @@ ul {
         margin: .5em 0;
         color: $ingredient-quantity-color;
         font-weight: bold;
+        cursor: pointer;
     }
 
     &__ingredient-container {

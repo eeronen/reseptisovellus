@@ -1,5 +1,6 @@
 import React from "react";
 import { Recipe } from "../recipe";
+import { CATEGORIES } from "../constants";
 
 export function BasicInfoForm(props: {recipe: Recipe, changeHandler: any}) {
     return <div className="recipeform-group recipeform_basic-info">
@@ -38,11 +39,7 @@ export function BasicInfoForm(props: {recipe: Recipe, changeHandler: any}) {
 }
 
 function CategoryOptions(): any {
-    const categories = ["Pääruuat", "Leivät", "Kastikkeet",
-                        "Lisukkeet", "Juomat", "Perusohjeet",
-                        "Makeat", "Muut"];
-
-    return categories.map(category => {
+    return CATEGORIES.map(category => {
         return <option key={category}>{category}</option>
     })
 }

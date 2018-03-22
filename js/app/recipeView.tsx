@@ -1,14 +1,18 @@
 import React from 'react';
+import _ from "underscore";
 import { Link } from "react-router-dom";
 import { RecipeService } from "./services/recipeservice";
 import { Recipe, Ingredient } from "./recipe";
 import { LoadingSpinner } from "./commonComponents/loadSpinner";
 import { RoundTo2Decimals } from "./utils/maths";
+import { Modal } from "./commonComponents/modalDialog";
 
 interface RecipeViewState {
     recipe: Recipe,
     portions: number,
     portionMultiplier: number
+    isInEditMode: boolean
+    editableIndex: number
 }
 
 export class RecipeView extends React.Component<{recipeName: string}, RecipeViewState>  {
@@ -22,17 +26,21 @@ export class RecipeView extends React.Component<{recipeName: string}, RecipeView
         this.state = {
             recipe: new Recipe(),
             portions: 0,
-            portionMultiplier: 1
+            portionMultiplier: 1,
+            isInEditMode: false,
+            editableIndex: 0
         };        
 
         this.updateRecipe();
+
+        _.bindAll(this,"showEditPortionsDialog","calculateNewPortions")
     }
 
     async updateRecipe() {
         const recipe = await this.recipeService.getRecipe(this.recipeName);
         this.setState({
             recipe: recipe,
-            portions: recipe.portions,
+            portions: recipe.portions
         });
     }
 
@@ -45,13 +53,46 @@ export class RecipeView extends React.Component<{recipeName: string}, RecipeView
 
             <ul className="ingredientList">
                 <IngredientList ingredients={this.state.recipe.ingredients}
-                                portionMultiplier={this.state.portionMultiplier} />
+                                portionMultiplier={this.state.portionMultiplier}
+                                showEditDialog={this.showEditPortionsDialog}/>
             </ul>
 
             <ol>
                 <InstructionList instructions={this.state.recipe.instructions} />
             </ol>
+            {this.state.isInEditMode ? <Modal>
+                <div className="modal-dialog__background">
+                    <div className="modal-dialog">
+                        <div className="modal-dialog__header">Muuta aineksen määrää</div>
+                        <div className="modal-dialog__message">{this.state.recipe.ingredients[this.state.editableIndex].name}:
+                            <input  className="modal-dialog__input"
+                                    type="number"
+                                    id="modal-input"
+                                    min="0"
+                                    max="100000"
+                                    onKeyDown={event => event.key === 'Enter' ? this.calculateNewPortions() : null}/>
+                        </div>
+                        <div className="modal-dialog__footer">
+                            <div className="modal-dialog__footer__buttons">
+                                <button className="modal-dialog__secondary-button" onClick={() => this.setState({isInEditMode:false})}>Peruuta</button>                                
+                                <button className="modal-dialog__primary-button" onClick={this.calculateNewPortions}>Ok</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </Modal> : null}
         </div>;
+    }
+
+    calculateNewPortions() {
+        const newQuantity = Number((document.getElementById("modal-input") as HTMLInputElement).value);
+        const originalQuantity = this.state.recipe.ingredients[this.state.editableIndex].quantity;
+        const newPortions = newQuantity/originalQuantity*this.state.recipe.portions;
+
+        this.setState({
+            isInEditMode: false
+        });
+        this.updatePortions(newPortions);
     }
 
     updatePortions(newPortions) {
@@ -61,6 +102,21 @@ export class RecipeView extends React.Component<{recipeName: string}, RecipeView
                 portions : newPortions,
                 portionMultiplier: newPortionMultiplier
             });
+        }
+    }
+
+    showEditPortionsDialog(ingredientIndex:number) {
+        if (this.state.recipe.ingredients[ingredientIndex].quantity !== 0) {
+            this.setState({
+                editableIndex: ingredientIndex,
+                isInEditMode: true
+            });
+        }
+    }
+
+    componentDidUpdate() {
+        if (this.state.isInEditMode) {
+            document.getElementById("modal-input").focus();
         }
     }
 }
@@ -75,14 +131,14 @@ function InstructionList(props: {instructions: string[]}): any {
     }
 }
 
-function IngredientList(props: {ingredients: Ingredient[], portionMultiplier: number}): any {
+function IngredientList(props: {ingredients: Ingredient[], portionMultiplier: number, showEditDialog:Function}): any {
     if(props.ingredients.length !== 0) {
         return props.ingredients.map((ingredient, index) => {
             if (ingredient.subtitle) {
                 return <div className="ingredientList__ingredient-subtitle" key={index}>{ingredient.subtitle}</div>
             } else {
                 return <li className="ingredientList__ingredient-container" key={index}>
-                    <div className="ingredientList__ingredient-quantity">
+                    <div className="ingredientList__ingredient-quantity" onClick={() => props.showEditDialog(index)}>
                         {ingredient.quantity !== 0 && 
                             RoundTo2Decimals(ingredient.quantity * props.portionMultiplier)} {ingredient.unit
                         }
@@ -99,14 +155,22 @@ function IngredientList(props: {ingredients: Ingredient[], portionMultiplier: nu
 }
 
 function PortionControl(props: {portions: number, updatePortions: Function}): JSX.Element {
-    const handlePlusClick = () => props.updatePortions(props.portions + 1);
-    const handleMinusClick = () => props.updatePortions(props.portions - 1);  
+    const handlePlusClick = () => {
+        Number.isInteger(props.portions) ?
+            props.updatePortions(props.portions + 1) :
+            props.updatePortions(Math.ceil(props.portions));
+    }
+    const handleMinusClick = () => {
+        Number.isInteger(props.portions) ?
+            props.updatePortions(props.portions - 1) :
+            props.updatePortions(Math.floor(props.portions));
+    }
     
     if (props.portions !== 0) {
         return <div className="portion-control__container">
             <label className="portion-control__portions-label">Annokset</label>
             <div onClick={handleMinusClick} className="portion-control__change-portions">-</div>
-            <div className="portion-control__change-portions portion-control__portion-number">{props.portions}</div>
+            <div className="portion-control__change-portions portion-control__portion-number">{RoundTo2Decimals(props.portions)}</div>
             <div onClick={handlePlusClick} className="portion-control__change-portions">+</div>            
         </div>
     } else {

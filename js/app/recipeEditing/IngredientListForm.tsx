@@ -47,7 +47,9 @@ function IngredientsList(props:IngredientListProps):any {
                 <label className="recipeform-block">Alaotsikko:
                         <input className="recipeform__input ingredient-subtitle-field"
                                onChange={(event) => props.valueChangeHandler(index, "subtitle", event.target.value)}
-                               value={ingredient.subtitle} />
+                               value={ingredient.subtitle} 
+                               onKeyDown={(event) => {if (event.key === 'Enter') {props.addIngredient(newIngredient());}}} />
+                        />
                 </label>
             </div>
             <img src={deleteIcon}
@@ -78,7 +80,7 @@ function IngredientsList(props:IngredientListProps):any {
                     <input className="recipeform__input ingredient-name-field"
                            onChange={event => props.valueChangeHandler(index, "name", event.target.value)}
                            value={ingredient.name}
-                           onKeyDown={(event) => {if (event.key = 'Enter') {props.addIngredient(newIngredient())}}} />
+                           onKeyDown={(event) => {if (event.key === 'Enter') {props.addIngredient(newIngredient());}}} />
                 </label>
             </div>
             <img src={deleteIcon}

@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 import { RecipeService } from "./services/recipeservice";
 import { Recipe, Ingredient } from "./recipe";
 import { LoadingSpinner } from "./commonComponents/loadSpinner";
-import { RoundTo2Decimals } from "./utils/maths";
+import { RoundTo2Decimals, RoundToOneDecimal } from "./utils/maths";
 import { Modal } from "./commonComponents/modalDialog";
 
 interface RecipeViewState {
@@ -25,7 +25,7 @@ export class RecipeView extends React.Component<{recipeName: string}, RecipeView
         this.recipeService = new RecipeService();
         this.state = {
             recipe: new Recipe(),
-            portions: 0,
+            portions: 1,
             portionMultiplier: 1,
             isInEditMode: false,
             editableIndex: 0
@@ -48,8 +48,9 @@ export class RecipeView extends React.Component<{recipeName: string}, RecipeView
         return <div className="recipe-details__content">
             <div className="recipe-details__header">{this.recipeName}</div>
 
+            {this.state.recipe.portions !== 0 &&
             <PortionControl portions={this.state.portions}
-                            updatePortions={this.updatePortions.bind(this)} />
+                            updatePortions={this.updatePortions.bind(this)} />}
 
             <ul className="ingredientList">
                 <IngredientList ingredients={this.state.recipe.ingredients}
@@ -87,7 +88,9 @@ export class RecipeView extends React.Component<{recipeName: string}, RecipeView
     calculateNewPortions() {
         const newQuantity = Number((document.getElementById("modal-input") as HTMLInputElement).value);
         const originalQuantity = this.state.recipe.ingredients[this.state.editableIndex].quantity;
-        const newPortions = newQuantity/originalQuantity*this.state.recipe.portions;
+        const portionsOnRecipe = this.state.recipe.portions || 1;
+        
+        const newPortions = newQuantity/originalQuantity*portionsOnRecipe;
 
         this.setState({
             isInEditMode: false
@@ -97,7 +100,8 @@ export class RecipeView extends React.Component<{recipeName: string}, RecipeView
 
     updatePortions(newPortions) {
         if (newPortions > 0) {
-            const newPortionMultiplier = newPortions !== 0 ? newPortions / this.state.recipe.portions : 1
+            const recipePortions = this.state.recipe.portions || 1;
+            const newPortionMultiplier = newPortions !== 0 ? newPortions / recipePortions : 1
             this.setState({
                 portions : newPortions,
                 portionMultiplier: newPortionMultiplier
@@ -166,14 +170,10 @@ function PortionControl(props: {portions: number, updatePortions: Function}): JS
             props.updatePortions(Math.floor(props.portions));
     }
     
-    if (props.portions !== 0) {
-        return <div className="portion-control__container">
-            <label className="portion-control__portions-label">Annokset</label>
-            <div onClick={handleMinusClick} className="portion-control__change-portions">-</div>
-            <div className="portion-control__change-portions portion-control__portion-number">{RoundTo2Decimals(props.portions)}</div>
-            <div onClick={handlePlusClick} className="portion-control__change-portions">+</div>            
-        </div>
-    } else {
-        return null;
-    }
+    return <div className="portion-control__container">
+        <label className="portion-control__portions-label">Annokset</label>
+        <div onClick={handleMinusClick} className="portion-control__change-portions">-</div>
+        <div className="portion-control__change-portions portion-control__portion-number">{RoundToOneDecimal(props.portions)}</div>
+        <div onClick={handlePlusClick} className="portion-control__change-portions">+</div>            
+    </div>
 }

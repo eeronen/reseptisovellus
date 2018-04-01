@@ -7,6 +7,7 @@ import { RecipeView } from "./recipeView";
 import { RecipeEditing } from "./recipeEditing/recipeEditing";
 import { ManageRecipes } from "./manageRecipesView";
 import { PrivateRoute } from "./PrivateRoute";
+import { RecipeFiltering } from "./recipeFiltering";
 
 export class App extends React.Component {
     render() {
@@ -19,6 +20,7 @@ export class App extends React.Component {
                     <Route path="/resepti/:recipeName" component={recipeViewComponent} />
                     <Route path="/reseptin-muokkaus/:recipeName" component={recipeEditingComponent} />
                     <PrivateRoute path="/hallitse" component={ManageRecipes} />
+                    <Route path="/suodata" component={RecipeFiltering} />
                 </div>
             </HashRouter>
         </div>

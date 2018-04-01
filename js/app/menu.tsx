@@ -39,6 +39,7 @@ export class Menu extends React.Component<{}, {isExpanded: boolean}> {
                         <a onClick={this.collapseMenu} href='#/reseptit/Kaikki'>Kaikki reseptit</a>
                         <a onClick={this.collapseMenu} href='#/reseptin-muokkaus/uusi'>Uusi resepti</a>
                         <a onClick={this.collapseMenu} href='#/hallitse'>Hallitse reseptejä</a>
+                        <a onClick={this.collapseMenu} href="#/suodata">Suodata reseptejä</a>
                     </div>
                 </nav>
             )

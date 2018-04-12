@@ -14,6 +14,7 @@ export const BASIC_INGREDIENTS = [
     "vettä",
     "suolaa",
     "pippuria",
+    "soodaa",
 ]
 
 export const STAPLES = [
@@ -33,9 +34,34 @@ export const STAPLES = [
     "lihalientä",
     "kalalientä",
     "kanalientä",
+    "riisiä",
+    "kananmunaa",
+    "hiivaa",
+    "öljyä",
+    "maissijauhoa",
+    "sinappia",
+    "ruisjauhoa",
+    "perunajauhoja",
+
 ]
 
 export const INGREDIENT_CLASSES = {
+    Alkoholit: [
+        "punaviiniä",
+        "valkoviiniä",
+        "kuohuviiniä",
+        "konjakkia",
+        "vaaleaa rommia",
+        "tummaa rommia",
+    ],
+    Leivonta: [
+        "leivinjauhetta",
+        "korppujauhoja",
+        "siirappia",
+        "tomusokeria",
+        "vaniljakastikejauhetta",
+
+    ],
     Proteiinit: [
         "porsaan jauhelihaa",
         "jauhelihaa",
@@ -59,11 +85,14 @@ export const INGREDIENT_CLASSES = {
         "basilikaa",
         "oreganoa",
         "tilliä",
+        "sitruunamelissaa",
+        "minttua",
+        "rakuunaa",
+        "kirveliä",
+
     ],
     Mausteet: [
         "inkivääriä",
-        "rakuunaa",
-        "kirveliä",
         "valkopippuria",
         "cayenepippuria",
         "juustokuminaa",
@@ -81,6 +110,11 @@ export const INGREDIENT_CLASSES = {
         "mustapippuria",
         "vanilja-aromia",
         "tähtianista",
+        "kanelia",
+        "savustettua paprikajauhetta",
+        "sumakkia",
+        "soijaa",
+
     ],
     Vihannekset: [
         "kaalia",
@@ -105,7 +139,9 @@ export const INGREDIENT_CLASSES = {
         "pinaattia",
         "porkkanaa",
         "sieniä",
-        "persikkaa",        
+        "persikkaa",
+        "kirsikkatomaattia",
+
     ]
 }
 
@@ -129,6 +165,7 @@ export const SUBSTITUTES = {
         "riisiviinietikkaa",
         "punaviinietikkaa",
         "valkoviinietikkaa",
+        "viinietikkaa"
     ],
     kananmunaa: [
         "kananmunaa",
@@ -145,6 +182,56 @@ export const SUBSTITUTES = {
     sitruunaa: [
         "sitruunaa",
         "sitruunan mehua",
-        "sitruunan kuorta"
+        "sitruunamehua",
+        "sitruunan kuorta",
+        "sitruunankuorta"
+    ],
+    valkosipulia: [
+        "valkosipulia",
+        "valkosipulin kynttä",
+        "valkosipulinkynttä",        
+    ],
+    öljyä: [
+        "öljyä",
+        "rypsiöljyä",
+        "oliiviöljyä"
+    ],
+    hunajaa: [
+        "hunajaa",
+        "juoksevaa hunajaa"
+    ],
+    tärkkelystä: [
+        "tärkkelystä",
+        "maissijauhoa",
+        "perunajauhoa",
+        "maissijauhoja",
+        "perunajauhoja",
+    ],
+    paprikaa :[
+        "paprikaa",
+        "vihreää paprikaa",
+        "keltaista paprikaa",
+        "punaista paprikaa"
     ]
 }
+
+export const IGNORED_WORDS = [
+    "hienonnettua",
+    "rouhittua",
+    "viipaleina",
+    "kuutioina",
+    "tuoretta",
+    "jauhettua",
+    "viipaloituna",
+    "kuorittuna",
+    "voiteluun",
+    "raastettua",
+    "hienonnettuna",
+    "suikaloitua",
+    "pilkottuna",
+    "koristeeksi",
+    "hienonnettuja",
+    "kokonaista",
+    "rouhittuja",
+    "iso"
+] 

@@ -1,20 +1,32 @@
 import React from "react";
 import _ from "underscore";
+import $ from "jquery";
 import { getAllIngredients } from "./services/recipeservice";
-import { INGREDIENT_CLASSES, SUBSTITUTES } from "./constants";
+import { INGREDIENT_CLASSES, SUBSTITUTES, IGNORED_WORDS } from "./constants";
+//@ts-ignore
+import ArrowIcon from "../assets/menu-arrow.png";
 
-interface filterProps {}
-
-interface filterState {
-    filters: any
+interface Filter {
+    name: string,
+    isChecked: boolean
 }
 
-export class RecipeFiltering extends React.Component<filterProps, filterState> {
+interface CategorizedFilters {
+    [key: string]: Filter[]
+}
+
+interface Props {}
+
+interface State {
+    filters: CategorizedFilters
+}
+
+export class RecipeFiltering extends React.Component<Props, State> {
     constructor(props) {
         super(props);
         _.bindAll(this,"checkRecipe");
         this.state = {
-            filters: []
+            filters: {}
         };
         getAllIngredients().then(ingredients => {
             this.setState({
@@ -32,13 +44,13 @@ export class RecipeFiltering extends React.Component<filterProps, filterState> {
     }
 
     checkRecipe(category:string ,index: number) {
-        this.state.filters[category][index].isChecked = !this.state.filters[category][index].isChecked
+        this.state.filters[category][index].isChecked = !this.state.filters[category][index].isChecked;
         this.setState({
             filters: this.state.filters
-        })
+        });
     }
 
-    getAppliedFilters() {
+    getAppliedFilters(): Filter[] {
         let appliedFilters = [];
         for (const category in this.state.filters) {
             this.state.filters[category].forEach(ingredient => {
@@ -55,10 +67,11 @@ export class RecipeFiltering extends React.Component<filterProps, filterState> {
     }
 }
 
-function CategoryList(props) {
-    return (<div className="filter-list">
+function CategoryList(props: {filters: CategorizedFilters, checkFunction: Function}) {
+    return (<div className="filter-list__container">
         {_.keys(props.filters).map((category) => (
-            <ul className="filter-list" key={category}>{category}
+            <ul className="filter-list collapsed" key={category}>
+                <CategoryTitle category={category} />
                 <IngredientList ingredients={props.filters[category]}
                                 checkFunction={props.checkFunction}
                                 category={category}/>
@@ -67,7 +80,14 @@ function CategoryList(props) {
     </div>)
 }
 
-function IngredientList(props) {
+function CategoryTitle(props: {category:string}) {
+    return <div className="filter-list__title" onClick={e => $(e.target).closest(".filter-list").toggleClass("collapsed")}>
+        <img className="filter-list__title__icon" src={ArrowIcon} />
+        {props.category}
+    </div>
+}
+
+function IngredientList(props: {ingredients: any, checkFunction: Function, category: string}) {
     return props.ingredients.map((ingredient, index) => (
         <li className={"filter-item" + (ingredient.isChecked ? " checked" : "")}
             key={ingredient.name}
@@ -75,10 +95,10 @@ function IngredientList(props) {
     ))
 }
 
-function categorizeIngredients(allIngredients:string[]) {
+function categorizeIngredients(allIngredients:string[]): CategorizedFilters {
     const categorized = {};
     allIngredients.forEach(ingredient => {
-        const ingredientToAdd = findSubstitute(ingredient);
+        const ingredientToAdd = stripIngredientName(findSubstitute(ingredient));
         
         const category = findCategory(ingredientToAdd);
 
@@ -94,7 +114,7 @@ function categorizeIngredients(allIngredients:string[]) {
     return categorized;
 }
 
-function findSubstitute(ingredient: string) {
+function findSubstitute(ingredient: string): string {
     for (const substitute in SUBSTITUTES) {
         if (SUBSTITUTES[substitute].includes(ingredient)) {
             return substitute
@@ -103,11 +123,25 @@ function findSubstitute(ingredient: string) {
     return ingredient;
 }
 
-function findCategory(ingredient:string) {
+function findCategory(ingredient:string): string {
     for (const ingredientClass in INGREDIENT_CLASSES) {
         if (INGREDIENT_CLASSES[ingredientClass].includes(ingredient)) {
             return ingredientClass;
         }
     }
     return "Muut";
+}
+
+function stripIngredientName(word:string): string {
+    const splitted = word.split(" ")
+    if (splitted.length === 1) {
+        return word;
+    } else {
+        for (const ignoreWord of IGNORED_WORDS) {
+            if (splitted.indexOf(ignoreWord) !== -1) {
+                splitted.splice(splitted.indexOf(ignoreWord), 1);
+            }
+        }
+        return splitted.join(" ")
+    }
 }

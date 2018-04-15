@@ -1,14 +1,12 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import _ from "underscore";
-import $ from "jquery";
 import { getAllIngredients, getRecipes } from "../../services/recipeservice";
 import { Recipe } from "../../recipe";
 import { SUBSTITUTES } from "./filteringConstants";
-import { categorizeIngredients, findSubstitute, findCategory, stripIngredientName, filterRecipes } from "./filteringFunctions";
+import { categorizeIngredients, filterRecipes } from "./filteringFunctions";
 import { Filter, CategorizedFilters } from "./filteringInterfaces";
-//@ts-ignore
-import ArrowIcon from "../../../assets/menu-arrow.png";
+import { FilterMenu } from "./filterMenu";
 
 interface Props {}
 
@@ -21,7 +19,7 @@ interface State {
 export class RecipeFiltering extends React.Component<Props, State> {
     constructor(props) {
         super(props);
-        _.bindAll(this,"checkRecipe", "resetAppliedFilters", "toggleFilterMenu");
+        _.bindAll(this,"checkRecipe", "resetAppliedFilters");
         this.state = {
             filters: {},
             recipes: [],
@@ -40,26 +38,13 @@ export class RecipeFiltering extends React.Component<Props, State> {
     render() {
         console.log(this.getAppliedFilters());
         return <div className="filter-content">
-            <div className="filter-menu__expand" onClick={this.toggleFilterMenu}>{this.state.showFilters ? "Piilota" : "Näytä"} suodattimet</div>
-            <div className={this.state.showFilters ? "filter-menu" : "filter-menu hidden"}>
-            <div className="filters">
-                <CategoryList filters={this.state.filters}
-                            checkFunction={this.checkRecipe}/>
-            </div>
-            <div className="filter-menu__buttons">
-                <div className="filter-menu__buttons__empty" onClick={this.resetAppliedFilters}>Tyhjennä suodattimet</div>
-            </div>
-            </div>
+            <FilterMenu filters={this.state.filters}
+                        checkRecipe={this.checkRecipe}
+                        resetFilters={this.resetAppliedFilters}/>
             <div className="filtered-recipes">
                 <FilteredRecipes recipes={this.state.recipes} filters={this.getAppliedFilters()}/>
             </div>
         </div>
-    }
-
-    toggleFilterMenu() {
-        this.setState({
-            showFilters: !this.state.showFilters
-        });
     }
 
     checkRecipe(category:string ,index: number) {
@@ -120,32 +105,4 @@ function FilteredRecipes(props:{recipes: Recipe[], filters: string[]}) {
             : <div className="filtered-recipes__list__no-results">Ei reseptejä</div>
         }
     </ul>
-}
-
-function CategoryList(props: {filters: CategorizedFilters, checkFunction: Function}) {
-    return (<div className="filter-list__container">
-        {_.keys(props.filters).map((category) => (
-            <ul className="filter-list collapsed" key={category}>
-                <CategoryTitle category={category} />
-                <IngredientList ingredients={props.filters[category]}
-                                checkFunction={props.checkFunction}
-                                category={category}/>
-            </ul>
-        ))}
-    </div>)
-}
-
-function CategoryTitle(props: {category:string}) {
-    return <div className="filter-list__title" onClick={e => $(e.target).closest(".filter-list").toggleClass("collapsed")}>
-        <img className="filter-list__title__icon" src={ArrowIcon} />
-        {props.category}
-    </div>
-}
-
-function IngredientList(props: {ingredients: any, checkFunction: Function, category: string}) {
-    return props.ingredients.map((ingredient, index) => (
-        <li className={"filter-item" + (ingredient.isChecked ? " checked" : "")}
-            key={ingredient.name}
-            onClick={() => props.checkFunction(props.category, index)}>{ingredient.name}</li>
-    ))
 }

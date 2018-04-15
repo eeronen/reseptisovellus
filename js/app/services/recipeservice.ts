@@ -8,7 +8,7 @@ import { environment } from '../../environments/environment'
 import * as $ from 'jquery';
 import _ from "underscore";
 import { showErrorDialog } from "../commonComponents/modalDialog";
-import { BASIC_INGREDIENTS } from "../constants";
+import { BASIC_INGREDIENTS } from "../components/filtering/filteringConstants";
 
 const serverUrl = environment.apiUrl;
 

@@ -14,16 +14,18 @@ interface Props {}
 
 interface State {
     filters: CategorizedFilters,
-    recipes: Recipe[]
+    recipes: Recipe[],
+    showFilters: boolean
 }
 
 export class RecipeFiltering extends React.Component<Props, State> {
     constructor(props) {
         super(props);
-        _.bindAll(this,"checkRecipe", "resetAppliedFilters");
+        _.bindAll(this,"checkRecipe", "resetAppliedFilters", "toggleFilterMenu");
         this.state = {
             filters: {},
-            recipes: []
+            recipes: [],
+            showFilters: false
         };
         getAllIngredients().then(ingredients => {
             this.setState({
@@ -38,17 +40,26 @@ export class RecipeFiltering extends React.Component<Props, State> {
     render() {
         console.log(this.getAppliedFilters());
         return <div className="filter-content">
-            <div className="filter-menu__buttons">
-                <button className="filter-menu__buttons__empty" onClick={this.resetAppliedFilters}>Tyhjennä suodattimet</button>
-            </div>
+            <div className="filter-menu__expand" onClick={this.toggleFilterMenu}>{this.state.showFilters ? "Piilota" : "Näytä"} suodattimet</div>
+            <div className={this.state.showFilters ? "filter-menu" : "filter-menu hidden"}>
             <div className="filters">
                 <CategoryList filters={this.state.filters}
                             checkFunction={this.checkRecipe}/>
+            </div>
+            <div className="filter-menu__buttons">
+                <div className="filter-menu__buttons__empty" onClick={this.resetAppliedFilters}>Tyhjennä suodattimet</div>
+            </div>
             </div>
             <div className="filtered-recipes">
                 <FilteredRecipes recipes={this.state.recipes} filters={this.getAppliedFilters()}/>
             </div>
         </div>
+    }
+
+    toggleFilterMenu() {
+        this.setState({
+            showFilters: !this.state.showFilters
+        });
     }
 
     checkRecipe(category:string ,index: number) {
@@ -98,11 +109,16 @@ export class RecipeFiltering extends React.Component<Props, State> {
 
 function FilteredRecipes(props:{recipes: Recipe[], filters: string[]}) {
     console.log(filterRecipes(props.filters, props.recipes));
+    const filteredRecipes = filterRecipes(props.filters, props.recipes);
+
     return <ul className="filtered-recipes__list">
-        {filterRecipes(props.filters, props.recipes).map(recipeName =>
-        <li className="filtered-recipes__list__item" key={recipeName}> 
-            <Link to={"/resepti/" + recipeName} className="filtered-recipes__list__item__link">{recipeName}</Link>
-        </li>)}
+        {filteredRecipes.length !== 0 
+            ? filteredRecipes.map(recipeName =>
+                <li className="filtered-recipes__list__item" key={recipeName}> 
+                    <Link to={"/resepti/" + recipeName} className="filtered-recipes__list__item__link">{recipeName}</Link>
+                </li>)
+            : <div className="filtered-recipes__list__no-results">Ei reseptejä</div>
+        }
     </ul>
 }
 

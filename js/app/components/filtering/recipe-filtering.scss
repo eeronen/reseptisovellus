@@ -1,9 +1,39 @@
 @import 'colors';
 @import 'common';
 
-h4 {
-    position: relative;
+.filter-content {
+    margin-top: 1em;
 }
+
+.filter-menu{
+    border-style: solid;
+    border-width: 6px 2px 2px 2px;
+    border-radius: 4px;
+    padding: 1em;
+    border-color: $blue-2 $grey-1 $grey-1 $grey-1;
+    margin-top: 1em;
+    &__expand {
+        background-color: $blue-2;
+        padding: 0.75em;
+        display: inline-block;
+        border-radius: 5px;
+    }
+    &.hidden {
+        display: none;
+    }
+    &__buttons {
+        display: flex;
+        flex-direction: row-reverse;
+
+        &__empty {
+            display: inline-block;
+            padding: 0.75em;
+            border-radius: 5px;
+            background-color: $grey-2;
+        }
+    }
+}
+
 .filter-list {
     list-style-type: none;
     padding: 0;
@@ -14,7 +44,7 @@ h4 {
         display: flex;
         font-size: 1.5em;
         font-weight: bold;
-        color: $categorylist-text-color;
+        color: $blue-3;
         align-items: center;
 
         &__icon {

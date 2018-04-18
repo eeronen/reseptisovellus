@@ -1,15 +1,10 @@
-const HTMLWebpackPlugin = require('html-webpack-plugin');
-const HTMLWebpackPluginConfig = new HTMLWebpackPlugin({
-    template: __dirname + '/js/index.html',
-    filename: 'index.html',
-    inject: 'body'
-})
+const path = require('path');
 
 module.exports = {
-    entry: __dirname + '/js/index.js',
+    entry: path.join(__dirname, 'js','index.js'),
     output: {
-        filename: 'bundle.js',
-        path: __dirname + '/build'
+        filename: '[hash].bundle.js',
+        path: path.join(__dirname, 'build')
     },
     module: {
         loaders: [
@@ -31,14 +26,16 @@ module.exports = {
             {
                 test: /\.(png|svg|jpg|gif)$/,
                 use: [
-                    'file-loader'
+                    {
+                        loader: 'file-loader',
+                        options: {
+                            name: path.join('assets', '[hash].[ext]')
+                        }
+                    }
                 ]
             }
         ]
     },
-    plugins: [
-        HTMLWebpackPluginConfig
-    ],
     resolve: {
         extensions: ['.js', '.jsx', '.ts', '.tsx', '.scss']
     },

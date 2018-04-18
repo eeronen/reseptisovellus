@@ -1,8 +1,11 @@
+const path = require('path');
 const merge = require('webpack-merge');
 const webpack = require('webpack');
 const common = require('./webpack.config.js');
 const MinifyPlugin = require("babel-minify-webpack-plugin");
 const CopyWebpackPlugin = require('copy-webpack-plugin');
+const CleanWebpackPlugin = require('clean-webpack-plugin');
+const HTMLWebpackPlugin = require('html-webpack-plugin');
 
 module.exports = merge(common, {
     plugins: [
@@ -11,8 +14,14 @@ module.exports = merge(common, {
             'process.env.NODE_ENV': JSON.stringify('production')
         }),
         new CopyWebpackPlugin([
-            'js/manifest.json',
+            path.join('js', 'manifest.json'),
             'favicon.png'
-        ])
+        ]),
+        new CleanWebpackPlugin(['build']),
+        new HTMLWebpackPlugin({
+            template: path.join(__dirname, 'js','index.html'),
+            filename: '[hash].index.html',
+            inject: 'body'
+        })
     ]
 });

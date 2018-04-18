@@ -55,8 +55,6 @@ export function stripIngredientName(word:string): string {
 }
 
 export function filterRecipes(filters:string[], recipes: Recipe[]):string[] {
-    if (filters.length === 0) { return [] }
-
     const availableRecipes = recipes.filter(recipe => {
         const ingredients = recipe.ingredients.map(ingredient => ingredient.name)
             .filter(ingredientName => !!ingredientName)

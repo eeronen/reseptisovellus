@@ -20,7 +20,6 @@ export class App extends React.Component {
                     <Route path="/resepti/:recipeName" component={recipeViewComponent} />
                     <Route path="/reseptin-muokkaus/:recipeName" component={recipeEditingComponent} />
                     <PrivateRoute path="/hallitse" component={ManageRecipes} />
-                    <Route path="/suodata" component={RecipeFiltering} />
                 </div>
             </HashRouter>
         </div>

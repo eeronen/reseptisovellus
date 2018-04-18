@@ -6,14 +6,12 @@
 @import '../commonComponents/loadSpinner';
 @import '../commonComponents/modalDialog';
 @import './loginPage';
+@import '../components/filtering/recipe-filtering';
 
 body {
     background-color: #efefef;
     margin: 0;
-}
-
-* {
-    font-family: Arial, Helvetica, sans-serif;
+    font-family: 'Courier New', Courier, monospace;
 }
 
 .content-container {

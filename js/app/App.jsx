@@ -7,6 +7,7 @@ import { RecipeView } from "./recipeView";
 import { RecipeEditing } from "./recipeEditing/recipeEditing";
 import { ManageRecipes } from "./manageRecipesView";
 import { PrivateRoute } from "./PrivateRoute";
+import { RecipeFiltering } from "./components/filtering/recipeFiltering";
 
 export class App extends React.Component {
     render() {

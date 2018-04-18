@@ -1,0 +1,148 @@
+@import 'colors';
+@import 'common';
+
+.filter-content {
+    margin-top: 1em;
+}
+
+.filter-menu{
+    border-style: solid;
+    border-width: 6px 2px 2px 2px;
+    border-radius: 4px;
+    padding: 1em;
+    border-color: $blue-3 $grey-1 $grey-1 $grey-1;
+    margin-top: 1em;
+    &__expand {
+        background-color: $blue-2;
+        padding: 0.75em;
+        display: inline-block;
+        border-radius: 5px;
+    }
+    &.hidden {
+        display: none;
+    }
+    &__buttons {
+        display: flex;
+        flex-direction: row-reverse;
+
+        &__empty {
+            display: inline-block;
+            padding: 0.75em;
+            border-radius: 5px;
+            background-color: $grey-2;
+        }
+    }
+}
+
+.filter-list {
+    list-style-type: none;
+    padding: 0;
+    width: 100%;
+    max-width: 20em;
+
+    &__title {
+        display: flex;
+        font-size: 1.5em;
+        font-weight: bold;
+        color: $blue-3;
+        align-items: center;
+
+        &__icon {
+            width: 0.7em;
+            height: 0.7em;
+            padding: 0.4em;
+            border-width: 1px;
+            border-radius: 50%;
+            border-color: #666666;
+            border-style: solid;
+            margin-right: 0.5em;
+            transform: rotate(90deg);
+        }
+    }
+    &.collapsed{
+        & li {
+            display: none;
+        }
+        & .filter-list__title__icon {
+            transform: rotate(0deg);
+        }
+    }
+}
+
+.filter-item {
+    cursor: pointer;
+    position: relative;
+    left: 0;
+    background-color: $blue-1;
+    color: $blue-3;
+    margin-top: .5em;
+    margin-bottom: .5em;
+    margin-left: 3em;
+    border-radius: 0.2em;
+    padding: 0.7em 0.5em;
+
+    &.checked {
+        background-color: $blue-2;
+        color: $blue-4;
+
+        &:hover {
+            background-color: $blue-3;
+            color: $blue-5;
+            left: .1em;
+        }
+    }
+
+    &:hover {
+        color: $blue-5;
+        background-color: $blue-2;
+        left: .1em;
+    }
+
+    &:active {
+        background-color: $blue-3;
+    }
+
+    .text {
+        position: relative;
+        top: -3px;
+    }
+}
+
+.filtered-recipes {
+    &__list {
+        list-style-type: none;
+        padding: 0;
+        width: 100%;
+        max-width: 20em;
+
+        &__item {
+            cursor: pointer;
+            position: relative;
+            left: 0;
+            background-color: $categorylist-background-color;
+            color: $categorylist-text-color;
+            margin-top: .5em;
+            margin-bottom: .5em;
+            border-radius: 0.2em;
+            &__link {
+                display: block;
+                height: 100%;
+                text-decoration: none;
+                padding: 0.7em 0.5em;
+        
+                &:visited, &:link{
+                    color: inherit;
+                }
+            }
+            &:hover {
+                color: $categorylist-text-color;
+                background-color: $categorylist-hover-color;
+                left: .1em;
+            }
+        
+            &:active {
+                background-color: $categorylist-active-color
+            }
+        }
+    }
+}

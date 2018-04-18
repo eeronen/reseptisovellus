@@ -10,7 +10,7 @@
     border-width: 6px 2px 2px 2px;
     border-radius: 4px;
     padding: 1em;
-    border-color: $blue-2 $grey-1 $grey-1 $grey-1;
+    border-color: $blue-3 $grey-1 $grey-1 $grey-1;
     margin-top: 1em;
     &__expand {
         background-color: $blue-2;
@@ -73,8 +73,8 @@
     cursor: pointer;
     position: relative;
     left: 0;
-    background-color: $blue-2;
-    color: $blue-4;
+    background-color: $blue-1;
+    color: $blue-3;
     margin-top: .5em;
     margin-bottom: .5em;
     margin-left: 3em;
@@ -82,12 +82,12 @@
     padding: 0.7em 0.5em;
 
     &.checked {
-        color: $blue-2;
-        background-color: $blue-4;
+        background-color: $blue-2;
+        color: $blue-4;
 
         &:hover {
-            background-color: $blue-2;
-            color: $blue-4;
+            background-color: $blue-3;
+            color: $blue-5;
             left: .1em;
         }
     }

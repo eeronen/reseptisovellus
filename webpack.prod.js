@@ -20,7 +20,7 @@ module.exports = merge(common, {
         new CleanWebpackPlugin(['build']),
         new HTMLWebpackPlugin({
             template: path.join(__dirname, 'js','index.html'),
-            filename: '[hash].index.html',
+            filename: 'index.html',
             inject: 'body'
         })
     ]

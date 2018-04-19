@@ -12,10 +12,45 @@
 
   <link rel="icon" href="favicon.png">
   <link rel="manifest" href="manifest.json">
+  <style>
+    .startup-spinner {
+      height: 8em;
+      width: 8em;
+      border-color: #DCF5FA;
+      border-radius: 50%;
+      border-top: #0888A0;
+      border-right: #0888A0;
+      border-width: 1em;
+      border-style: solid;
+      animation: spin 2s linear infinite;
+      -webkit-animation: spin 2s linear infinite;
+      margin: auto;
+      margin-top: 20%
+    }
+
+    @keyframes spin {
+      0% {transform: rotate(0deg);}
+      100% {transform: rotate(360deg);}
+    }
+
+    @-webkit-keyframes spin {
+      0% {-webkit-transform: rotate(0deg);}
+      100% {-webkit-transform: rotate(360deg);}
+    }
+  </style>
 </head>
 
 <body>
-  <div id="app"></div>
+  <div id="app">
+    <div class="startup-spinner"></div>
+    <p style="position: absolute;bottom: 0px;">Jos sivu ei lataudu, varmista että selaimessasi on JavaScript päällä.</p>
+    <script>
+        window.onerror = function() {
+              alert("Virhe avatessa sivua. Varmista, että selaimesi on ES6 yhteensopiva tai yritä uudelleen.");
+        };
+    </script>
+    
+  </div>
   <div id="modal-root"></div>
 </body>
 </html>

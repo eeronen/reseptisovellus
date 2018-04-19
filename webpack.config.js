@@ -1,4 +1,5 @@
 const path = require('path');
+const ExtractTextWebpackPlugin = require('extract-text-webpack-plugin');
 
 module.exports = {
     entry: path.join(__dirname, 'js','index.js'),
@@ -20,8 +21,11 @@ module.exports = {
             },
             {
                 test: /\.scss$/,
-                loaders: ["style-loader", "css-loader", "sass-loader"],
                 exclude: /node_modules/,
+                use: ExtractTextWebpackPlugin.extract({
+                    fallback: "style-loader",
+                    use: ["css-loader", "sass-loader"]
+                })
             },
             {
                 test: /\.(png|svg|jpg|gif)$/,
@@ -36,6 +40,9 @@ module.exports = {
             }
         ]
     },
+    plugins: [
+        new ExtractTextWebpackPlugin("[hash].styles.css")
+    ],
     resolve: {
         extensions: ['.js', '.jsx', '.ts', '.tsx', '.scss']
     },

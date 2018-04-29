@@ -34,6 +34,11 @@ export async function getAllIngredients() {
 
 }
 
+export async function getRecipeNames(): Promise<string[]> {
+    const recipes = await getRecipes();
+    return recipes.map(recipe => recipe.name);
+}
+
 export class RecipeService {
     private serverUrl: string;
 
@@ -115,7 +120,7 @@ export class RecipeService {
         console.log('virhe tapahtui', error);
         error = {
             header: "Virhe!",
-            msg: "Reseptiserveriin ei saatu yhteyttä, yritä hetken päästä uudestaan."
+            message: "Reseptiserveriin ei saatu yhteyttä, yritä hetken päästä uudestaan."
         }
         showErrorDialog(error);
         return Promise.reject(error.message || error);

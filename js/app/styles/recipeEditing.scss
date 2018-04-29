@@ -99,12 +99,13 @@ label.recipeform-block{
         border-color: $edit-input-focus-border;
         box-shadow: 0 0 2px 2px $edit-input-focus-shadow;
     }
-    &.ng-invalid{
+    &--error{
         background-color: $invalid-value-background-color;
         border-color: $invalid-value-border-color;
         &:focus{
             box-shadow: 0 0 2px 2px $invalid-value-background-color;
             border-width: 2px;
+            border-color: $invalid-value-border-color;        
         }
     }
 }
@@ -131,4 +132,10 @@ label.recipeform-block{
     resize: vertical;
     margin-top: 0px;
     margin-bottom: 0px;
+}
+
+.recipeform__error {
+    font-weight: normal;
+    font-size: 0.9em;
+    color: $invalid-value-border-color;
 }

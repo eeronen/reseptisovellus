@@ -73,7 +73,8 @@ export class RecipeEditing extends React.Component<{ recipeName: string }, recip
 
     async updateRecipe() {
         const recipe = await this.recipeService.getRecipe(this.props.recipeName);
-        this.setState({ recipe: recipe });
+        await this.setState({ recipe: recipe });
+        this.validateAllFields();
     }
 
     handleInputChange(event): void {
@@ -90,11 +91,9 @@ export class RecipeEditing extends React.Component<{ recipeName: string }, recip
     }
 
     async validateField(name: string, parsedValue: string) {
-        //await new Promise(resolve => setTimeout(resolve, 1000));
-
         switch (name) {
             case "name":
-                const status = await ValidateName(parsedValue);
+                const status = await ValidateName(parsedValue, this.props.recipeName);
                 this.state.formErrors[name].message = status.message;
                 this.state.formErrors[name].isValid = status.isValid;
                 break;

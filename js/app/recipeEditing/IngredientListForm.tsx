@@ -49,7 +49,6 @@ function IngredientsList(props:IngredientListProps):any {
                                onChange={(event) => props.valueChangeHandler(index, "subtitle", event.target.value)}
                                value={ingredient.subtitle} 
                                onKeyDown={(event) => {if (event.key === 'Enter') {props.addIngredient(newIngredient());}}} />
-                        />
                 </label>
             </div>
             <img src={deleteIcon}

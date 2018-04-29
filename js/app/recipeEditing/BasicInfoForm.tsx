@@ -2,13 +2,15 @@ import React from "react";
 import { Recipe } from "../recipe";
 import { CATEGORIES } from "../constants";
 
-export function BasicInfoForm(props: {recipe: Recipe, changeHandler: any}) {
+export function BasicInfoForm(props: {recipe: Recipe, changeHandler: any, formErrors: {[key: string]: string}}) {
+    console.log(props.formErrors);
     return <div className="recipeform-group recipeform_basic-info">
         <label className="recipeform-block">Reseptin nimi:
             <input  className="recipeform__input"
                     name="name"
                     value={props.recipe.name}
                     onChange={props.changeHandler} />
+            <div className="recipeform__error">{props.formErrors.name}</div>
         </label>
 
         <label className="recipeform-block">Kategoria:

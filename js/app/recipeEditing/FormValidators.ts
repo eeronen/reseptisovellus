@@ -9,11 +9,7 @@ export async function ValidateName(name:string, recipeName: string): Promise<{is
     }
 
     const allRecipes = await getRecipeNames();
-    if (
-        recipeName !== "uusi"
-        && recipeName !== name
-        && allRecipes.indexOf(name) !== -1
-    ) {
+    if (allRecipes.indexOf(name) !== -1 && !(recipeName === "uusi" || recipeName === name)) {
         return {
             isValid: false,
             message: "Saman niminen resepti on jo olemassa"

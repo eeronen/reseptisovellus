@@ -36,7 +36,6 @@ export class RecipeFiltering extends React.Component<Props, State> {
     }
 
     render() {
-        console.log(this.getAppliedFilters());
         return <div className="filter-content">
             <FilterMenu filters={this.state.filters}
                         checkRecipe={this.checkRecipe}
@@ -93,7 +92,6 @@ export class RecipeFiltering extends React.Component<Props, State> {
 }
 
 function FilteredRecipes(props:{recipes: Recipe[], filters: string[]}) {
-    console.log(filterRecipes(props.filters, props.recipes));
     const filteredRecipes = filterRecipes(props.filters, props.recipes);
 
     return <ul className="filtered-recipes__list">

@@ -18,7 +18,6 @@ export function categorizeIngredients(allIngredients:string[]): CategorizedFilte
             categorized[category] = [{name:ingredientToAdd, isChecked: false}];
         }
     })
-    console.log(categorized["Muut"].length)
     return categorized;
 }
 

@@ -1,13 +1,23 @@
-export function ValidateName(name:string): {isValid: boolean, message: string} {
+import { getRecipeNames } from "../services/recipeservice";
+
+export async function ValidateName(name:string): Promise<{isValid: boolean, message: string}> {
     if (name.length === 0) {
         return {
             isValid: false,
             message: "Reseptillä täytyy olla nimi"
         };
-    } else {
-        return {
-            isValid: true,
-            message: ""
-        };
     }
+
+    const allRecipes = await getRecipeNames();
+    if (allRecipes.indexOf(name) !== -1) {
+        return {
+            isValid: false,
+            message: "Saman niminen resepti on jo olemassa"
+        } 
+    }
+    
+    return {
+        isValid: true,
+        message: ""
+    };
 }

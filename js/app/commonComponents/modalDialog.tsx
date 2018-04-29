@@ -2,9 +2,14 @@ import React from "react";
 import ReactDOM from "react-dom";
 import _ from "underscore";
 
-export function showErrorDialog(error) {
+interface IGenericDialog {
+    header?: string,
+    message?: string
+}
+
+export function showErrorDialog(error: IGenericDialog) {
     const errorHeader = error.header || "Otsikko";
-    const errorMessage = error.msg || "serveriin ei saatu yhteyttä";
+    const errorMessage = error.message || "Tuntematon virhe";
 
     ReactDOM.render(
         <ErrorDialog header={errorHeader} message={errorMessage} />,
@@ -30,7 +35,10 @@ function ErrorDialog(props) {
     </div>
 }
 
-export function showModalDialog(props) {
+interface IModalDialog extends IGenericDialog {
+    primaryAction: Function
+}
+export function showModalDialog(props: IModalDialog) {
     const headerText = props.header || "Imoitus";
     const messageText = props.message || "";
     const primaryAction = props.primaryAction || _.noop;
@@ -62,6 +70,8 @@ function ModalDialog(props) {
 const modalRoot = document.getElementById("modal-root");
 
 export class Modal extends React.Component {
+    el: any;
+    
     constructor(props) {
         super(props);
         this.el = document.createElement('div');

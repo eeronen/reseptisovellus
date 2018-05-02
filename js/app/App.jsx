@@ -1,13 +1,14 @@
 import React from 'react';
 import { HashRouter, Route, Link } from "react-router-dom";
-import { Menu } from './menu';
-import { CategoryList } from "./categoryList";
-import { RecipeList } from "./recipeList";
-import { RecipeView } from "./recipeView";
-import { RecipeEditing } from "./recipeEditing/recipeEditing";
-import { ManageRecipes } from "./manageRecipesView";
-import { PrivateRoute } from "./PrivateRoute";
+import { Menu } from './components/menu/menu';
+import { CategoryList } from "./components/listViews/categoryList";
+import { RecipeList } from "./components/listViews/recipeList";
+import { RecipeView } from "./components/recipeView/recipeView";
+import { RecipeEditing } from "./components/recipeEditing/recipeEditing";
+import { ManageRecipes } from "./components/listViews/manageRecipesView";
+import { PrivateRoute } from "./utils/PrivateRoute";
 import { RecipeFiltering } from "./components/filtering/recipeFiltering";
+import { LandingPage } from "./components/landingPage/landingPage";
 
 export class App extends React.Component {
     render() {
@@ -15,7 +16,8 @@ export class App extends React.Component {
             <Menu />
             <HashRouter hashType="slash">
                 <div className="content-container">
-                    <Route exact path="/" component={CategoryList} />
+                    <Route exact path="/" component={LandingPage} />
+                    <Route exact path="/reseptit" component={CategoryList} />
                     <Route path="/reseptit/:category" component={recipeListComponent} />
                     <Route path="/resepti/:recipeName" component={recipeViewComponent} />
                     <Route path="/reseptin-muokkaus/:recipeName" component={recipeEditingComponent} />

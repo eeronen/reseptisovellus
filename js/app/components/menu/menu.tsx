@@ -1,7 +1,7 @@
 import React from 'react';
 import _ from "underscore";
 //@ts-ignore
-import MenuIcon from "../assets/menu-icon.png";
+import MenuIcon from "../../../assets/menu-icon.png";
 
 export class Menu extends React.Component<{}, {isExpanded: boolean}> {
     constructor(props) {
@@ -36,7 +36,7 @@ export class Menu extends React.Component<{}, {isExpanded: boolean}> {
                     <img className="navigation-bar__menu-icon" src={MenuIcon} onClick={this.collapseMenu} />
                     <div className="navigation-bar__link-container">
                         <a onClick={this.collapseMenu} href='#/'>Etusivu</a>
-                        <a onClick={this.collapseMenu} href='#/reseptit/Kaikki'>Kaikki reseptit</a>
+                        <a onClick={this.collapseMenu} href='#/reseptit'>Reseptit</a>
                         <a onClick={this.collapseMenu} href='#/reseptin-muokkaus/uusi'>Uusi resepti</a>
                         <a onClick={this.collapseMenu} href='#/hallitse'>Hallitse reseptejä</a>
                     </div>

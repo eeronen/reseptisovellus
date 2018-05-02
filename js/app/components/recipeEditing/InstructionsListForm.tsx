@@ -1,9 +1,9 @@
 import React from "react";
-import { Recipe } from "../recipe";
+import { Recipe } from "../../recipe";
 import { MoveButtons } from "./recipeEditing";
 
 //@ts-ignore
-import Image from "../../assets/trash-icon.png";
+import * as Image from "../../../assets/trash-icon.png";
 
 type InstructionListFormProps = {
     recipe: Recipe,

@@ -1,9 +1,9 @@
 import React from 'react';
-import { RecipeService } from './services/recipeservice';
 import { Link } from "react-router-dom";
-import { Recipe } from "./recipe";
-import { LoadingSpinner } from "./commonComponents/loadSpinner";
-import { RecipeFiltering } from "./components/filtering/recipeFiltering";
+import { RecipeService } from '../../services/recipeservice';
+import { Recipe } from "../../recipe";
+import { LoadingSpinner } from "../../commonComponents/loadSpinner";
+import { RecipeFiltering } from "../../components/filtering/recipeFiltering";
 
 export class RecipeList extends React.Component<{ category: string }, { recipes: Recipe[] }> {
     private recipeService: RecipeService;

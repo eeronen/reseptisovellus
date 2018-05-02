@@ -1,4 +1,4 @@
-import { getRecipeNames } from "../services/recipeservice";
+import { getRecipeNames } from "../../services/recipeservice";
 
 export async function ValidateName(name:string, recipeName: string): Promise<{isValid: boolean, message: string}> {
     if (name.length === 0) {

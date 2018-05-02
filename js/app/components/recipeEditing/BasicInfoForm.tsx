@@ -1,6 +1,6 @@
 import React from "react";
-import { Recipe } from "../recipe";
-import { CATEGORIES } from "../constants";
+import { Recipe } from "../../recipe";
+import { CATEGORIES } from "../../constants";
 
 interface IFormErrors {
     [key: string]: {

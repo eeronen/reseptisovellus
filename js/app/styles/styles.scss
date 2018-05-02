@@ -1,12 +1,13 @@
-@import './menu';
-@import './categoryList';
-@import './recipeList';
-@import './recipeView';
-@import './recipeEditing';
+@import '../components/menu/menu';
+@import '../components/listViews/categoryList';
+@import '../components/listViews/recipeList';
+@import '../components/recipeView/recipeView';
+@import '../components/recipeEditing/recipeEditing';
 @import '../commonComponents/loadSpinner';
 @import '../commonComponents/modalDialog';
 @import './loginPage';
 @import '../components/filtering/recipe-filtering';
+@import '../components/landingPage/landing-page';
 
 body {
     background-color: #efefef;

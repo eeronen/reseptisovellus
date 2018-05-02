@@ -1,8 +1,8 @@
 import React from "react";
 import { Redirect, Route } from "react-router-dom";
 import * as $ from 'jquery';
-import { environment } from '../environments/environment'
-import { LoadingSpinner } from "./commonComponents/loadSpinner";
+import { environment } from '../../environments/environment'
+import { LoadingSpinner } from "../commonComponents/loadSpinner";
 import _ from "underscore";
 
 

@@ -1,15 +1,15 @@
 import React from "react";
-import { RecipeService } from "../services/recipeservice";
-import { Recipe, Ingredient, newSubtitle } from "../recipe";
+import { RecipeService } from "../../services/recipeservice";
+import { Recipe, Ingredient, newSubtitle } from "../../recipe";
 import { BasicInfoForm } from "./BasicInfoForm";
 import { IngredientListForm } from "./IngredientListForm";
 import { InstructionListForm } from "./InstructionsListForm";
-import { showModalDialog, showErrorDialog } from "../commonComponents/modalDialog";
+import { showModalDialog, showErrorDialog } from "../../commonComponents/modalDialog";
 import * as _ from "underscore";
 import { ValidateName } from "./FormValidators";
 
 //@ts-ignore
-import arrowIcon from "../../assets/arrow-up.png";
+import arrowIcon from "../../../assets/arrow-up.png";
 
 interface recipeEditingState {
     recipe: Recipe,

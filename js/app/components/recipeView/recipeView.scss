@@ -12,6 +12,16 @@ ul {
     font-weight: bold;
 
     font-family: $header-font;
+
+    &__favorite {
+        display: inline;
+        margin-left: 0.5em;
+        font-size: 1.25em;
+        color: #999999;
+        &.favorite {
+            color: $yellow-4;
+        }
+    }
 }
 
 .portion-control{

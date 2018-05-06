@@ -6,13 +6,15 @@ import { Recipe, Ingredient } from "../../recipe";
 import { LoadingSpinner } from "../../commonComponents/loadSpinner";
 import { RoundTo2Decimals, RoundToOneDecimal } from "../../utils/maths";
 import { Modal } from "../../commonComponents/modalDialog";
+import { toggleFavorite, isFavorite } from "../../utils/favoriteUtils";
 
 interface RecipeViewState {
     recipe: Recipe,
     portions: number,
-    portionMultiplier: number
-    isInEditMode: boolean
-    editableIndex: number
+    portionMultiplier: number,
+    isInEditMode: boolean,
+    editableIndex: number,
+    isFavorite: boolean
 }
 
 export class RecipeView extends React.Component<{recipeName: string}, RecipeViewState>  {
@@ -28,12 +30,13 @@ export class RecipeView extends React.Component<{recipeName: string}, RecipeView
             portions: 1,
             portionMultiplier: 1,
             isInEditMode: false,
-            editableIndex: 0
+            editableIndex: 0,
+            isFavorite: isFavorite(this.props.recipeName)
         };        
 
         this.updateRecipe();
 
-        _.bindAll(this,"showEditPortionsDialog","calculateNewPortions")
+        _.bindAll(this,"showEditPortionsDialog","calculateNewPortions", "onFavoriteClicked")
     }
 
     async updateRecipe() {
@@ -44,9 +47,23 @@ export class RecipeView extends React.Component<{recipeName: string}, RecipeView
         });
     }
 
+    onFavoriteClicked() {
+        toggleFavorite(this.state.recipe.name);
+        this.setState({
+            isFavorite: isFavorite(this.state.recipe.name)
+        });
+    }
+
     render() {
         return <div className="recipe-details__content">
-            <div className="recipe-details__header">{this.recipeName}</div>
+            <div className="recipe-details__header">
+                {this.recipeName}
+                <div className={`recipe-details__header__favorite${this.state.isFavorite ? " favorite": ""}`}
+                     onClick={this.onFavoriteClicked}
+                >
+                    {this.state.isFavorite ? "★": "☆"}
+                </div>
+            </div>
 
             {this.state.recipe.portions !== 0 &&
             <PortionControl portions={this.state.portions}

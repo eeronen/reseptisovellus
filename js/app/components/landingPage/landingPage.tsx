@@ -1,4 +1,7 @@
 import React from "react";
+import { Link } from "react-router-dom";
+import { getFavorites } from "../../utils/favoriteUtils";
+//@ts-ignore
 import * as Logo from "../../../assets/logo.png";
 
 interface LandingPageProps {}
@@ -12,6 +15,7 @@ export class LandingPage extends React.Component<LandingPageProps, LandingPageSt
     render() {
         return <div className="landing-page__container">
             <LandingPageTitle />
+            <FavoriteList />
         </div>
     }
 }
@@ -21,4 +25,16 @@ function LandingPageTitle() {
         <img className="landing-page__title__logo" src={Logo} />
         <div className="landing-page__title__title">Reseptivihko</div>       
     </a>
+}
+
+function FavoriteList() {
+    const favorites = getFavorites();
+    return <div className="landing-page__favorites__container">
+        <ul className="landing-page__favorites__list">
+            <div className="landing-page__favorites__list__title">Omat suosikit</div>
+            {favorites.map(recipe => <li key={recipe} className="landing-page__favorites__list__item">
+                <Link className="landing-page__favorites__list__item__link" to={"/resepti/" + recipe}>{recipe}</Link>
+            </li>)}
+        </ul>
+    </div>
 }

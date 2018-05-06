@@ -6,7 +6,7 @@ import { Recipe, Ingredient } from "../../recipe";
 import { LoadingSpinner } from "../../commonComponents/loadSpinner";
 import { RoundTo2Decimals, RoundToOneDecimal } from "../../utils/maths";
 import { Modal } from "../../commonComponents/modalDialog";
-import { toggleFavourite, isFavourite } from "../../utils/favouriteUtils";
+import { toggleFavorite, isFavorite } from "../../utils/favoriteUtils";
 
 interface RecipeViewState {
     recipe: Recipe,
@@ -14,7 +14,7 @@ interface RecipeViewState {
     portionMultiplier: number,
     isInEditMode: boolean,
     editableIndex: number,
-    isFavourite: boolean
+    isFavorite: boolean
 }
 
 export class RecipeView extends React.Component<{recipeName: string}, RecipeViewState>  {
@@ -31,12 +31,12 @@ export class RecipeView extends React.Component<{recipeName: string}, RecipeView
             portionMultiplier: 1,
             isInEditMode: false,
             editableIndex: 0,
-            isFavourite: isFavourite(this.props.recipeName)
+            isFavorite: isFavorite(this.props.recipeName)
         };        
 
         this.updateRecipe();
 
-        _.bindAll(this,"showEditPortionsDialog","calculateNewPortions", "onFavouriteClicked")
+        _.bindAll(this,"showEditPortionsDialog","calculateNewPortions", "onFavoriteClicked")
     }
 
     async updateRecipe() {
@@ -47,10 +47,10 @@ export class RecipeView extends React.Component<{recipeName: string}, RecipeView
         });
     }
 
-    onFavouriteClicked() {
-        toggleFavourite(this.state.recipe.name);
+    onFavoriteClicked() {
+        toggleFavorite(this.state.recipe.name);
         this.setState({
-            isFavourite: isFavourite(this.state.recipe.name)
+            isFavorite: isFavorite(this.state.recipe.name)
         });
     }
 
@@ -58,10 +58,10 @@ export class RecipeView extends React.Component<{recipeName: string}, RecipeView
         return <div className="recipe-details__content">
             <div className="recipe-details__header">
                 {this.recipeName}
-                <div className={`recipe-details__header__favorite${this.state.isFavourite ? " favorite": ""}`}
-                     onClick={this.onFavouriteClicked}
+                <div className={`recipe-details__header__favorite${this.state.isFavorite ? " favorite": ""}`}
+                     onClick={this.onFavoriteClicked}
                 >
-                    {this.state.isFavourite ? "★": "☆"}
+                    {this.state.isFavorite ? "★": "☆"}
                 </div>
             </div>
 

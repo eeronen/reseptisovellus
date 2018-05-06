@@ -32,6 +32,7 @@ function FavoriteList() {
     return <div className="landing-page__favorites__container">
         <ul className="landing-page__favorites__list">
             <div className="landing-page__favorites__list__title">Omat suosikit</div>
+            {favorites.length === 0 && <div className="landing-page__favorites__list--no-favorites">Ei suosikkeja</div>}
             {favorites.map(recipe => <li key={recipe} className="landing-page__favorites__list__item">
                 <Link className="landing-page__favorites__list__item__link" to={"/resepti/" + recipe}>{recipe}</Link>
             </li>)}

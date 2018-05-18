@@ -7,6 +7,7 @@ import { LoadingSpinner } from "../../commonComponents/loadSpinner";
 import { RoundTo2Decimals, RoundToOneDecimal } from "../../utils/maths";
 import { Modal } from "../../commonComponents/modalDialog";
 import { toggleFavorite, isFavorite } from "../../utils/favoriteUtils";
+import { addToHistory } from "../../utils/historyUtils";
 
 interface RecipeViewState {
     recipe: Recipe,
@@ -45,6 +46,7 @@ export class RecipeView extends React.Component<{recipeName: string}, RecipeView
             recipe: recipe,
             portions: recipe.portions
         });
+        addToHistory(this.state.recipe.name);
     }
 
     onFavoriteClicked() {

@@ -1,6 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { getFavorites } from "../../utils/favoriteUtils";
+import { getHistory } from "../../utils/historyUtils";
 //@ts-ignore
 import * as Logo from "../../../assets/logo.png";
 
@@ -16,6 +17,7 @@ export class LandingPage extends React.Component<LandingPageProps, LandingPageSt
         return <div className="landing-page__container">
             <LandingPageTitle />
             <FavoriteList />
+            <HistoryList />
         </div>
     }
 }
@@ -35,6 +37,19 @@ function FavoriteList() {
             {favorites.length === 0 && <div className="landing-page__favorites__list--no-favorites">Ei suosikkeja</div>}
             {favorites.map(recipe => <li key={recipe} className="landing-page__favorites__list__item">
                 <Link className="landing-page__favorites__list__item__link" to={"/resepti/" + recipe}>{recipe}</Link>
+            </li>)}
+        </ul>
+    </div>
+}
+
+function HistoryList() {
+    const historyItems = getHistory();
+    return <div className="landing-page__history__container">
+        <ul className="landing-page__history__list">
+            <div className="landing-page__history__list__title">Viimeksi katsotut</div>
+            {historyItems.length === 0 && <div className="landing-page__history__list--no-history">Ei edellisiä reseptejä</div>}
+            {historyItems.map(recipe => <li key={recipe} className="landing-page__history__list__item">
+                <Link className="landing-page__history__list__item__link" to={"/resepti/" + recipe}>{recipe}</Link>
             </li>)}
         </ul>
     </div>

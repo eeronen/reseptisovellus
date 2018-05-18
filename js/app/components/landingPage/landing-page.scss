@@ -56,4 +56,35 @@
             }
         }
     }
+    &__history {
+        &__container {
+            display: flex;
+            width: 100%;
+        }
+        &__list {
+            width: 100%;
+            list-style-type: none;
+            &--no-favorites {
+                margin-left: 0.5em;
+                color: $grey-3;
+                font-size: 0.9em;
+                margin-top: 0.3em;                
+            }
+            &__title {
+                font-size: 1.2em;
+                font-weight: bold;
+                margin-bottom: 0.5em;
+                color: $blue-5;
+                border-bottom: 1px solid $blue-2;
+            }
+            &__item {
+                margin-left: 0.5em;
+                margin-top: 0.3em;
+                &__link {
+                    text-decoration: none;
+                    color: $yellow-4;
+                }
+            }
+        }
+    }
 }

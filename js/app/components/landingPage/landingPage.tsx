@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { getFavorites } from "../../utils/favoriteUtils";
 import { getHistory } from "../../utils/historyUtils";
 //@ts-ignore
-import * as Logo from "../../../assets/logo.png";
+import * as Logo from "../../../assets/icon-main.svg";
 
 interface LandingPageProps {}
 interface LandingPageState {}

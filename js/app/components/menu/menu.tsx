@@ -1,7 +1,7 @@
 import React from 'react';
 import _ from "underscore";
 //@ts-ignore
-import MenuIcon from "../../../assets/menu-icon.png";
+import MenuIcon from "../../../assets/icon-menu.svg";
 
 export class Menu extends React.Component<{}, {isExpanded: boolean}> {
     constructor(props) {

@@ -1,9 +1,7 @@
 import React from "react";
 import { Recipe, Ingredient, newSubtitle, newIngredient } from "../../recipe";
-import { MoveButtons } from "./recipeEditing";
+import { MoveButtons, RemoveButton } from "./recipeEditing";
 
-//@ts-ignore
-import * as deleteIcon from "../../../assets/trash-icon.png";
 
 type IngredientListFormProps = {
     recipe: Recipe,
@@ -51,10 +49,7 @@ function IngredientsList(props:IngredientListProps):any {
                                onKeyDown={(event) => {if (event.key === 'Enter') {props.addIngredient(newIngredient());}}} />
                 </label>
             </div>
-            <img src={deleteIcon}
-                    alt="Poista"
-                    className="remove"
-                    onClick={() => props.removeIngredient(index)} />
+            <RemoveButton removeFunction={() => props.removeIngredient(index)} />
             </div>
         } else {
             return <div className="ingredient-block" key={index}>
@@ -82,10 +77,7 @@ function IngredientsList(props:IngredientListProps):any {
                            onKeyDown={(event) => {if (event.key === 'Enter') {props.addIngredient(newIngredient());}}} />
                 </label>
             </div>
-            <img src={deleteIcon}
-                 alt="Poista"
-                 className="remove"
-                 onClick={() => props.removeIngredient(index)}/>
+            <RemoveButton removeFunction={() => props.removeIngredient(index)} />
             </div>
         }
     });

@@ -3,7 +3,7 @@ import _ from "underscore";
 import $ from "jquery";
 import { Filter, CategorizedFilters } from "./filteringInterfaces";
 //@ts-ignore
-import ArrowIcon from "../../../assets/menu-arrow.png";
+import ArrowIcon from "../../../assets/icon-menu-arrow.svg";
 
 interface Props {
     filters: CategorizedFilters,

@@ -9,7 +9,9 @@ import * as _ from "underscore";
 import { ValidateName } from "./FormValidators";
 
 //@ts-ignore
-import arrowIcon from "../../../assets/arrow-up.png";
+import arrowIcon from "../../../assets/icon-arrow.svg";
+//@ts-ignore
+import * as trashIcon from "../../../assets/icon-trash.svg";
 
 interface recipeEditingState {
     recipe: Recipe,
@@ -19,7 +21,7 @@ interface recipeEditingState {
             message: string   
         }
     },
-}
+}trashIcon
 
 const VALIDATED_FIELDS = [
     "name"
@@ -284,5 +286,14 @@ export function MoveButtons(props: { index: number, moveFunction: Function }): J
     return <div className="movebuttons-container">
         <img src={arrowIcon} className="movebutton moveup" onClick={() => props.moveFunction(props.index, "up")} />
         <img src={arrowIcon} className="movebutton movedown" onClick={() => props.moveFunction(props.index, "down")} />
+    </div>
+}
+
+export function RemoveButton(props: {removeFunction: any}) {
+    return <div className="icon-container"
+         onClick={props.removeFunction} >
+            <img src={trashIcon}
+                    alt="Poista"
+                    className="remove" />
     </div>
 }

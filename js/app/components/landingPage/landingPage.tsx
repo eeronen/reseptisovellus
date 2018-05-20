@@ -47,7 +47,7 @@ function HistoryList() {
     return <div className="landing-page__history__container">
         <ul className="landing-page__history__list">
             <div className="landing-page__history__list__title">Viimeksi katsotut</div>
-            {historyItems.length === 0 && <div className="landing-page__history__list--no-history">Ei edellisiä reseptejä</div>}
+            {historyItems.length === 0 && <div className="landing-page__history__list--no-history">Ei viimeksi katsottuja reseptejä</div>}
             {historyItems.map(recipe => <li key={recipe} className="landing-page__history__list__item">
                 <Link className="landing-page__history__list__item__link" to={"/resepti/" + recipe}>{recipe}</Link>
             </li>)}

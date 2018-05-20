@@ -15,7 +15,11 @@ module.exports = merge(common, {
         }),
         new CopyWebpackPlugin([
             path.join('js', 'manifest.json'),
-            'favicon.png'
+            'favicon.png',
+            {
+                from: path.join('js', 'assets', 'PWA-icon.png'),
+                to: "assets"
+            }
         ]),
         new CleanWebpackPlugin(['build']),
         new HTMLWebpackPlugin({

@@ -1,9 +1,7 @@
 import React from "react";
 import { Recipe } from "../../recipe";
 import { MoveButtons } from "./recipeEditing";
-
-//@ts-ignore
-import * as Image from "../../../assets/trash-icon.png";
+import { RemoveButton } from "./recipeEditing";
 
 type InstructionListFormProps = {
     recipe: Recipe,
@@ -47,10 +45,7 @@ function InstructionList(props:InstructionListProps):any {
                             onKeyDown={event => {if (event.key === 'Enter') {props.addInstruction()}}} />
             </label>
         </div>
-        <img src={Image}
-                alt="Poista"
-                className="remove"
-                onClick={() => props.removeInstruction(index)} />
+        <RemoveButton removeFunction={() => props.removeInstruction(index)} />
         </div>
     });
 }

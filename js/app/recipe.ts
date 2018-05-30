@@ -13,8 +13,8 @@ export class Recipe {
     description: string;
 
     constructor() {
-        this.name = '';
-        this.category = 'Muut';
+        this.name = "";
+        this.category = "Muut";
         this.portions = 0;
         this.cookingTime = 0;
         this.ingredients = [];
@@ -22,7 +22,7 @@ export class Recipe {
         this.description = "";
     }
 }
-  
+
 export class Ingredient {
     name: string;
     quantity: number;
@@ -31,11 +31,11 @@ export class Ingredient {
 
     constructor(isIngredient: Boolean) {
         if (!isIngredient) {
-            this.subtitle = ' ';
+            this.subtitle = " ";
         } else {
-            this.name = '';
+            this.name = "";
             this.quantity = 0;
-            this.unit = '';
+            this.unit = "";
         }
     }
 }
@@ -47,4 +47,3 @@ export function newSubtitle() {
 export function newIngredient() {
     return new Ingredient(true);
 }
-  

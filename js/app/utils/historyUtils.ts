@@ -1,4 +1,4 @@
-export function addToHistory(recipeName:string) {
+export function addToHistory(recipeName: string) {
     removeFromHistory(recipeName);
     let history: string[] = JSON.parse(window.localStorage.getItem("history"));
     if (history) {
@@ -6,10 +6,10 @@ export function addToHistory(recipeName:string) {
     } else {
         history = [recipeName];
     }
-    window.localStorage.setItem("history", JSON.stringify(history.slice(0,6)));
+    window.localStorage.setItem("history", JSON.stringify(history.slice(0, 6)));
 }
 
-function removeFromHistory(recipeName:string) {
+function removeFromHistory(recipeName: string) {
     let history: string[] = JSON.parse(window.localStorage.getItem("history"));
 
     if (history && history.indexOf(recipeName) !== -1) {

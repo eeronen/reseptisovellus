@@ -1,6 +1,6 @@
-import React from 'react';
+import React from "react";
 import { Link } from "react-router-dom";
-import { RecipeService } from '../../services/recipeservice';
+import { RecipeService } from "../../services/recipeservice";
 import { Recipe } from "../../recipe";
 
 export class ManageRecipes extends React.Component<{ category: string }, { recipes: Recipe[] }> {
@@ -13,31 +13,35 @@ export class ManageRecipes extends React.Component<{ category: string }, { recip
         this.category = this.props.category;
 
         this.state = {
-            recipes: []
+            recipes: [],
         };
 
         this.updateRecipes();
     }
 
     updateRecipes(): void {
-        this.recipeService.getRecipes().then( recipes => {
+        this.recipeService.getRecipes().then(recipes => {
             this.setState({
-                recipes: recipes
-            })
+                recipes: recipes,
+            });
         });
     }
 
     render() {
-        return <ul className="recipe-list">
-            <ManageRecipesListItems recipes={this.state.recipes} />
-        </ul>
+        return (
+            <ul className="recipe-list">
+                <ManageRecipesListItems recipes={this.state.recipes} />
+            </ul>
+        );
     }
 }
 
-function ManageRecipesListItems(props: {recipes:Recipe[]}): any {
-    return props.recipes.map((recipe, i) => 
+function ManageRecipesListItems(props: { recipes: Recipe[] }): any {
+    return props.recipes.map((recipe, i) => (
         <li className="recipelist-item" key={i}>
-            <Link to={"/reseptin-muokkaus/" + recipe.name} className="recipelist-item__link">{recipe.name}</Link>
+            <Link to={"/reseptin-muokkaus/" + recipe.name} className="recipelist-item__link">
+                {recipe.name}
+            </Link>
         </li>
-    )
+    ));
 }

@@ -1,6 +1,6 @@
-import React from 'react';
+import React from "react";
 import { HashRouter, Route, Link } from "react-router-dom";
-import { Menu } from './components/menu/menu';
+import { Menu } from "./components/menu/menu";
 import { CategoryList } from "./components/listViews/categoryList";
 import { RecipeList } from "./components/listViews/recipeList";
 import { RecipeView } from "./components/recipeView/recipeView";
@@ -12,31 +12,35 @@ import { LandingPage } from "./components/landingPage/landingPage";
 
 export class App extends React.Component {
     render() {
-        return (<div className="main-content">
-            <Menu />
-            <HashRouter hashType="slash">
-                <div className="content-container">
-                    <Route exact path="/" component={LandingPage} />
-                    <Route exact path="/reseptit" component={CategoryList} />
-                    <Route path="/reseptit/:category" component={recipeListComponent} />
-                    <Route path="/resepti/:recipeName" component={recipeViewComponent} />
-                    <Route path="/reseptin-muokkaus/:recipeName" component={recipeEditingComponent} />
-                    <PrivateRoute path="/hallitse" component={ManageRecipes} />
-                </div>
-            </HashRouter>
-        </div>
-        )
+        return (
+            <div className="main-content">
+                <Menu />
+                <HashRouter hashType="slash">
+                    <div className="content-container">
+                        <Route exact path="/" component={LandingPage} />
+                        <Route exact path="/reseptit" component={CategoryList} />
+                        <Route path="/reseptit/:category" component={recipeListComponent} />
+                        <Route path="/resepti/:recipeName" component={recipeViewComponent} />
+                        <Route
+                            path="/reseptin-muokkaus/:recipeName"
+                            component={recipeEditingComponent}
+                        />
+                        <PrivateRoute path="/hallitse" component={ManageRecipes} />
+                    </div>
+                </HashRouter>
+            </div>
+        );
     }
 }
 
-const recipeListComponent = ({match}) => {
-    return <RecipeList category={match.params.category} />
-}
+const recipeListComponent = ({ match }) => {
+    return <RecipeList category={match.params.category} />;
+};
 
-const recipeViewComponent = ({match}) => {
-    return <RecipeView recipeName={match.params.recipeName} />
-}
+const recipeViewComponent = ({ match }) => {
+    return <RecipeView recipeName={match.params.recipeName} />;
+};
 
-const recipeEditingComponent = ({match}) => {
-    return <RecipeEditing recipeName={match.params.recipeName} />
-}
+const recipeEditingComponent = ({ match }) => {
+    return <RecipeEditing recipeName={match.params.recipeName} />;
+};

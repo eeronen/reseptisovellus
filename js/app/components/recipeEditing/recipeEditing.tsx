@@ -14,18 +14,16 @@ import arrowIcon from "../../../assets/icon-arrow.svg";
 import * as trashIcon from "../../../assets/icon-trash.svg";
 
 interface recipeEditingState {
-    recipe: Recipe,
+    recipe: Recipe;
     formErrors: {
         [key: string]: {
-            isValid: boolean,
-            message: string   
-        }
-    },
-}trashIcon
+            isValid: boolean;
+            message: string;
+        };
+    };
+}
 
-const VALIDATED_FIELDS = [
-    "name"
-]
+const VALIDATED_FIELDS = ["name"];
 
 export class RecipeEditing extends React.Component<{ recipeName: string }, recipeEditingState> {
     private recipeService: RecipeService;
@@ -39,7 +37,7 @@ export class RecipeEditing extends React.Component<{ recipeName: string }, recip
             formErrors: VALIDATED_FIELDS.reduce((errors, fieldName) => {
                 errors[fieldName] = {
                     isValid: true,
-                    message: ""
+                    message: "",
                 };
                 return errors;
             }, {}),
@@ -49,7 +47,8 @@ export class RecipeEditing extends React.Component<{ recipeName: string }, recip
             this.updateRecipe();
         }
 
-        _.bindAll(this,
+        _.bindAll(
+            this,
             "handleInputChange",
             "addIngredient",
             "handleIngredientChange",
@@ -81,15 +80,18 @@ export class RecipeEditing extends React.Component<{ recipeName: string }, recip
 
     handleInputChange(event): void {
         const target = event.target;
-        const value = target.type === 'checkbox' ? target.checked : target.value;
+        const value = target.type === "checkbox" ? target.checked : target.value;
         const parsedValue = parseFloat(target.value) || target.value;
         const name = target.name;
 
         this.state.recipe[name] = parsedValue;
 
-        this.setState({
-            recipe: this.state.recipe
-        }, () => this.validateField(name, parsedValue));
+        this.setState(
+            {
+                recipe: this.state.recipe,
+            },
+            () => this.validateField(name, parsedValue)
+        );
     }
 
     async validateField(name: string, parsedValue: string) {
@@ -110,10 +112,12 @@ export class RecipeEditing extends React.Component<{ recipeName: string }, recip
     }
 
     async validateAllFields() {
-        await Promise.all(VALIDATED_FIELDS.map(async field => {
-            const value = this.state.recipe[field];
-            await this.validateField(field, value);
-        }));
+        await Promise.all(
+            VALIDATED_FIELDS.map(async field => {
+                const value = this.state.recipe[field];
+                await this.validateField(field, value);
+            })
+        );
 
         const errors = _.values(this.state.formErrors);
 
@@ -127,7 +131,7 @@ export class RecipeEditing extends React.Component<{ recipeName: string }, recip
     addIngredient(ingredient): void {
         this.state.recipe.ingredients.push(ingredient);
         this.setState({
-            recipe: this.state.recipe
+            recipe: this.state.recipe,
         });
     }
 
@@ -136,7 +140,7 @@ export class RecipeEditing extends React.Component<{ recipeName: string }, recip
         this.state.recipe.ingredients[index][property] = parsedValue;
 
         this.setState({
-            recipe: this.state.recipe
+            recipe: this.state.recipe,
         });
     }
 
@@ -144,7 +148,7 @@ export class RecipeEditing extends React.Component<{ recipeName: string }, recip
         this.state.recipe.ingredients.splice(index, 1);
 
         this.setState({
-            recipe: this.state.recipe
+            recipe: this.state.recipe,
         });
     }
 
@@ -165,21 +169,21 @@ export class RecipeEditing extends React.Component<{ recipeName: string }, recip
         this.state.recipe.ingredients[swapIndex] = movedValue;
 
         this.setState({
-            recipe: this.state.recipe
-        })
+            recipe: this.state.recipe,
+        });
     }
 
     addInstruction() {
         this.state.recipe.instructions.push("");
         this.setState({
-            recipe: this.state.recipe
+            recipe: this.state.recipe,
         });
     }
 
     removeInstruction(index) {
         this.state.recipe.instructions.splice(index, 1);
         this.setState({
-            recipe: this.state.recipe
+            recipe: this.state.recipe,
         });
     }
 
@@ -200,7 +204,7 @@ export class RecipeEditing extends React.Component<{ recipeName: string }, recip
         this.state.recipe.instructions[swapIndex] = movedValue;
 
         this.setState({
-            recipe: this.state.recipe
+            recipe: this.state.recipe,
         });
     }
 
@@ -208,7 +212,7 @@ export class RecipeEditing extends React.Component<{ recipeName: string }, recip
         this.state.recipe.instructions[index] = newValue;
 
         this.setState({
-            recipe: this.state.recipe
+            recipe: this.state.recipe,
         });
     }
 
@@ -218,14 +222,14 @@ export class RecipeEditing extends React.Component<{ recipeName: string }, recip
         if (!isFormValid) {
             showErrorDialog({
                 header: "Virhe!",
-                message: "Reseptissä on virheitä. tarkista resepti"
+                message: "Reseptissä on virheitä. tarkista resepti",
             });
         } else if (this.props.recipeName === "uusi") {
             this.recipeService.putRecipe(this.state.recipe).then(() => {
                 showModalDialog({
                     header: "Valmis",
                     message: "Resepti lisätty onnistuneesti.",
-                    primaryAction: this.redirectToFrontpage
+                    primaryAction: this.redirectToFrontpage,
                 });
             });
         } else {
@@ -233,20 +237,20 @@ export class RecipeEditing extends React.Component<{ recipeName: string }, recip
                 showModalDialog({
                     header: "Valmis",
                     message: "Resepti päivitetty onnistuneesti.",
-                    primaryAction: this.redirectToFrontpage
+                    primaryAction: this.redirectToFrontpage,
                 });
             });
         }
     }
 
     deleteRecipe() {
-        const confirmation = confirm('Haluatko varmasti poistaa tämän reseptin?');
+        const confirmation = confirm("Haluatko varmasti poistaa tämän reseptin?");
         if (confirmation) {
             this.recipeService.deleteRecipe(this.props.recipeName).then(() => {
                 showModalDialog({
                     header: "Valmis",
                     message: "Resepti poistettu onnistuneesti.",
-                    primaryAction: this.redirectToFrontpage
+                    primaryAction: this.redirectToFrontpage,
                 });
             });
         }
@@ -257,43 +261,71 @@ export class RecipeEditing extends React.Component<{ recipeName: string }, recip
     }
 
     render() {
-        return <div>
-            <div className="recipeform-header">{this.isNewRecipe() ? "Lisää Resepti" : "Muokkaa reseptiä"}</div>
-            <div className="recipeform">
-                <BasicInfoForm recipe={this.state.recipe} changeHandler={this.handleInputChange} formErrors={this.state.formErrors} />
-                <IngredientListForm recipe={this.state.recipe}
-                    valueChangeHandler={this.handleIngredientChange}
-                    addIngredient={this.addIngredient}
-                    removeIngredient={this.removeIngredient}
-                    moveIngredient={this.moveIngredient} />
-                <InstructionListForm recipe={this.state.recipe}
-                    valueChangeHandler={this.handleInstructionChange}
-                    addInstruction={this.addInstruction}
-                    removeInstruction={this.removeInstruction}
-                    moveInstruction={this.moveInstruction} />
+        return (
+            <div>
+                <div className="recipeform-header">
+                    {this.isNewRecipe() ? "Lisää Resepti" : "Muokkaa reseptiä"}
+                </div>
+                <div className="recipeform">
+                    <BasicInfoForm
+                        recipe={this.state.recipe}
+                        changeHandler={this.handleInputChange}
+                        formErrors={this.state.formErrors}
+                    />
+                    <IngredientListForm
+                        recipe={this.state.recipe}
+                        valueChangeHandler={this.handleIngredientChange}
+                        addIngredient={this.addIngredient}
+                        removeIngredient={this.removeIngredient}
+                        moveIngredient={this.moveIngredient}
+                    />
+                    <InstructionListForm
+                        recipe={this.state.recipe}
+                        valueChangeHandler={this.handleInstructionChange}
+                        addInstruction={this.addInstruction}
+                        removeInstruction={this.removeInstruction}
+                        moveInstruction={this.moveInstruction}
+                    />
+                </div>
+                <button className="submitbutton submit" onClick={this.onSubmit}>
+                    {this.isNewRecipe() ? "Lisää" : "Tallenna"}
+                </button>
+                {!this.isNewRecipe() && (
+                    <button className="submitbutton reset" onClick={this.updateRecipe}>
+                        Peru muutokset
+                    </button>
+                )}
+                {!this.isNewRecipe() && (
+                    <button className="submitbutton delete" onClick={this.deleteRecipe}>
+                        Poista Resepti
+                    </button>
+                )}
             </div>
-            <button className="submitbutton submit" onClick={this.onSubmit}>{this.isNewRecipe() ? "Lisää" : "Tallenna"}</button>
-            {!this.isNewRecipe() &&
-                <button className="submitbutton reset" onClick={this.updateRecipe}>Peru muutokset</button>}
-            {!this.isNewRecipe() &&
-                <button className="submitbutton delete" onClick={this.deleteRecipe}>Poista Resepti</button>}
-        </div>;
+        );
     }
 }
 
-
-export function MoveButtons(props: { index: number, moveFunction: Function }): JSX.Element {
-    return <div className="movebuttons-container">
-        <img src={arrowIcon} className="movebutton moveup" onClick={() => props.moveFunction(props.index, "up")} />
-        <img src={arrowIcon} className="movebutton movedown" onClick={() => props.moveFunction(props.index, "down")} />
-    </div>
+export function MoveButtons(props: { index: number; moveFunction: Function }): JSX.Element {
+    return (
+        <div className="movebuttons-container">
+            <img
+                src={arrowIcon}
+                className="movebutton moveup"
+                onClick={() => props.moveFunction(props.index, "up")}
+            />
+            <img
+                src={arrowIcon}
+                className="movebutton movedown"
+                onClick={() => props.moveFunction(props.index, "down")}
+            />
+        </div>
+    );
 }
 
-export function RemoveButton(props: {removeFunction: any}) {
-    return <div className="icon-container"
-         onClick={props.removeFunction} >
-            <img src={trashIcon}
-                    alt="Poista"
-                    className="remove" />
-    </div>
+export function RemoveButton(props: { removeFunction: any }) {
+    return (
+        <div className="icon-container" onClick={props.removeFunction}>
+            <img src={trashIcon} alt="Poista" className="remove" />
+        </div>
+    );
 }

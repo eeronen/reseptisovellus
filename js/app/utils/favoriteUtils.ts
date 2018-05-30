@@ -6,12 +6,12 @@ export function toggleFavorite(recipeName: string) {
     }
 }
 
-export function isFavorite(recipeName:string): boolean {
+export function isFavorite(recipeName: string): boolean {
     const favorites = JSON.parse(window.localStorage.getItem("favorites"));
     return favorites && favorites.indexOf(recipeName) !== -1;
 }
 
-function addToFavorites(recipeName:string) {
+function addToFavorites(recipeName: string) {
     let favorites = JSON.parse(window.localStorage.getItem("favorites"));
     if (favorites) {
         favorites.push(recipeName);
@@ -21,7 +21,7 @@ function addToFavorites(recipeName:string) {
     window.localStorage.setItem("favorites", JSON.stringify(favorites));
 }
 
-function removeFromFavorites(recipeName:string) {
+function removeFromFavorites(recipeName: string) {
     let favorites = JSON.parse(window.localStorage.getItem("favorites"));
 
     if (favorites && favorites.indexOf(recipeName) !== -1) {

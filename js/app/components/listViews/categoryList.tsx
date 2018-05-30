@@ -1,6 +1,6 @@
-import React from 'react';
+import React from "react";
 import { Link } from "react-router-dom";
-import { RecipeService } from '../../services/recipeservice';
+import { RecipeService } from "../../services/recipeservice";
 import { LoadingSpinner } from "../../commonComponents/loadSpinner";
 
 export class CategoryList extends React.Component<{}, { categories: String[] }> {
@@ -11,38 +11,42 @@ export class CategoryList extends React.Component<{}, { categories: String[] }> 
         this.recipeService = new RecipeService();
 
         this.state = {
-            categories: []
+            categories: [],
         };
 
         this.updateCategories();
     }
 
     updateCategories() {
-        this.recipeService.getCategories().then( categories => {
+        this.recipeService.getCategories().then(categories => {
             this.setState({
-                categories: categories
-            })
+                categories: categories,
+            });
         });
     }
 
     render() {
-        if(this.state.categories.length !== 0) {
-            return <div>
-            <div className="category-list__header">Kategoriat</div>
-            <ul className="category-list">
-                <CategoryListItems categories={this.state.categories}/>
-            </ul>
-            </div>
+        if (this.state.categories.length !== 0) {
+            return (
+                <div>
+                    <div className="category-list__header">Kategoriat</div>
+                    <ul className="category-list">
+                        <CategoryListItems categories={this.state.categories} />
+                    </ul>
+                </div>
+            );
         } else {
-            return <LoadingSpinner />
+            return <LoadingSpinner />;
         }
     }
 }
 
-function CategoryListItems(props:{categories: string[]}): any {
-    return props.categories.map((category, i) => 
+function CategoryListItems(props: { categories: string[] }): any {
+    return props.categories.map((category, i) => (
         <li className="category-item" key={i}>
-            <Link to={'/reseptit/' + category} className="category-item__link">{category}</Link>
+            <Link to={"/reseptit/" + category} className="category-item__link">
+                {category}
+            </Link>
         </li>
-    );
+    ));
 }

@@ -1,10 +1,7 @@
-import React from 'react';
-import ReactDOM from 'react-dom';
-import { App } from './app/App';
-import './app/styles/styles.scss';
+import React from "react";
+import ReactDOM from "react-dom";
+import { App } from "./app/App";
+import "./app/styles/styles.scss";
 import { environment } from "./environments/environment";
 
-ReactDOM.render(
-    <App />,
-    document.getElementById("app")
-);
+ReactDOM.render(<App />, document.getElementById("app"));

@@ -11,45 +11,53 @@ import { FilterMenu } from "./filterMenu";
 interface Props {}
 
 interface State {
-    filters: CategorizedFilters,
-    recipes: Recipe[],
-    showFilters: boolean
+    filters: CategorizedFilters;
+    recipes: Recipe[];
+    showFilters: boolean;
 }
 
 export class RecipeFiltering extends React.Component<Props, State> {
     constructor(props) {
         super(props);
-        _.bindAll(this,"checkRecipe", "resetAppliedFilters");
+        _.bindAll(this, "checkRecipe", "resetAppliedFilters");
         this.state = {
             filters: {},
             recipes: [],
-            showFilters: false
+            showFilters: false,
         };
         getAllIngredients().then(ingredients => {
             this.setState({
-                filters: categorizeIngredients(ingredients)
+                filters: categorizeIngredients(ingredients),
             });
         });
         getRecipes().then(recipes => {
-            this.setState({recipes: recipes});
+            this.setState({ recipes: recipes });
         });
     }
 
     render() {
-        return <div className="filter-content">
-            <FilterMenu filters={this.state.filters}
-                        checkRecipe={this.checkRecipe}
-                        resetFilters={this.resetAppliedFilters}/>
-            <div className="filtered-recipes">
-                <FilteredRecipes recipes={this.state.recipes} filters={this.getAppliedFilters()}/>
+        return (
+            <div className="filter-content">
+                <FilterMenu
+                    filters={this.state.filters}
+                    checkRecipe={this.checkRecipe}
+                    resetFilters={this.resetAppliedFilters}
+                />
+                <div className="filtered-recipes">
+                    <FilteredRecipes
+                        recipes={this.state.recipes}
+                        filters={this.getAppliedFilters()}
+                    />
+                </div>
             </div>
-        </div>
+        );
     }
 
-    checkRecipe(category:string ,index: number) {
-        this.state.filters[category][index].isChecked = !this.state.filters[category][index].isChecked;
+    checkRecipe(category: string, index: number) {
+        this.state.filters[category][index].isChecked = !this.state.filters[category][index]
+            .isChecked;
         this.setState({
-            filters: this.state.filters
+            filters: this.state.filters,
         });
     }
 
@@ -87,20 +95,29 @@ export class RecipeFiltering extends React.Component<Props, State> {
                 filter.isChecked = false;
             });
         }
-        this.setState({filters: this.state.filters});
+        this.setState({ filters: this.state.filters });
     }
 }
 
-function FilteredRecipes(props:{recipes: Recipe[], filters: string[]}) {
+function FilteredRecipes(props: { recipes: Recipe[]; filters: string[] }) {
     const filteredRecipes = filterRecipes(props.filters, props.recipes);
 
-    return <ul className="filtered-recipes__list">
-        {filteredRecipes.length !== 0 
-            ? filteredRecipes.map(recipeName =>
-                <li className="filtered-recipes__list__item" key={recipeName}> 
-                    <Link to={"/resepti/" + recipeName} className="filtered-recipes__list__item__link">{recipeName}</Link>
-                </li>)
-            : <div className="filtered-recipes__list__no-results">Ei reseptejä</div>
-        }
-    </ul>
+    return (
+        <ul className="filtered-recipes__list">
+            {filteredRecipes.length !== 0 ? (
+                filteredRecipes.map(recipeName => (
+                    <li className="filtered-recipes__list__item" key={recipeName}>
+                        <Link
+                            to={"/resepti/" + recipeName}
+                            className="filtered-recipes__list__item__link"
+                        >
+                            {recipeName}
+                        </Link>
+                    </li>
+                ))
+            ) : (
+                <div className="filtered-recipes__list__no-results">Ei reseptejä</div>
+            )}
+        </ul>
+    );
 }

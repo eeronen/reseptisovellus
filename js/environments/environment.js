@@ -4,15 +4,13 @@
 // The list of which env maps to which file can be found in `.angular-cli.json`.
 
 let production = false;
-let apiUrl = 'http://localhost:8081';
+let apiUrl = "http://localhost:8081";
 
-
-if (process.env.NODE_ENV === 'production') {
-    production = true,
-    apiUrl = 'https://reseptit.veerola.fi/api'
+if (process.env.NODE_ENV === "production") {
+    (production = true), (apiUrl = "https://reseptit.veerola.fi/api");
 }
 
 export const environment = {
     production: production,
-    apiUrl: apiUrl
+    apiUrl: apiUrl,
 };

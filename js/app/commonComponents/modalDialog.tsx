@@ -3,8 +3,8 @@ import ReactDOM from "react-dom";
 import _ from "underscore";
 
 interface IGenericDialog {
-    header?: string,
-    message?: string
+    header?: string;
+    message?: string;
 }
 
 export function showErrorDialog(error: IGenericDialog) {
@@ -14,29 +14,33 @@ export function showErrorDialog(error: IGenericDialog) {
     ReactDOM.render(
         <ErrorDialog header={errorHeader} message={errorMessage} />,
         document.getElementById("modal-root")
-    )
+    );
 }
 
 export function hideDialog() {
-    ReactDOM.render(null, document.getElementById("modal-root"))
+    ReactDOM.render(null, document.getElementById("modal-root"));
 }
 
 function ErrorDialog(props) {
-    return <div className="modal-dialog__background">
-    <div className="error-dialog">
-        <div className="error-dialog__header">{props.header}</div>
-        <div className="error-dialog__message">{props.message}</div>
-        <div className="error-dialog__footer">
-            <div className="error-dialog__footer__buttons">
-                <button className="error-dialog__primary-button" onClick={hideDialog}>Sulje</button>
+    return (
+        <div className="modal-dialog__background">
+            <div className="error-dialog">
+                <div className="error-dialog__header">{props.header}</div>
+                <div className="error-dialog__message">{props.message}</div>
+                <div className="error-dialog__footer">
+                    <div className="error-dialog__footer__buttons">
+                        <button className="error-dialog__primary-button" onClick={hideDialog}>
+                            Sulje
+                        </button>
+                    </div>
+                </div>
             </div>
         </div>
-    </div>
-    </div>
+    );
 }
 
 interface IModalDialog extends IGenericDialog {
-    primaryAction: Function
+    primaryAction: Function;
 }
 export function showModalDialog(props: IModalDialog) {
     const headerText = props.header || "Imoitus";
@@ -53,28 +57,32 @@ function ModalDialog(props) {
     const onPrimaryClick = () => {
         props.primaryAction();
         hideDialog();
-    }
-    return <div className="modal-dialog__background">
-    <div className="modal-dialog">
-        <div className="modal-dialog__header">{props.header}</div>
-        <div className="modal-dialog__message">{props.message}</div>
-        <div className="modal-dialog__footer">
-            <div className="modal-dialog__footer__buttons">
-                <button className="modal-dialog__primary-button" onClick={onPrimaryClick}>Ok</button>
+    };
+    return (
+        <div className="modal-dialog__background">
+            <div className="modal-dialog">
+                <div className="modal-dialog__header">{props.header}</div>
+                <div className="modal-dialog__message">{props.message}</div>
+                <div className="modal-dialog__footer">
+                    <div className="modal-dialog__footer__buttons">
+                        <button className="modal-dialog__primary-button" onClick={onPrimaryClick}>
+                            Ok
+                        </button>
+                    </div>
+                </div>
             </div>
         </div>
-    </div>
-    </div>
+    );
 }
 
 const modalRoot = document.getElementById("modal-root");
 
 export class Modal extends React.Component {
     el: any;
-    
+
     constructor(props) {
         super(props);
-        this.el = document.createElement('div');
+        this.el = document.createElement("div");
     }
 
     componentDidMount() {
@@ -86,9 +94,6 @@ export class Modal extends React.Component {
     }
 
     render() {
-        return ReactDOM.createPortal(
-            this.props.children,
-            this.el
-        )
+        return ReactDOM.createPortal(this.props.children, this.el);
     }
 }

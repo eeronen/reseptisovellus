@@ -7,5 +7,5 @@ export const CATEGORIES = [
     "Perusohjeet",
     "Makeat",
     "Pikkupurtavaa",
-    "Muut"
+    "Muut",
 ];

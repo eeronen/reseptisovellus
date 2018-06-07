@@ -40,7 +40,7 @@ function ErrorDialog(props) {
 }
 
 interface IModalDialog extends IGenericDialog {
-    primaryAction: Function;
+    primaryAction: () => any;
 }
 export function showModalDialog(props: IModalDialog) {
     const headerText = props.header || "Imoitus";
@@ -78,22 +78,22 @@ function ModalDialog(props) {
 const modalRoot = document.getElementById("modal-root");
 
 export class Modal extends React.Component {
-    el: any;
+    private el: any;
 
     constructor(props) {
         super(props);
         this.el = document.createElement("div");
     }
 
-    componentDidMount() {
+    public render() {
+        return ReactDOM.createPortal(this.props.children, this.el);
+    }
+
+    public componentDidMount() {
         modalRoot.appendChild(this.el);
     }
 
-    componentWillUnmount() {
+    public componentWillUnmount() {
         modalRoot.removeChild(this.el);
-    }
-
-    render() {
-        return ReactDOM.createPortal(this.props.children, this.el);
     }
 }

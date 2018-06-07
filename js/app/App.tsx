@@ -1,5 +1,5 @@
 import React from "react";
-import { HashRouter, Route, Link } from "react-router-dom";
+import { HashRouter, Route } from "react-router-dom";
 import { Menu } from "./components/menu/menu";
 import { CategoryList } from "./components/listViews/categoryList";
 import { RecipeList } from "./components/listViews/recipeList";
@@ -7,7 +7,6 @@ import { RecipeView } from "./components/recipeView/recipeView";
 import { RecipeEditing } from "./components/recipeEditing/recipeEditing";
 import { ManageRecipes } from "./components/listViews/manageRecipesView";
 import { PrivateRoute } from "./utils/PrivateRoute";
-import { RecipeFiltering } from "./components/filtering/recipeFiltering";
 import { LandingPage } from "./components/landingPage/landingPage";
 
 export class App extends React.Component {

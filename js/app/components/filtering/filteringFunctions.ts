@@ -1,7 +1,7 @@
 import _ from "underscore";
-import { CategorizedFilters } from "./filteringInterfaces";
-import { SUBSTITUTES, INGREDIENT_CLASSES, IGNORED_WORDS } from "./filteringConstants";
 import { Recipe } from "../../recipe";
+import { IGNORED_WORDS, INGREDIENT_CLASSES, SUBSTITUTES } from "./filteringConstants";
+import { CategorizedFilters } from "./filteringInterfaces";
 
 export function categorizeIngredients(allIngredients: string[]): CategorizedFilters {
     const categorized = {};

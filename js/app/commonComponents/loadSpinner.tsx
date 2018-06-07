@@ -1,7 +1,7 @@
 import React from "react";
 
 export class LoadingSpinner extends React.Component<{}, {}> {
-    render() {
+    public render() {
         return <div className="loading-spinner" />;
     }
 }

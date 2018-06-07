@@ -1,13 +1,13 @@
+import $ from "jquery";
 import React from "react";
 import _ from "underscore";
-import $ from "jquery";
-import { Filter, CategorizedFilters } from "./filteringInterfaces";
-//@ts-ignore
+// @ts-ignore
 import ArrowIcon from "../../../assets/icon-menu-arrow.svg";
+import { CategorizedFilters, Filter } from "./filteringInterfaces";
 
 interface Props {
     filters: CategorizedFilters;
-    checkRecipe: Function;
+    checkRecipe: () => any;
     resetFilters: any;
 }
 
@@ -24,7 +24,7 @@ export class FilterMenu extends React.Component<Props, State> {
         };
     }
 
-    render() {
+    public render() {
         return (
             <div className="filter-content">
                 <div className="filter-menu__expand" onClick={this.toggleFilterMenu}>
@@ -50,7 +50,7 @@ export class FilterMenu extends React.Component<Props, State> {
         );
     }
 
-    toggleFilterMenu() {
+    private toggleFilterMenu() {
         this.setState({
             isHidden: !this.state.isHidden,
         });
@@ -78,11 +78,11 @@ function CategoryTitle(props: { category: string }) {
     return (
         <div
             className="filter-list__title"
-            onClick={e =>
-                $(e.target)
+            onClick={e => {
+                return $(e.target)
                     .closest(".filter-list")
-                    .toggleClass("collapsed")
-            }
+                    .toggleClass("collapsed");
+            }}
         >
             <img className="filter-list__title__icon" src={ArrowIcon} />
             {props.category}
@@ -90,7 +90,7 @@ function CategoryTitle(props: { category: string }) {
     );
 }
 
-function IngredientList(props: { ingredients: any; checkFunction: Function; category: string }) {
+function IngredientList(props: { ingredients: any; checkFunction: () => any; category: string }) {
     return props.ingredients.map((ingredient, index) => (
         <li
             className={"filter-item" + (ingredient.isChecked ? " checked" : "")}

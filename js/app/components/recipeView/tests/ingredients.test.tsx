@@ -1,7 +1,7 @@
 import "mocha";
 import * as React from "react";
 import { expect } from "chai";
-import { shallow } from "enzyme";
+import { render, mount } from "enzyme";
 
 import { Ingredient } from "../../../recipe";
 import { IngredientList } from "../ingredients";
@@ -24,7 +24,7 @@ const ingredients: Ingredient[] = [
         quantity: 0,
     },
 ];
-const wrapper = shallow(
+const wrapper = mount(
     <IngredientList
         ingredients={ingredients}
         setEditableIndex={() => {}}
@@ -34,6 +34,8 @@ const wrapper = shallow(
         editableIndex={undefined}
         originalPortions={1}
         recipeName="test"
+        selectedUnits={[null, null, null, null]}
+        selectUnit={(_, __) => {}}
     />
 );
 
@@ -47,7 +49,7 @@ describe("ingredients", () => {
     });
 
     it("Should round to 2 decimals", () => {
-        const roundedWrapper = shallow(
+        const roundedWrapper = render(
             <IngredientList
                 ingredients={[ingredients[2]]}
                 setEditableIndex={() => {}}
@@ -57,6 +59,8 @@ describe("ingredients", () => {
                 editableIndex={undefined}
                 originalPortions={1}
                 recipeName="test"
+                selectedUnits={[null, null, null, null]}
+                selectUnit={(_, __) => {}}
             />
         );
         expect(roundedWrapper.find(".ingredientList__ingredient-quantity").text()).to.equal(
@@ -65,7 +69,7 @@ describe("ingredients", () => {
     });
 
     it("Should omit quantity of 0", () => {
-        const omittedWrapper = shallow(
+        const omittedWrapper = render(
             <IngredientList
                 ingredients={[ingredients[3]]}
                 setEditableIndex={() => {}}
@@ -75,6 +79,8 @@ describe("ingredients", () => {
                 editableIndex={undefined}
                 originalPortions={1}
                 recipeName="test"
+                selectedUnits={[null, null, null, null]}
+                selectUnit={(_, __) => {}}
             />
         );
         expect(omittedWrapper.find(".ingredientList__ingredient-quantity").text()).to.equal(" ");

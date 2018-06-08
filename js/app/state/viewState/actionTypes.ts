@@ -4,3 +4,5 @@ export const RESET_EDIT_MODE = "RESET_EDIT_MODE";
 export const ADD_FILTER = "ADD_FILTER";
 export const RESET_FILTERS = "RESET_FILTERS";
 export const REMOVE_FILTER = "REMOVE_FILTER";
+export const SET_UNIT = "SET_UNIT";
+export const RESET_UNITS = "RESET_UNITS";

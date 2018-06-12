@@ -29,6 +29,7 @@ module.exports = {
             },
             {
                 test: /\.(png|svg|jpg|gif)$/,
+                exclude: /\.inline\.svg/,
                 use: [
                     {
                         loader: "file-loader",
@@ -37,6 +38,10 @@ module.exports = {
                         },
                     },
                 ],
+            },
+            {
+                test: /\.inline\.svg/,
+                loader: "svg-react-loader",
             },
         ],
     },

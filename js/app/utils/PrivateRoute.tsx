@@ -52,7 +52,7 @@ export class PrivateRoute extends React.Component<
                 />
             );
         } else {
-            return <LoadingSpinner />;
+            return null;
         }
     }
 

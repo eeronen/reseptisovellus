@@ -2,7 +2,7 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { RecipeService } from "../../services/recipeservice";
 import { Recipe } from "../../recipe";
-import { LoadingSpinner } from "../../commonComponents/loadSpinner";
+import { LoadingPot } from "../../commonComponents/loadSpinner";
 import { RecipeFiltering } from "../../components/filtering/recipeFiltering";
 
 export class RecipeList extends React.Component<{ category: string }, { recipes: Recipe[] }> {
@@ -30,10 +30,10 @@ export class RecipeList extends React.Component<{ category: string }, { recipes:
     }
 
     render() {
-        if (this.state.recipes.length === 0) {
-            return <LoadingSpinner />;
-        } else if (this.props.category === "Kaikki") {
+        if (this.props.category === "Kaikki") {
             return <RecipeFiltering />;
+        } else if (this.state.recipes.length === 0) {
+            return <LoadingPot />;
         } else {
             return (
                 <div>

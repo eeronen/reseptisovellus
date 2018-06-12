@@ -1,7 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { RecipeService } from "../../services/recipeservice";
-import { LoadingSpinner } from "../../commonComponents/loadSpinner";
+import { LoadingPot } from "../../commonComponents/loadSpinner";
 
 export class CategoryList extends React.Component<{}, { categories: String[] }> {
     private recipeService: RecipeService;
@@ -36,7 +36,7 @@ export class CategoryList extends React.Component<{}, { categories: String[] }> 
                 </div>
             );
         } else {
-            return <LoadingSpinner />;
+            return <LoadingPot />;
         }
     }
 }

@@ -3,7 +3,7 @@ import _ from "underscore";
 import { Link } from "react-router-dom";
 import { RecipeService } from "../../services/recipeservice";
 import { Recipe, Ingredient } from "../../recipe";
-import { LoadingSpinner } from "../../commonComponents/loadSpinner";
+import { LoadingPot } from "../../commonComponents/loadSpinner";
 import { RoundTo2Decimals, RoundToOneDecimal } from "../../utils/maths";
 import { Modal } from "../../commonComponents/modalDialog";
 import { toggleFavorite, isFavorite } from "../../utils/favoriteUtils";
@@ -221,7 +221,7 @@ function IngredientList(props: {
             }
         });
     } else {
-        return <LoadingSpinner />;
+        return <LoadingPot />;
     }
 }
 

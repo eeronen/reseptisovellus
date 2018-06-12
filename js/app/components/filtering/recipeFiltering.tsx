@@ -7,6 +7,7 @@ import { SUBSTITUTES } from "./filteringConstants";
 import { categorizeIngredients, filterRecipes } from "./filteringFunctions";
 import { Filter, CategorizedFilters } from "./filteringInterfaces";
 import { FilterMenu } from "./filterMenu";
+import { LoadingPot } from "../../commonComponents/loadSpinner";
 
 interface Props {}
 
@@ -36,21 +37,25 @@ export class RecipeFiltering extends React.Component<Props, State> {
     }
 
     render() {
-        return (
-            <div className="filter-content">
-                <FilterMenu
-                    filters={this.state.filters}
-                    checkRecipe={this.checkRecipe}
-                    resetFilters={this.resetAppliedFilters}
-                />
-                <div className="filtered-recipes">
-                    <FilteredRecipes
-                        recipes={this.state.recipes}
-                        filters={this.getAppliedFilters()}
+        if (this.state.recipes.length !== 0) {
+            return (
+                <div className="filter-content">
+                    <FilterMenu
+                        filters={this.state.filters}
+                        checkRecipe={this.checkRecipe}
+                        resetFilters={this.resetAppliedFilters}
                     />
+                    <div className="filtered-recipes">
+                        <FilteredRecipes
+                            recipes={this.state.recipes}
+                            filters={this.getAppliedFilters()}
+                        />
+                    </div>
                 </div>
-            </div>
-        );
+            );
+        } else {
+            return <LoadingPot />;
+        }
     }
 
     checkRecipe(category: string, index: number) {

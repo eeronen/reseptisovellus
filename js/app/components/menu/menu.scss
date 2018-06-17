@@ -1,11 +1,20 @@
 @import './colors';
 @import './common';
 
+@keyframes dropMenuExpand {
+    from {
+        max-height: 0;
+    } to {
+        max-height: 15em;
+    }
+}
+
 nav {
     a {
         padding: 10px 10px;
         text-decoration: none;
-        display: inline-block;
+        align-items: center;
+        display: flex;
         background-color: $navbar-text-color;
         color: $dark-text-color;
         border-radius: 4px;
@@ -23,17 +32,31 @@ nav {
 .navigation-bar{
     background-color: $navbar-background-color;
     padding: 0.7em;
+    overflow: hidden;
+    
+    &__link-container.collapsed {
+        display: none;
+    }
 
-    &__link-container {
+    &__link-container.expanded {
+        height: auto;
         display: flex;
         flex-direction: column;
         margin-top: 1em;
+        animation-name: dropMenuExpand;
+        animation-duration: 0.5s;
+        animation-timing-function: ease-out;
     }
 
     &__menu-icon {
         height: 2em;
         width: 2em;
         margin-left: 0.3em;
+    }
+
+    &__icon {
+        height: 1.5em;
+        padding-right: 1em;
     }
 }
 

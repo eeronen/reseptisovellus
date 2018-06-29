@@ -1,6 +1,8 @@
 import React from "react";
 import _ from "underscore";
 import $ from "jquery";
+import { Search } from "../search/search";
+
 //@ts-ignore
 import MenuIcon from "../../../assets/icon-menu.svg";
 //@ts-ignore
@@ -46,6 +48,7 @@ export class Menu extends React.Component<{}, { isExpanded: boolean }> {
     render() {
         return (
             <nav className="navigation-bar">
+                <Search />
                 <img
                     className="navigation-bar__menu-icon"
                     src={MenuIcon}

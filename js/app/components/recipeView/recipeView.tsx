@@ -24,7 +24,6 @@ export class RecipeView extends React.Component<{ recipeName: string }, RecipeVi
 
     constructor(props) {
         super(props);
-        this.recipeName = this.props.recipeName;
         this.recipeService = new RecipeService();
         this.state = {
             recipe: new Recipe(),
@@ -40,8 +39,12 @@ export class RecipeView extends React.Component<{ recipeName: string }, RecipeVi
         _.bindAll(this, "showEditPortionsDialog", "calculateNewPortions", "onFavoriteClicked");
     }
 
+    componentWillReceiveProps(props) {
+        this.updateRecipe();
+    }
+
     async updateRecipe() {
-        const recipe = await this.recipeService.getRecipe(this.recipeName);
+        const recipe = await this.recipeService.getRecipe(this.props.recipeName);
         this.setState({
             recipe: recipe,
             portions: recipe.portions,
@@ -60,7 +63,7 @@ export class RecipeView extends React.Component<{ recipeName: string }, RecipeVi
         return (
             <div className="recipe-details__content">
                 <div className="recipe-details__header">
-                    {this.recipeName}
+                    {this.props.recipeName}
                     <div
                         className={`recipe-details__header__favorite${
                             this.state.isFavorite ? " favorite" : ""

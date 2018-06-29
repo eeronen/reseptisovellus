@@ -9,6 +9,7 @@ import * as $ from "jquery";
 import _ from "underscore";
 import { showErrorDialog } from "../commonComponents/modalDialog";
 import { BASIC_INGREDIENTS } from "../components/filtering/filteringConstants";
+import { isCached, getRecipeFromCache } from "../utils/cacheUtils";
 
 const serverUrl = environment.apiUrl;
 
@@ -48,12 +49,10 @@ export class RecipeService {
     }
 
     getRecipes(): Promise<Recipe[]> {
-        return $
-            .ajax({
-                url: this.serverUrl + "/getRecipes",
-                dataType: "json",
-            })
-            .catch(this.handleError);
+        return $.ajax({
+            url: this.serverUrl + "/getRecipes",
+            dataType: "json",
+        });
     }
 
     getCategories(): Promise<String[]> {
@@ -92,7 +91,11 @@ export class RecipeService {
             const recipes = await this.getRecipes();
             return recipes.find(recipe => recipe.name === name);
         } catch (error) {
-            this.handleError(error);
+            if (isCached(name)) {
+                return getRecipeFromCache(name);
+            } else {
+                this.handleError(error);
+            }
         }
     }
 

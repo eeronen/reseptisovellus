@@ -1,3 +1,5 @@
+import { cacheRecipeByName, removeRecipeFromCache } from "./cacheUtils";
+
 export function toggleFavorite(recipeName: string) {
     if (isFavorite(recipeName)) {
         removeFromFavorites(recipeName);
@@ -19,6 +21,7 @@ function addToFavorites(recipeName: string) {
         favorites = [recipeName];
     }
     window.localStorage.setItem("favorites", JSON.stringify(favorites));
+    cacheRecipeByName(recipeName);
 }
 
 function removeFromFavorites(recipeName: string) {
@@ -29,6 +32,7 @@ function removeFromFavorites(recipeName: string) {
     }
 
     window.localStorage.setItem("favorites", JSON.stringify(favorites));
+    removeRecipeFromCache(recipeName);
 }
 
 export function getFavorites(): string[] {

@@ -59,19 +59,31 @@ export class Menu extends React.Component<{}, { isExpanded: boolean }> {
                         this.state.isExpanded ? "expanded" : "collapsed"
                     }`}
                 >
-                    <a onClick={this.collapseMenu} href="#/">
+                    <a className="navigation-bar__link" onClick={this.collapseMenu} href="#/">
                         <img className="navigation-bar__icon" src={Logo} />
                         Etusivu
                     </a>
-                    <a onClick={this.collapseMenu} href="#/reseptit">
+                    <a
+                        className="navigation-bar__link"
+                        onClick={this.collapseMenu}
+                        href="#/reseptit"
+                    >
                         <img className="navigation-bar__icon" src={RecipesIcon} />
                         Reseptit
                     </a>
-                    <a onClick={this.collapseMenu} href="#/reseptin-muokkaus/uusi">
+                    <a
+                        className="navigation-bar__link"
+                        onClick={this.collapseMenu}
+                        href="#/reseptin-muokkaus/uusi"
+                    >
                         <img className="navigation-bar__icon" src={AddRecipeIcon} />
                         Uusi resepti
                     </a>
-                    <a onClick={this.collapseMenu} href="#/hallitse">
+                    <a
+                        className="navigation-bar__link"
+                        onClick={this.collapseMenu}
+                        href="#/hallitse"
+                    >
                         <img className="navigation-bar__icon" src={EditRecipesIcon} />
                         Hallitse reseptejä
                     </a>

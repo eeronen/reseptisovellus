@@ -48,7 +48,7 @@ export class Search extends React.Component<{}, SearchState> {
                 {this.state.results.length !== 0 && (
                     <ul className="search__results-list">
                         {this.state.results.map(result => (
-                            <li className="search__result-item">
+                            <li className="search__result-item" key={result}>
                                 <Link
                                     to={`/resepti/${result}`}
                                     onClick={() => this.onSearchInputChange("")}

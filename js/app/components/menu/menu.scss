@@ -10,7 +10,7 @@
 }
 
 nav {
-    a {
+    .navigation-bar__link {
         padding: 10px 10px;
         text-decoration: none;
         align-items: center;
@@ -19,13 +19,13 @@ nav {
         color: $dark-text-color;
         border-radius: 4px;
         margin: 0.4em;
-    }
-    a:visited, a:link {
-        color: $dark-text-color;
-    }
-    a:hover {
-        color: $dark-text-color;
-        background-color: $navbar-hover-color;
+        a:visited, a:link {
+            color: $dark-text-color;
+        }
+        a:hover {
+            color: $dark-text-color;
+            background-color: $navbar-hover-color;
+        }
     }
 }
 

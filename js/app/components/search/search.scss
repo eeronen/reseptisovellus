@@ -24,4 +24,15 @@
             display: none;
         }
     }
+
+    &__result-item {
+        padding: 0.2em;
+        & a {
+            text-decoration: underline;
+            background-color: initial;
+        }
+        a:visited, a:link {
+            color: $dark-text-color;
+        }
+    }
 }

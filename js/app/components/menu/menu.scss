@@ -10,22 +10,23 @@
 }
 
 nav {
-    a {
+    .navigation-bar__link {
         padding: 10px 10px;
         text-decoration: none;
         align-items: center;
         display: flex;
+        flex: none;
         background-color: $navbar-text-color;
         color: $dark-text-color;
         border-radius: 4px;
         margin: 0.4em;
-    }
-    a:visited, a:link {
-        color: $dark-text-color;
-    }
-    a:hover {
-        color: $dark-text-color;
-        background-color: $navbar-hover-color;
+        a:visited, a:link {
+            color: $dark-text-color;
+        }
+        a:hover {
+            color: $dark-text-color;
+            background-color: $navbar-hover-color;
+        }
     }
 }
 
@@ -60,3 +61,56 @@ nav {
     }
 }
 
+@keyframes search-in {
+    0% {
+        opacity: 0;
+        width: 0;
+    }
+    100% {
+        opacity: 1;
+        width: 10em;
+    }
+}
+
+.search {
+    float: right;
+    width: 80%;
+
+    &__icon {
+        float: right;
+    }
+
+    &__input {
+        float: inherit;
+        background: transparent;
+        border: none;
+        border-bottom: solid 1px $grey-2;
+        font-size: 1.5em;
+        animation: search-in 1s ease;
+        width: 10em;
+
+        &:focus {
+            outline: none;
+        }
+    }
+
+    &__results-list {
+        list-style-type: none;
+        width: 100%;
+        float: left;
+        &.no-results {
+            display: none;
+        }
+    }
+
+    &__result-item {
+        padding: 0.5em 0;
+        & a {
+            text-decoration: underline;
+            background-color: initial;
+        }
+        a:visited, a:link {
+            color: $dark-text-color;
+        }
+    }
+}

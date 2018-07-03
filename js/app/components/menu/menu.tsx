@@ -1,78 +1,80 @@
 import React from "react";
 import _ from "underscore";
 import $ from "jquery";
-//@ts-ignore
-import MenuIcon from "../../../assets/icon-menu.svg";
-//@ts-ignore
-import * as Logo from "../../../assets/icon-main.svg";
-//@ts-ignore
-import * as RecipesIcon from "../../../assets/icon-cutlery.svg";
-//@ts-ignore
-import * as AddRecipeIcon from "../../../assets/icon-plus.svg";
-//@ts-ignore
-import * as EditRecipesIcon from "../../../assets/icon-edit.svg";
+import { Search } from "./search";
+import { NavigationLinks } from "./navigationLinks";
 
-export class Menu extends React.Component<{}, { isExpanded: boolean }> {
+interface MenuProps {
+    searchExpanded: boolean;
+    navigationExpanded: boolean;
+}
+
+export class Menu extends React.Component<{}, MenuProps> {
     constructor(props) {
         super(props);
-
         this.state = {
-            isExpanded: false,
+            searchExpanded: false,
+            navigationExpanded: false,
         };
 
-        _.bindAll(this, "expandMenu", "collapseMenu", "handleOutsideClick");
+        _.bindAll(
+            this,
+            "toggleNavigationLinkExpanded",
+            "toggleSearchExpanded",
+            "handleOutsideClick"
+        );
+    }
+
+    toggleSearchExpanded() {
+        this.setState({ navigationExpanded: false });
+        if (this.state.searchExpanded) {
+            this.setState({ searchExpanded: false });
+            this.removeOutsideEventListener();
+        } else {
+            this.setState({ searchExpanded: true });
+            this.addOutsideEventListener();
+        }
+    }
+
+    toggleNavigationLinkExpanded() {
+        this.setState({ searchExpanded: false });
+        if (this.state.navigationExpanded) {
+            this.setState({ navigationExpanded: false });
+            this.removeOutsideEventListener();
+        } else {
+            this.setState({ navigationExpanded: true });
+            this.addOutsideEventListener();
+        }
+    }
+
+    addOutsideEventListener() {
+        document.addEventListener("mousedown", this.handleOutsideClick);
+    }
+
+    removeOutsideEventListener() {
+        document.removeEventListener("mousedown", this.handleOutsideClick);
     }
 
     handleOutsideClick(e) {
         if (!e.target.closest(".navigation-bar")) {
-            this.collapseMenu();
+            this.setState({
+                searchExpanded: false,
+                navigationExpanded: false,
+            });
         }
-    }
-
-    expandMenu() {
-        this.setState({
-            isExpanded: true,
-        });
-        document.addEventListener("mousedown", this.handleOutsideClick);
-    }
-
-    collapseMenu() {
-        this.setState({
-            isExpanded: false,
-        });
-        document.removeEventListener("mousedown", this.handleOutsideClick);
     }
 
     render() {
         return (
             <nav className="navigation-bar">
-                <img
-                    className="navigation-bar__menu-icon"
-                    src={MenuIcon}
-                    onClick={this.state.isExpanded ? this.collapseMenu : this.expandMenu}
+                <Search
+                    isExpanded={this.state.searchExpanded}
+                    toggleExpanded={this.toggleSearchExpanded}
                 />
-                <div
-                    className={`navigation-bar__link-container ${
-                        this.state.isExpanded ? "expanded" : "collapsed"
-                    }`}
-                >
-                    <a onClick={this.collapseMenu} href="#/">
-                        <img className="navigation-bar__icon" src={Logo} />
-                        Etusivu
-                    </a>
-                    <a onClick={this.collapseMenu} href="#/reseptit">
-                        <img className="navigation-bar__icon" src={RecipesIcon} />
-                        Reseptit
-                    </a>
-                    <a onClick={this.collapseMenu} href="#/reseptin-muokkaus/uusi">
-                        <img className="navigation-bar__icon" src={AddRecipeIcon} />
-                        Uusi resepti
-                    </a>
-                    <a onClick={this.collapseMenu} href="#/hallitse">
-                        <img className="navigation-bar__icon" src={EditRecipesIcon} />
-                        Hallitse reseptejä
-                    </a>
-                </div>
+                <NavigationLinks
+                    isExpanded={this.state.navigationExpanded}
+                    toggleExpanded={this.toggleNavigationLinkExpanded}
+                />
             </nav>
         );
     }

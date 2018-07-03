@@ -13,9 +13,9 @@ import { LandingPage } from "./components/landingPage/landingPage";
 export class App extends React.Component {
     render() {
         return (
-            <div className="main-content">
-                <Menu />
-                <HashRouter hashType="slash">
+            <HashRouter hashType="slash">
+                <div className="main-content">
+                    <Menu />
                     <div className="content-container">
                         <Route exact path="/" component={LandingPage} />
                         <Route exact path="/reseptit" component={CategoryList} />
@@ -27,8 +27,8 @@ export class App extends React.Component {
                         />
                         <PrivateRoute path="/hallitse" component={ManageRecipes} />
                     </div>
-                </HashRouter>
-            </div>
+                </div>
+            </HashRouter>
         );
     }
 }

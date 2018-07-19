@@ -1,11 +1,12 @@
 {
   "compilerOptions": {
-    "target": "es6",
+    "target": "es2018",
     "allowSyntheticDefaultImports": true,
     "sourceMap": true,
     "allowJs": true,
     "outDir": "build",
-    "jsx": "react"
+    "jsx": "react",
+    "moduleResolution": "node"
   },
   "include": [
     "./js/typings.d.ts"

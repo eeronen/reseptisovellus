@@ -1,6 +1,6 @@
-import React from "react";
+import * as React from "react";
 import ReactDOM from "react-dom";
-import _ from "underscore";
+import { noop } from "underscore";
 
 interface IGenericDialog {
     header?: string;
@@ -45,7 +45,7 @@ interface IModalDialog extends IGenericDialog {
 export function showModalDialog(props: IModalDialog) {
     const headerText = props.header || "Imoitus";
     const messageText = props.message || "";
-    const primaryAction = props.primaryAction || _.noop;
+    const primaryAction = props.primaryAction || noop;
 
     ReactDOM.render(
         <ModalDialog header={headerText} message={messageText} primaryAction={primaryAction} />,

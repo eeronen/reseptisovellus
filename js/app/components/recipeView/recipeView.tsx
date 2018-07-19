@@ -1,6 +1,5 @@
-import React from "react";
-import _ from "underscore";
-import { Link } from "react-router-dom";
+import * as React from "react";
+import { bindAll } from "underscore";
 import { RecipeService } from "../../services/recipeservice";
 import { Recipe, Ingredient } from "../../recipe";
 import { LoadingPot } from "../../commonComponents/loadSpinner";
@@ -36,7 +35,7 @@ export class RecipeView extends React.Component<{ recipeName: string }, RecipeVi
 
         this.updateRecipe();
 
-        _.bindAll(this, "showEditPortionsDialog", "calculateNewPortions", "onFavoriteClicked");
+        bindAll(this, "showEditPortionsDialog", "calculateNewPortions", "onFavoriteClicked");
     }
 
     componentWillReceiveProps(props) {

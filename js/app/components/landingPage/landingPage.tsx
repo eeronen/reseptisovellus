@@ -1,4 +1,4 @@
-import React from "react";
+import * as React from "react";
 import { Link } from "react-router-dom";
 import { getFavorites } from "../../utils/favoriteUtils";
 import { getHistory } from "../../utils/historyUtils";

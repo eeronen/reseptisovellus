@@ -6,9 +6,9 @@
 import { Recipe, Ingredient } from "../recipe";
 import { environment } from "../../environments/environment";
 import * as $ from "jquery";
-import _ from "underscore";
+import { flatten } from "underscore";
 import { showErrorDialog } from "../commonComponents/modalDialog";
-import { BASIC_INGREDIENTS } from "../components/filtering/filteringConstants";
+import { BASIC_INGREDIENTS } from "../components/filtering/utils/filteringConstants";
 import { isCached, getRecipeFromCache } from "../utils/cacheUtils";
 
 const serverUrl = environment.apiUrl;
@@ -27,7 +27,7 @@ export async function getAllIngredients() {
     const allIngredients = recipes.map(recipe =>
         recipe.ingredients.map(ingredient => ingredient.name)
     );
-    return _.flatten(allIngredients).filter((ingredient, index, array) => {
+    return flatten(allIngredients).filter((ingredient, index, array) => {
         return (
             array.indexOf(ingredient) === index &&
             ingredient &&

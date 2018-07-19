@@ -1,9 +1,8 @@
-import React from "react";
-import { Redirect, Route } from "react-router-dom";
+import * as React from "react";
+import { Route } from "react-router-dom";
 import * as $ from "jquery";
 import { environment } from "../../environments/environment";
-import { LoadingSpinner } from "../commonComponents/loadSpinner";
-import _ from "underscore";
+import { bindAll } from "underscore";
 
 export class PrivateRoute extends React.Component<
     any,
@@ -19,7 +18,7 @@ export class PrivateRoute extends React.Component<
 
         this.checkAuthenthication();
 
-        _.bindAll(this, "handleLogin", "LoginPage");
+        bindAll(this, "handleLogin", "LoginPage");
     }
 
     async checkAuthenthication() {

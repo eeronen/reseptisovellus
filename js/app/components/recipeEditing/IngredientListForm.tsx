@@ -1,4 +1,4 @@
-import React from "react";
+import * as React from "react";
 import { Recipe, Ingredient, newSubtitle, newIngredient } from "../../recipe";
 import { MoveButtons, RemoveButton } from "./recipeEditing";
 

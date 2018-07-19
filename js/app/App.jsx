@@ -1,4 +1,4 @@
-import React from "react";
+import * as React from "react";
 import { HashRouter, Route, Link } from "react-router-dom";
 import { Menu } from "./components/menu/menu";
 import { CategoryList } from "./components/listViews/categoryList";

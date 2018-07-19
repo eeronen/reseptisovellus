@@ -1,15 +1,15 @@
-import React from "react";
+import * as React from "react";
 import { RecipeService } from "../../services/recipeservice";
 import { Recipe, Ingredient, newSubtitle } from "../../recipe";
 import { BasicInfoForm } from "./BasicInfoForm";
 import { IngredientListForm } from "./IngredientListForm";
 import { InstructionListForm } from "./InstructionsListForm";
 import { showModalDialog, showErrorDialog } from "../../commonComponents/modalDialog";
-import * as _ from "underscore";
+import { bindAll, values } from "underscore";
 import { ValidateName } from "./FormValidators";
 
 //@ts-ignore
-import arrowIcon from "../../../assets/icon-arrow.svg";
+import * as arrowIcon from "../../../assets/icon-arrow.svg";
 //@ts-ignore
 import * as trashIcon from "../../../assets/icon-trash.svg";
 
@@ -47,7 +47,7 @@ export class RecipeEditing extends React.Component<{ recipeName: string }, recip
             this.updateRecipe();
         }
 
-        _.bindAll(
+        bindAll(
             this,
             "handleInputChange",
             "addIngredient",
@@ -119,9 +119,9 @@ export class RecipeEditing extends React.Component<{ recipeName: string }, recip
             })
         );
 
-        const errors = _.values(this.state.formErrors);
+        const errors = values(this.state.formErrors);
 
-        return _.all(errors, value => value.isValid);
+        return errors.every(value => value.isValid);
     }
 
     isNewRecipe() {

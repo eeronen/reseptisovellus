@@ -1,7 +1,7 @@
-import React from "react";
+import * as React from "react";
 
 //@ts-ignore
-import MenuIcon from "../../../assets/icon-menu.svg";
+import * as MenuIcon from "../../../assets/icon-menu.svg";
 //@ts-ignore
 import * as Logo from "../../../assets/icon-main.svg";
 //@ts-ignore

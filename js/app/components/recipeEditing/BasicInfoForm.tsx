@@ -1,4 +1,4 @@
-import React from "react";
+import * as React from "react";
 import { Recipe } from "../../recipe";
 import { CATEGORIES } from "../../constants";
 

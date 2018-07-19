@@ -1,34 +1,36 @@
-import React from "react";
+import * as React from "react";
 import { Link } from "react-router-dom";
-import _ from "underscore";
+import { bindAll } from "underscore";
 import { getAllIngredients, getRecipes } from "../../services/recipeservice";
+import { reduceIngredients } from "./utils/filteringFunctions";
 import { Recipe } from "../../recipe";
-import { SUBSTITUTES } from "./filteringConstants";
-import { categorizeIngredients, filterRecipes } from "./filteringFunctions";
-import { Filter, CategorizedFilters } from "./filteringInterfaces";
-import { FilterMenu } from "./filterMenu";
+import { SUBSTITUTES } from "./utils/filteringConstants";
+import { filterRecipes } from "./utils/filteringFunctions";
 import { LoadingPot } from "../../commonComponents/loadSpinner";
+
+import { FilterInput } from "./filterInput";
+import { FilterList } from "./filterList";
 
 interface Props {}
 
 interface State {
-    filters: CategorizedFilters;
     recipes: Recipe[];
-    showFilters: boolean;
+    ingredientList: string[];
+    appliedFilters: string[];
 }
 
 export class RecipeFiltering extends React.Component<Props, State> {
     constructor(props) {
         super(props);
-        _.bindAll(this, "checkRecipe", "resetAppliedFilters");
+        bindAll(this, "resetAppliedFilters", "removeFilter");
         this.state = {
-            filters: {},
             recipes: [],
-            showFilters: false,
+            ingredientList: [],
+            appliedFilters: [],
         };
         getAllIngredients().then(ingredients => {
             this.setState({
-                filters: categorizeIngredients(ingredients),
+                ingredientList: reduceIngredients(ingredients),
             });
         });
         getRecipes().then(recipes => {
@@ -40,15 +42,22 @@ export class RecipeFiltering extends React.Component<Props, State> {
         if (this.state.recipes.length !== 0) {
             return (
                 <div className="filter-content">
-                    <FilterMenu
-                        filters={this.state.filters}
-                        checkRecipe={this.checkRecipe}
-                        resetFilters={this.resetAppliedFilters}
+                    <FilterList
+                        filters={this.state.appliedFilters}
+                        removeFilter={this.removeFilter}
+                    />
+                    <FilterInput
+                        ingredients={this.state.ingredientList}
+                        filterAdded={filter =>
+                            this.setState({
+                                appliedFilters: [...this.state.appliedFilters, filter],
+                            })
+                        }
                     />
                     <div className="filtered-recipes">
                         <FilteredRecipes
                             recipes={this.state.recipes}
-                            filters={this.getAppliedFilters()}
+                            filters={this.state.appliedFilters}
                         />
                     </div>
                 </div>
@@ -58,49 +67,28 @@ export class RecipeFiltering extends React.Component<Props, State> {
         }
     }
 
-    checkRecipe(category: string, index: number) {
-        this.state.filters[category][index].isChecked = !this.state.filters[category][index]
-            .isChecked;
-        this.setState({
-            filters: this.state.filters,
-        });
-    }
-
     getAppliedFiltersWithSubsitutes(): string[] {
-        let appliedFilters = [];
-        for (const category in this.state.filters) {
-            this.state.filters[category].forEach(ingredient => {
-                if (ingredient.isChecked) {
-                    if (SUBSTITUTES[ingredient.name]) {
-                        appliedFilters = appliedFilters.concat(SUBSTITUTES[ingredient.name]);
-                    } else {
-                        appliedFilters.push(ingredient.name);
-                    }
-                }
-            });
-        }
-        return appliedFilters;
-    }
-
-    getAppliedFilters(): string[] {
-        let appliedFilters = [];
-        for (const category in this.state.filters) {
-            this.state.filters[category].forEach(ingredient => {
-                if (ingredient.isChecked) {
-                    appliedFilters.push(ingredient.name);
-                }
-            });
-        }
-        return appliedFilters;
+        let filters = [];
+        this.state.appliedFilters.forEach(ingredient => {
+            if (SUBSTITUTES[ingredient]) {
+                filters = filters.concat(SUBSTITUTES[ingredient]);
+            } else {
+                filters.push(ingredient);
+            }
+        });
+        return filters;
     }
 
     resetAppliedFilters() {
-        for (const category in this.state.filters) {
-            this.state.filters[category].forEach(filter => {
-                filter.isChecked = false;
+        this.setState({ appliedFilters: [] });
+    }
+
+    removeFilter(removable) {
+        return () => {
+            this.setState({
+                appliedFilters: this.state.appliedFilters.filter(filter => filter !== removable),
             });
-        }
-        this.setState({ filters: this.state.filters });
+        };
     }
 }
 

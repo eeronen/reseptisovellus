@@ -1,5 +1,5 @@
-import React from "react";
-import $ from "jquery";
+import * as React from "react";
+import * as $ from "jquery";
 //@ts-ignore
 import PotIcon from "../../assets/icon-pot.inline.svg";
 import { TimelineMax, Linear } from "gsap";

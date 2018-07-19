@@ -1,6 +1,5 @@
-import React from "react";
-import _ from "underscore";
-import $ from "jquery";
+import * as React from "react";
+import { bindAll } from "underscore";
 import { Search } from "./search";
 import { NavigationLinks } from "./navigationLinks";
 
@@ -17,12 +16,7 @@ export class Menu extends React.Component<{}, MenuProps> {
             navigationExpanded: false,
         };
 
-        _.bindAll(
-            this,
-            "toggleNavigationLinkExpanded",
-            "toggleSearchExpanded",
-            "handleOutsideClick"
-        );
+        bindAll(this, "toggleNavigationLinkExpanded", "toggleSearchExpanded", "handleOutsideClick");
     }
 
     toggleSearchExpanded() {

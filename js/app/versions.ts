@@ -1,0 +1,15 @@
+export interface Version {
+    releaseDate: string;
+    number: string;
+    name?: string;
+    features: string[];
+}
+
+export const versions: Version[] = [
+    {
+        releaseDate: "25.8.2018",
+        number: "1.0.0",
+        name: "Aioli",
+        features: ["Versionumerointi otettu käyttöön", "Mahdollisuus hakea reseptejä"],
+    },
+];

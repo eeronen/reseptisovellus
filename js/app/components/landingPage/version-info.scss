@@ -1,0 +1,38 @@
+@import 'colors';
+
+.landing-page__version-info {
+    border: 1px solid $blue-4;
+    border-radius: 0.5em;
+    margin-top: 1em;
+    background-color: $blue-1;
+    overflow: hidden;
+    &__header {
+        border-bottom: 1px solid $blue-4;
+        padding: 0.5em;
+        background-color: $blue-2;
+        font-weight: bold;
+    }
+    &__body {
+        padding: 0.5em;
+        &__text {
+            color: $blue-4;
+        }
+        &__feature-list {
+            list-style-type: disc;
+            margin: 0.5em 0 0 1em;
+            &__item {
+                padding: 0.5em 0;
+            }
+        }
+    }   
+    &__ok-button {
+        background-color: #3AA7BB;
+        border: none;
+        border-radius: 6px;
+        text-align: center;
+        padding: 0.5em;
+        font-weight: bold;
+        margin: 0 0.5em 0.5em 0;
+        float: right;
+    }
+}

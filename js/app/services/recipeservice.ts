@@ -13,7 +13,7 @@ import { isCached, getRecipeFromCache } from "../utils/cacheUtils";
 
 const serverUrl = environment.apiUrl;
 
-export function getRecipes(): Promise<Recipe[]> {
+export function getRecipes(): any {
     return $
         .ajax({
             url: serverUrl + "/getRecipes",
@@ -48,7 +48,7 @@ export class RecipeService {
         this.serverUrl = environment.apiUrl;
     }
 
-    getRecipes(): Promise<Recipe[]> {
+    getRecipes(): any {
         return $.ajax({
             url: this.serverUrl + "/getRecipes",
             dataType: "json",

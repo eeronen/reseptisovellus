@@ -4,6 +4,7 @@ import { getFavorites } from "../../utils/favoriteUtils";
 import { getHistory } from "../../utils/historyUtils";
 //@ts-ignore
 import * as Logo from "../../../assets/icon-main.svg";
+import { VersionInfo } from "./versionInfo";
 
 interface LandingPageProps {}
 interface LandingPageState {}
@@ -17,6 +18,7 @@ export class LandingPage extends React.Component<LandingPageProps, LandingPageSt
         return (
             <div className="landing-page__container">
                 <LandingPageTitle />
+                <VersionInfo />
                 <FavoriteList />
                 <HistoryList />
             </div>

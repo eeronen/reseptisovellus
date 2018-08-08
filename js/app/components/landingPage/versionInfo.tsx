@@ -1,20 +1,16 @@
 import React from "react";
 import {
     isLatestVersionSeen,
-    getLatestVersionInfo,
     markLatestVersionAsSeen,
+    getNewFeaturesSince,
+    getLastSeenVersion,
 } from "../../utils/versionUtils";
-import { Version } from "../../versions";
 
-export class VersionInfo extends React.Component<
-    {},
-    { versionInfo: Version; isLatestSeen: boolean }
-> {
+export class VersionInfo extends React.Component<{}, { isLatestSeen: boolean }> {
     constructor(props) {
         super(props);
         this.state = {
             isLatestSeen: isLatestVersionSeen(),
-            versionInfo: getLatestVersionInfo(),
         };
         this.versionInfoSeen = this.versionInfoSeen.bind(this);
     }
@@ -26,11 +22,10 @@ export class VersionInfo extends React.Component<
 
     render() {
         if (!this.state.isLatestSeen) {
-            const versionInfo = getLatestVersionInfo();
             return (
                 <div className="landing-page__version-info">
-                    <VersionInfoHeader number={versionInfo.number} name={versionInfo.name} />
-                    <VersionInfoBody features={versionInfo.features} />
+                    <VersionInfoHeader />
+                    <VersionInfoBody />
                     <button
                         className="landing-page__version-info__ok-button"
                         onClick={this.versionInfoSeen}
@@ -45,18 +40,19 @@ export class VersionInfo extends React.Component<
     }
 }
 
-function VersionInfoHeader(props: { number: string; name: string }) {
+function VersionInfoHeader() {
     return (
         <div className="landing-page__version-info__header">Reseptisovellusta on päivitetty</div>
     );
 }
 
-function VersionInfoBody(props: { features: string[] }) {
+function VersionInfoBody() {
+    const features = getNewFeaturesSince(getLastSeenVersion());
     return (
         <div className="landing-page__version-info__body">
             <div className="landing-page__version-info__body__text">Uutta tässä versiossa:</div>
             <ul className="landing-page__version-info__body__feature-list">
-                {props.features.map((feature, index) => (
+                {features.map((feature, index) => (
                     <li
                         key={index}
                         className="landing-page__version-info__body__feature-list__item"

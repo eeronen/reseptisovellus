@@ -20,6 +20,15 @@ export function getVersionInfo(numberOrName: string): Version {
     );
 }
 
+export function getNewFeaturesSince(versionNumber: string): string[] {
+    const sinceIndex = versionNumber
+        ? versions.findIndex(version => version.number === versionNumber)
+        : 0;
+    return versions
+        .slice(sinceIndex + 1)
+        .reduce((features, version) => features.concat(version.features), []);
+}
+
 export function isLatestVersion(number: string): boolean {
     return getLatestVersionNumber() === number;
 }

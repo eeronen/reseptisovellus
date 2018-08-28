@@ -4,7 +4,7 @@ import { bindAll } from "underscore";
 import { getRecipeNames, getRecipes } from "../../services/recipeservice";
 
 // @ts-ignore
-import SearchIcon from "../../../assets/icon-search.svg";
+import * as SearchIcon from "../../../assets/icon-search.svg";
 
 interface SearchProps {
     isExpanded: boolean;

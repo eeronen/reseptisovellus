@@ -21,9 +21,7 @@ export function getVersionInfo(numberOrName: string): Version {
 }
 
 export function getNewFeaturesSince(versionNumber: string): string[] {
-    const sinceIndex = versionNumber
-        ? versions.findIndex(version => version.number === versionNumber)
-        : 0;
+    const sinceIndex = versions.findIndex(version => version.number === versionNumber);
     return versions
         .slice(sinceIndex + 1)
         .reduce((features, version) => features.concat(version.features), []);

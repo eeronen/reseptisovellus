@@ -1,0 +1,19 @@
+<?php 
+require "utils/connection.php";
+require "utils/token.php";
+
+header('Access-Control-Allow-Origin: *');
+
+$password = $_POST["password"];
+$hashed = hash("sha256", $password);
+
+if ($hashed == $hashedpassword) {
+    $token = create_token();
+    $sql = "INSERT INTO `auth_tokens` (`creation_time`, `token`) VALUES (CURRENT_TIMESTAMP, '{$token}')";
+    mysqli_query($connection, $sql);
+    echo $token;
+} else {
+    http_response_code(401);
+    echo "login failed";
+}
+?>

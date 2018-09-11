@@ -13,14 +13,6 @@ module.exports = merge(common, {
         new webpack.DefinePlugin({
             "process.env.NODE_ENV": JSON.stringify("production"),
         }),
-        new CopyWebpackPlugin([
-            path.join("js", "manifest.json"),
-            "favicon.png",
-            {
-                from: path.join("js", "assets", "PWA-icon.png"),
-                to: "assets",
-            },
-        ]),
         new CleanWebpackPlugin(["build"]),
         new HTMLWebpackPlugin({
             template: path.join(__dirname, "js", "index.html"),

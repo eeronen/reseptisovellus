@@ -1,5 +1,5 @@
 import * as React from "react";
-import { RecipeService } from "../../services/recipeservice";
+import { getRecipe, putRecipe, editRecipe, deleteRecipe } from "../../services/recipeservice";
 import { Recipe, Ingredient, newSubtitle } from "../../recipe";
 import { BasicInfoForm } from "./BasicInfoForm";
 import { IngredientListForm } from "./IngredientListForm";
@@ -26,11 +26,8 @@ interface recipeEditingState {
 const VALIDATED_FIELDS = ["name"];
 
 export class RecipeEditing extends React.Component<{ recipeName: string }, recipeEditingState> {
-    private recipeService: RecipeService;
-
     constructor(props) {
         super(props);
-        this.recipeService = new RecipeService();
 
         this.state = {
             recipe: new Recipe(),
@@ -73,7 +70,7 @@ export class RecipeEditing extends React.Component<{ recipeName: string }, recip
     }
 
     async updateRecipe() {
-        const recipe = await this.recipeService.getRecipe(this.props.recipeName);
+        const recipe = await getRecipe(this.props.recipeName);
         await this.setState({ recipe: recipe });
         this.validateAllFields();
     }
@@ -225,7 +222,7 @@ export class RecipeEditing extends React.Component<{ recipeName: string }, recip
                 message: "Reseptissä on virheitä. tarkista resepti",
             });
         } else if (this.props.recipeName === "uusi") {
-            this.recipeService.putRecipe(this.state.recipe).then(() => {
+            putRecipe(this.state.recipe).then(() => {
                 showModalDialog({
                     header: "Valmis",
                     message: "Resepti lisätty onnistuneesti.",
@@ -233,7 +230,7 @@ export class RecipeEditing extends React.Component<{ recipeName: string }, recip
                 });
             });
         } else {
-            this.recipeService.editRecipe(this.state.recipe).then(() => {
+            editRecipe(this.state.recipe).then(() => {
                 showModalDialog({
                     header: "Valmis",
                     message: "Resepti päivitetty onnistuneesti.",
@@ -246,7 +243,7 @@ export class RecipeEditing extends React.Component<{ recipeName: string }, recip
     deleteRecipe() {
         const confirmation = confirm("Haluatko varmasti poistaa tämän reseptin?");
         if (confirmation) {
-            this.recipeService.deleteRecipe(this.props.recipeName).then(() => {
+            deleteRecipe(this.props.recipeName).then(() => {
                 showModalDialog({
                     header: "Valmis",
                     message: "Resepti poistettu onnistuneesti.",

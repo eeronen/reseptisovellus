@@ -1,6 +1,6 @@
 import * as React from "react";
 import { bindAll } from "underscore";
-import { RecipeService } from "../../services/recipeservice";
+import { getRecipe } from "../../services/recipeservice";
 import { Recipe, Ingredient } from "../../recipe";
 import { LoadingPot } from "../../commonComponents/loadSpinner";
 import { RoundTo2Decimals, RoundToOneDecimal } from "../../utils/maths";
@@ -18,12 +18,10 @@ interface RecipeViewState {
 }
 
 export class RecipeView extends React.Component<{ recipeName: string }, RecipeViewState> {
-    private recipeService: RecipeService;
     private recipeName: string;
 
     constructor(props) {
         super(props);
-        this.recipeService = new RecipeService();
         this.state = {
             recipe: new Recipe(),
             portions: 1,
@@ -43,7 +41,7 @@ export class RecipeView extends React.Component<{ recipeName: string }, RecipeVi
     }
 
     async updateRecipe() {
-        const recipe = await this.recipeService.getRecipe(this.props.recipeName);
+        const recipe = await getRecipe(this.props.recipeName);
         this.setState({
             recipe: recipe,
             portions: recipe.portions,

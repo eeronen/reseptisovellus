@@ -1,5 +1,5 @@
 import { Recipe } from "../recipe";
-import { RecipeService } from "../services/recipeservice";
+import { getRecipe } from "../services/recipeservice";
 
 export function isCached(recipeName: string): boolean {
     return !!window.localStorage.getItem(recipeName);
@@ -10,8 +10,7 @@ export function cacheRecipe(recipe: Recipe) {
 }
 
 export async function cacheRecipeByName(recipeName) {
-    const service = new RecipeService();
-    const recipe = await service.getRecipe(recipeName);
+    const recipe = await getRecipe(recipeName);
     cacheRecipe(recipe);
 }
 

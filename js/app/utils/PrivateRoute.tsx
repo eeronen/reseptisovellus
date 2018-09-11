@@ -1,8 +1,7 @@
 import * as React from "react";
 import { Route } from "react-router-dom";
-import * as $ from "jquery";
-import { environment } from "../../environments/environment";
 import { bindAll } from "underscore";
+import { login, checkTokenValidity } from "../services/authService";
 
 export class PrivateRoute extends React.Component<
     any,
@@ -106,39 +105,4 @@ export class PrivateRoute extends React.Component<
             });
         }
     }
-}
-
-function login(password: string) {
-    return $
-        .ajax({
-            type: "post",
-            url: environment.apiUrl + "/login",
-            data: JSON.stringify({ password }),
-            contentType: "application/json",
-        })
-        .then((res: any) => {
-            if (res !== "Unathorized") {
-                localStorage.setItem("auth_token", res);
-            }
-        });
-}
-
-function checkTokenValidity(token) {
-    return $
-        .ajax({
-            type: "post",
-            url: environment.apiUrl + "/check_token",
-            data: JSON.stringify({ token }),
-            contentType: "application/json",
-        })
-        .then((res: any) => {
-            if (res === "OK") {
-                return true;
-            } else {
-                return false;
-            }
-        })
-        .catch(() => {
-            return false;
-        });
 }

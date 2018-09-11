@@ -7,10 +7,18 @@ import { RecipeView } from "./components/recipeView/recipeView";
 import { RecipeEditing } from "./components/recipeEditing/recipeEditing";
 import { ManageRecipes } from "./components/listViews/manageRecipesView";
 import { PrivateRoute } from "./utils/PrivateRoute";
-import { RecipeFiltering } from "./components/filtering/recipeFiltering";
 import { LandingPage } from "./components/landingPage/landingPage";
+import { showErrorDialog } from "./commonComponents/modalDialog";
 
 export class App extends React.Component {
+    constructor(props) {
+        super(props);
+        window.onerror = (msg) => {
+            console.error(msg);
+            showErrorDialog({header: "Tuntematon virhe", message: msg});
+        }
+    }
+
     render() {
         return (
             <HashRouter hashType="slash">

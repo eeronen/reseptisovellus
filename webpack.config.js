@@ -1,5 +1,6 @@
 const path = require("path");
 const ExtractTextWebpackPlugin = require("extract-text-webpack-plugin");
+const CopyWebpackPlugin = require("copy-webpack-plugin");
 
 module.exports = {
     entry: path.join(__dirname, "js", "index.js"),
@@ -45,7 +46,21 @@ module.exports = {
             },
         ],
     },
-    plugins: [new ExtractTextWebpackPlugin("[hash].styles.css")],
+    plugins: [
+        new ExtractTextWebpackPlugin("[hash].styles.css"),
+        new CopyWebpackPlugin([
+            path.join("js", "manifest.json"),
+            "favicon.png",
+            {
+                from: path.join("js", "assets", "PWA-icon.png"),
+                to: "assets",
+            },
+            {
+                from: path.join("js", "api"),
+                to: "api"
+            }
+        ])
+    ],
     resolve: {
         extensions: [".js", ".jsx", ".ts", ".tsx", ".scss"],
     },

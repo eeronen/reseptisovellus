@@ -3,23 +3,23 @@
  * Created under Creative Commons licence
  */
 
-import { Recipe, Ingredient } from "../recipe";
+import { Recipe } from "../recipe";
 import { environment } from "../../environments/environment";
-import * as $ from "jquery";
 import { flatten } from "underscore";
 import { showErrorDialog } from "../commonComponents/modalDialog";
 import { BASIC_INGREDIENTS } from "../components/filtering/utils/filteringConstants";
 import { isCached, getRecipeFromCache } from "../utils/cacheUtils";
 
-const serverUrl = environment.apiUrl;
-
-export function getRecipes(): any {
-    return $
-        .ajax({
-            url: serverUrl + "/getRecipes",
-            dataType: "json",
-        })
-        .catch(error => console.log(error));
+export function getRecipes(): Promise<Recipe[]> {
+    return new Promise((resolve, reject) => {
+        const xmlhttp = new XMLHttpRequest();
+        xmlhttp.onload = () => {
+            resolve(JSON.parse(xmlhttp.responseText) as Recipe[]);
+        };
+        xmlhttp.onerror = () => reject(xmlhttp.statusText);
+        xmlhttp.open("GET", environment.apiUrl + "/get_recipes.php", true);
+        xmlhttp.send();
+    }) as Promise<Recipe[]>;
 }
 
 export async function getAllIngredients() {
@@ -41,102 +41,107 @@ export async function getRecipeNames(): Promise<string[]> {
     return recipes.map(recipe => recipe.name);
 }
 
-export class RecipeService {
-    private serverUrl: string;
-
-    constructor() {
-        this.serverUrl = environment.apiUrl;
-    }
-
-    getRecipes(): any {
-        return $.ajax({
-            url: this.serverUrl + "/getRecipes",
-            dataType: "json",
-        });
-    }
-
-    getCategories(): Promise<String[]> {
-        return this.getRecipes()
-            .then(recipes => {
-                let categories = ["Kaikki"];
-                for (let i = 0; i < recipes.length; i++) {
-                    if (categories.indexOf(recipes[i].category) === -1) {
-                        categories.push(recipes[i].category);
-                    }
+export function getCategories(): Promise < String[] > {
+    return getRecipes()
+        .then(recipes => {
+            let categories = ["Kaikki"];
+            for (let i = 0; i < recipes.length; i++) {
+                if (categories.indexOf(recipes[i].category) === -1) {
+                    categories.push(recipes[i].category);
                 }
-                return categories;
-            })
-            .catch(this.handleError);
-    }
-
-    getRecipesWithCategory(category: string): Promise<Recipe[]> {
-        return this.getRecipes()
-            .then(recipes => {
-                if (category === "Kaikki") {
-                    return recipes;
-                }
-                let wantedRecipes = [];
-                for (let i = 0; i < recipes.length; i++) {
-                    if (recipes[i].category === category) {
-                        wantedRecipes.push(recipes[i]);
-                    }
-                }
-                return wantedRecipes;
-            })
-            .catch(this.handleError);
-    }
-
-    async getRecipe(name) {
-        try {
-            const recipes = await this.getRecipes();
-            return recipes.find(recipe => recipe.name === name);
-        } catch (error) {
-            if (isCached(name)) {
-                return getRecipeFromCache(name);
-            } else {
-                this.handleError(error);
             }
+            return categories;
+        })
+        .catch(handleError);
+}
+
+export function getRecipesWithCategory(category: string): Promise < Recipe[] > {
+    return getRecipes()
+        .then(recipes => {
+            if (category === "Kaikki") {
+                return recipes;
+            }
+            let wantedRecipes = [];
+            for (let i = 0; i < recipes.length; i++) {
+                if (recipes[i].category === category) {
+                    wantedRecipes.push(recipes[i]);
+                }
+            }
+            return wantedRecipes;
+        })
+        .catch(handleError);
+}
+
+export async function getRecipe(name) {
+    try {
+        const recipes = await getRecipes();
+        return recipes.find(recipe => recipe.name === name);
+    } catch (error) {
+        if (isCached(name)) {
+            return getRecipeFromCache(name);
+        } else {
+            handleError(error);
         }
     }
+}
 
-    putRecipe(data: any): any {
-        return $
-            .ajax({
-                type: "post",
-                url: this.serverUrl + "/putRecipe/",
-                data: JSON.stringify(data),
-                contentType: "application/json",
-            })
-            .catch(this.handleError);
-    }
-
-    editRecipe(data: Recipe) {
-        return $
-            .ajax({
-                type: "post",
-                url: this.serverUrl + "/editRecipe/" + data.name,
-                data: JSON.stringify(data),
-                contentType: "application/json",
-            })
-            .catch(this.handleError);
-    }
-
-    deleteRecipe(name: string) {
-        return $
-            .ajax({
-                type: "delete",
-                url: this.serverUrl + "/removeRecipe/" + name,
-            })
-            .catch(this.handleError);
-    }
-
-    private handleError(error: any): Promise<any> {
-        console.log("virhe tapahtui", error);
-        error = {
-            header: "Virhe!",
-            message: "Reseptiserveriin ei saatu yhteyttä, yritä hetken päästä uudestaan.",
+export function putRecipe(data: Recipe): any {
+    return new Promise((resolve, reject) => {
+        const xmlhttp = new XMLHttpRequest();
+        xmlhttp.onload = () => {
+            if (xmlhttp.status === 200) {
+                resolve(true);
+            } else {
+                reject(false);
+            }
         };
-        showErrorDialog(error);
-        return Promise.reject(error.message || error);
-    }
+        xmlhttp.onerror = () => reject(xmlhttp.statusText);
+        xmlhttp.open("POST", environment.apiUrl + "/post_recipe.php?is_new=true", true);
+        xmlhttp.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
+        xmlhttp.send(`name=${data.name}&json_data=${JSON.stringify(data)}`);
+    });
+}
+
+export function editRecipe(data: Recipe) {
+    return new Promise((resolve, reject) => {
+        const xmlhttp = new XMLHttpRequest();
+        xmlhttp.onload = () => {
+            if (xmlhttp.status === 200) {
+                resolve(true);
+            } else {
+                reject(false);
+            }
+        };
+        xmlhttp.onerror = () => reject(xmlhttp.statusText);
+        xmlhttp.open("POST", environment.apiUrl + "/post_recipe.php?is_new=false", true);
+        xmlhttp.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
+        xmlhttp.send(`name=${data.name}&json_data=${JSON.stringify(data)}`);
+    });
+}
+
+export function deleteRecipe(name: string) {
+    return new Promise((resolve, reject) => {
+        const xmlhttp = new XMLHttpRequest();
+        xmlhttp.onload = () => {
+            if (xmlhttp.status === 200) {
+                resolve(true);
+            } else {
+                reject(false);
+            }
+        };
+        xmlhttp.onerror = () => reject(xmlhttp.statusText);
+        xmlhttp.open("DELETE", environment.apiUrl + "/delete_recipe.php?name=" + name, true);
+        xmlhttp.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
+        xmlhttp.send();
+    });
+}
+    
+function handleError(error: any): Promise < any > {
+    console.log("virhe tapahtui", error);
+    error = {
+        header: "Virhe!",
+        message: "Reseptiserveriin ei saatu yhteyttä, yritä hetken päästä uudestaan.",
+    };
+    showErrorDialog(error);
+            return Promise.reject(error.message || error);
 }

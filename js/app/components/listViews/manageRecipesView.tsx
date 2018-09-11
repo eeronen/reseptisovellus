@@ -1,15 +1,13 @@
 import * as React from "react";
 import { Link } from "react-router-dom";
-import { RecipeService } from "../../services/recipeservice";
+import { getRecipes } from "../../services/recipeservice";
 import { Recipe } from "../../recipe";
 
 export class ManageRecipes extends React.Component<{ category: string }, { recipes: Recipe[] }> {
-    private recipeService: RecipeService;
     private category: string;
 
     constructor(props) {
         super(props);
-        this.recipeService = new RecipeService();
         this.category = this.props.category;
 
         this.state = {
@@ -20,7 +18,7 @@ export class ManageRecipes extends React.Component<{ category: string }, { recip
     }
 
     updateRecipes(): void {
-        this.recipeService.getRecipes().then(recipes => {
+        getRecipes().then(recipes => {
             this.setState({
                 recipes: recipes,
             });

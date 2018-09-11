@@ -6,7 +6,8 @@
     "scripts": {
         "test": "mocha -r ts-node/register test/*.test.ts",
         "start": "webpack-dev-server --config webpack.dev.js",
-        "build": "webpack --config webpack.prod.js"
+        "build": "webpack --config webpack.prod.js",
+        "watch": "webpack --watch --progress --config webpack.dev.js"
     },
     "prettier": {
         "printWidth": 100,

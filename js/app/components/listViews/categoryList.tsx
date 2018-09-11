@@ -1,15 +1,12 @@
 import * as React from "react";
 import { Link } from "react-router-dom";
-import { RecipeService } from "../../services/recipeservice";
+import { getCategories } from "../../services/recipeservice";
 import { LoadingPot } from "../../commonComponents/loadSpinner";
 
 export class CategoryList extends React.Component<{}, { categories: String[] }> {
-    private recipeService: RecipeService;
 
     constructor(props) {
         super(props);
-        this.recipeService = new RecipeService();
-
         this.state = {
             categories: [],
         };
@@ -18,7 +15,7 @@ export class CategoryList extends React.Component<{}, { categories: String[] }> 
     }
 
     updateCategories() {
-        this.recipeService.getCategories().then(categories => {
+        getCategories().then(categories => {
             this.setState({
                 categories: categories,
             });

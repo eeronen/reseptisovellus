@@ -1,9 +1,6 @@
 import { getRecipeNames } from "../../services/recipeservice";
 
-export async function ValidateName(
-    name: string,
-    recipeName: string
-): Promise<{ isValid: boolean; message: string }> {
+export async function ValidateName(recipeName: string, name: string) {
     if (name.length === 0) {
         return {
             isValid: false,
@@ -23,4 +20,20 @@ export async function ValidateName(
         isValid: true,
         message: "",
     };
+}
+
+export function noSpecialChars(name) {
+    return !/("|'|`|´|;)/.test(name);
+}
+
+export function notEmpty(name) {
+    return String(name).length > 0;
+}
+
+export function isNumeric(input) {
+    return /\d/.test(input);
+}
+
+export function isPositive(input) {
+    return input >= 0;
 }

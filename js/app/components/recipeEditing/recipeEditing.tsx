@@ -1,11 +1,11 @@
 import * as React from "react";
 import { getRecipe, putRecipe, editRecipe, deleteRecipe } from "../../services/recipeservice";
-import { Recipe, Ingredient, newSubtitle } from "../../recipe";
+import { Recipe } from "../../recipe";
 import { BasicInfoForm } from "./BasicInfoForm";
 import { IngredientListForm } from "./IngredientListForm";
 import { InstructionListForm } from "./InstructionsListForm";
 import { showModalDialog, showErrorDialog } from "../../commonComponents/modalDialog";
-import { bindAll, values } from "underscore";
+import { bindAll } from "underscore";
 import { ValidateName } from "./FormValidators";
 
 //@ts-ignore
@@ -15,15 +15,7 @@ import * as trashIcon from "../../../assets/icon-trash.svg";
 
 interface recipeEditingState {
     recipe: Recipe;
-    formErrors: {
-        [key: string]: {
-            isValid: boolean;
-            message: string;
-        };
-    };
 }
-
-const VALIDATED_FIELDS = ["name"];
 
 export class RecipeEditing extends React.Component<{ recipeName: string }, recipeEditingState> {
     constructor(props) {
@@ -31,13 +23,6 @@ export class RecipeEditing extends React.Component<{ recipeName: string }, recip
 
         this.state = {
             recipe: new Recipe(),
-            formErrors: VALIDATED_FIELDS.reduce((errors, fieldName) => {
-                errors[fieldName] = {
-                    isValid: true,
-                    message: "",
-                };
-                return errors;
-            }, {}),
         };
 
         if (this.props.recipeName !== "uusi") {
@@ -72,53 +57,19 @@ export class RecipeEditing extends React.Component<{ recipeName: string }, recip
     async updateRecipe() {
         const recipe = await getRecipe(this.props.recipeName);
         await this.setState({ recipe: recipe });
-        this.validateAllFields();
     }
 
     handleInputChange(event): void {
         const target = event.target;
         const value = target.type === "checkbox" ? target.checked : target.value;
-        const parsedValue = parseFloat(target.value) || target.value;
+        const parsedValue = parseFloat(value) || value;
         const name = target.name;
 
         this.state.recipe[name] = parsedValue;
 
-        this.setState(
-            {
-                recipe: this.state.recipe,
-            },
-            () => this.validateField(name, parsedValue)
-        );
-    }
-
-    async validateField(name: string, parsedValue: string) {
-        switch (name) {
-            case "name":
-                const status = await ValidateName(parsedValue, this.props.recipeName);
-                this.state.formErrors[name].message = status.message;
-                this.state.formErrors[name].isValid = status.isValid;
-                break;
-
-            default:
-                break;
-        }
-
-        await this.setState({
-            formErrors: this.state.formErrors,
+        this.setState({
+            recipe: this.state.recipe,
         });
-    }
-
-    async validateAllFields() {
-        await Promise.all(
-            VALIDATED_FIELDS.map(async field => {
-                const value = this.state.recipe[field];
-                await this.validateField(field, value);
-            })
-        );
-
-        const errors = values(this.state.formErrors);
-
-        return errors.every(value => value.isValid);
     }
 
     isNewRecipe() {
@@ -214,7 +165,7 @@ export class RecipeEditing extends React.Component<{ recipeName: string }, recip
     }
 
     async onSubmit() {
-        const isFormValid = await this.validateAllFields();
+        const isFormValid = await this.validateRecipe();
 
         if (!isFormValid) {
             showErrorDialog({
@@ -238,6 +189,15 @@ export class RecipeEditing extends React.Component<{ recipeName: string }, recip
                 });
             });
         }
+    }
+
+    async validateRecipe() {
+        if (document.getElementsByClassName("invalid")) {
+            return false;
+        } else if (!(await ValidateName(this.props.recipeName, this.state.recipe.name))) {
+            return false;
+        }
+        return true;
     }
 
     deleteRecipe() {
@@ -267,7 +227,6 @@ export class RecipeEditing extends React.Component<{ recipeName: string }, recip
                     <BasicInfoForm
                         recipe={this.state.recipe}
                         changeHandler={this.handleInputChange}
-                        formErrors={this.state.formErrors}
                     />
                     <IngredientListForm
                         recipe={this.state.recipe}

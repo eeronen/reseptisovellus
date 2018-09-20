@@ -24,14 +24,14 @@ export class Recipe {
 }
 
 export class Ingredient {
-    name: string;
-    quantity: number;
-    unit: string;
-    subtitle: string;
+    name?: string;
+    quantity?: number;
+    unit?: string;
+    subtitle?: string;
 
     constructor(isIngredient: Boolean) {
         if (!isIngredient) {
-            this.subtitle = " ";
+            this.subtitle = "";
         } else {
             this.name = "";
             this.quantity = 0;

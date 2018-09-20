@@ -1,6 +1,8 @@
 import * as React from "react";
 import { Recipe, Ingredient, newSubtitle, newIngredient } from "../../recipe";
 import { MoveButtons, RemoveButton } from "./recipeEditing";
+import { ValidatedInput } from "./validatedInput";
+import { noSpecialChars } from "./FormValidators";
 
 type IngredientListFormProps = {
     recipe: Recipe;
@@ -56,7 +58,7 @@ function IngredientsList(props: IngredientListProps): any {
                     <div className="recipeform-subtitle-group">
                         <label className="recipeform-block">
                             Alaotsikko:
-                            <input
+                            <ValidatedInput
                                 className="recipeform__input ingredient-subtitle-field"
                                 onChange={event =>
                                     props.valueChangeHandler(index, "subtitle", event.target.value)
@@ -67,6 +69,7 @@ function IngredientsList(props: IngredientListProps): any {
                                         props.addIngredient(newIngredient());
                                     }
                                 }}
+                                validators={[noSpecialChars]}
                             />
                         </label>
                     </div>
@@ -80,32 +83,34 @@ function IngredientsList(props: IngredientListProps): any {
                     <div className="recipeform-ingredient-quantity-group">
                         <label className="recipeform-block">
                             Määrä:
-                            <input
+                            <ValidatedInput
                                 className="recipeform__input ingredient-quantity-field"
                                 type="number"
                                 onChange={event =>
                                     props.valueChangeHandler(index, "quantity", event.target.value)
                                 }
                                 value={ingredient.quantity}
+                                validators={[noSpecialChars]}
                             />
                         </label>
                     </div>
                     <div className="recipeform-ingredient-unit-group">
                         <label className="recipeform-block">
                             Yksikkö:
-                            <input
+                            <ValidatedInput
                                 className="recipeform__input ingredient-unit-field"
                                 onChange={event =>
                                     props.valueChangeHandler(index, "unit", event.target.value)
                                 }
                                 value={ingredient.unit}
+                                validators={[noSpecialChars]}
                             />
                         </label>
                     </div>
                     <div className="recipeform-ingredient-name-group">
                         <label className="recipeform-block">
                             Nimi:
-                            <input
+                            <ValidatedInput
                                 className="recipeform__input ingredient-name-field"
                                 onChange={event =>
                                     props.valueChangeHandler(index, "name", event.target.value)
@@ -116,6 +121,7 @@ function IngredientsList(props: IngredientListProps): any {
                                         props.addIngredient(newIngredient());
                                     }
                                 }}
+                                validators={[noSpecialChars]}
                             />
                         </label>
                     </div>

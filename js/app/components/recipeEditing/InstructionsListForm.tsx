@@ -2,6 +2,8 @@ import * as React from "react";
 import { Recipe } from "../../recipe";
 import { MoveButtons } from "./recipeEditing";
 import { RemoveButton } from "./recipeEditing";
+import { ValidatedInput } from "./validatedInput";
+import { noSpecialChars, notEmpty } from "./FormValidators";
 
 type InstructionListFormProps = {
     recipe: Recipe;
@@ -45,7 +47,7 @@ function InstructionList(props: InstructionListProps): any {
                 <div className="recipeform-instruction-group">
                     <label className="recipeform-block">
                         {index}:
-                        <input
+                        <ValidatedInput
                             className="recipeform__input instruction-field"
                             onChange={event => props.valueChangeHandler(index, event.target.value)}
                             value={instruction}
@@ -54,6 +56,7 @@ function InstructionList(props: InstructionListProps): any {
                                     props.addInstruction();
                                 }
                             }}
+                            validators={[noSpecialChars, notEmpty]}
                         />
                     </label>
                 </div>

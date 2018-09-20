@@ -108,7 +108,7 @@ label.recipeform-block{
         border-color: $edit-input-focus-border;
         box-shadow: 0 0 2px 2px $edit-input-focus-shadow;
     }
-    &--error{
+    &.invalid{
         background-color: $invalid-value-background-color;
         border-color: $invalid-value-border-color;
         &:focus{

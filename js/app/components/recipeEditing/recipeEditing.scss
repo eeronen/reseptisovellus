@@ -118,6 +118,13 @@ label.recipeform-block{
         }
     }
 }
+
+.validated-input {
+    &__errors {
+        color: red;
+    }
+}
+
 .recipeform-group{
     background-color: $edit-recipes-background-color;
     border-radius: 5px;

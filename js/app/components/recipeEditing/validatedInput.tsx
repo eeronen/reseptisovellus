@@ -1,4 +1,5 @@
 import * as React from "react";
+import { ValidationResult } from "./FormValidators";
 
 interface ValidatedInputProps {
     className?: string;
@@ -6,24 +7,35 @@ interface ValidatedInputProps {
     type?: string;
     value: string | number;
     onChange: any;
-    validators: ((input: string | number) => any)[];
+    validators: ((input: string | number) => ValidationResult)[];
     onKeyDown?: any;
 }
 
 export const ValidatedInput: React.SFC<ValidatedInputProps> = props => {
     const { validators, className, ...inputProps } = props;
-    const validatedClassName = className.concat(
-        " ",
-        satisfyAllValidators(validators, props.value) ? "valid" : "invalid"
-    );
+
+    const errors = getValidationErrors(validators, props.value);
+    const validatedClassName = className.concat(" ", errors ? "invalid" : "valid");
 
     return (
         <div className="validated-input">
             <input className={validatedClassName} {...inputProps} />
+            {!!errors && <div className="validated-input__errors">{errors}</div>}
         </div>
     );
 };
 
-const satisfyAllValidators = (validators, input) => {
-    return validators.every(validator => validator(input));
+const getValidationErrors = (
+    validators: ((input: string | number) => ValidationResult)[],
+    input
+) => {
+    const errors = validators
+        .map(validator => validator(input))
+        .filter(result => !result.isValid)
+        .map(result => result.message);
+    if (errors.length > 0) {
+        return errors.join(". ");
+    } else {
+        return undefined;
+    }
 };

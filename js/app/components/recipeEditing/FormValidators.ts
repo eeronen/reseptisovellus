@@ -22,18 +22,30 @@ export async function ValidateName(recipeName: string, name: string) {
     };
 }
 
-export function noSpecialChars(name) {
-    return !/("|'|`|´|;)/.test(name);
+export interface ValidationResult {
+    isValid: boolean;
+    message: string;
 }
 
-export function notEmpty(name) {
-    return String(name).length > 0;
+function makeValidationResult(isValid: boolean, errorMessage: string): ValidationResult {
+    return {
+        isValid,
+        message: isValid ? "" : errorMessage,
+    };
 }
 
-export function isNumeric(input) {
-    return /\d/.test(input);
+export function noSpecialChars(name: string): ValidationResult {
+    return makeValidationResult(!/("|'|`|´|;)/.test(name), "Ei saa sisältää erikoismerkkejä");
 }
 
-export function isPositive(input) {
-    return input >= 0;
+export function notEmpty(name: string): ValidationResult {
+    return makeValidationResult(String(name).length > 0, "Ei saa olla tyhjä");
+}
+
+export function isNumeric(input: string): ValidationResult {
+    return makeValidationResult(/\d/.test(input), "Pitää olla numero");
+}
+
+export function isPositive(input: number): ValidationResult {
+    return makeValidationResult(input >= 0, "Ei saa olla negatiivinen");
 }

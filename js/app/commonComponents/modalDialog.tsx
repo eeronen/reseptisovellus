@@ -29,7 +29,10 @@ function ErrorDialog(props) {
                 <div className="error-dialog__message">{props.message}</div>
                 <div className="error-dialog__footer">
                     <div className="error-dialog__footer__buttons">
-                        <button className="error-dialog__primary-button" onClick={hideDialog}>
+                        <button
+                            className="error-dialog__primary-button"
+                            onClick={redirectToFrontpage}
+                        >
                             Sulje
                         </button>
                     </div>
@@ -37,6 +40,10 @@ function ErrorDialog(props) {
             </div>
         </div>
     );
+}
+
+function redirectToFrontpage() {
+    window.location.replace(window.location.origin);
 }
 
 interface IModalDialog extends IGenericDialog {

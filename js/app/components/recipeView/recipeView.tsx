@@ -4,7 +4,7 @@ import { getRecipe } from "../../services/recipeservice";
 import { Recipe, Ingredient } from "../../recipe";
 import { LoadingPot } from "../../commonComponents/loadSpinner";
 import { RoundTo2Decimals, RoundToOneDecimal } from "../../utils/maths";
-import { Modal } from "../../commonComponents/modalDialog";
+import { Modal, showModalDialog, showErrorDialog } from "../../commonComponents/modalDialog";
 import { toggleFavorite, isFavorite } from "../../utils/favoriteUtils";
 import { addToHistory } from "../../utils/historyUtils";
 
@@ -42,11 +42,18 @@ export class RecipeView extends React.Component<{ recipeName: string }, RecipeVi
 
     async updateRecipe() {
         const recipe = await getRecipe(this.props.recipeName);
-        this.setState({
-            recipe: recipe,
-            portions: recipe.portions,
-        });
-        addToHistory(this.state.recipe.name);
+        if (recipe) {
+            this.setState({
+                recipe: recipe,
+                portions: recipe.portions,
+            });
+            addToHistory(this.state.recipe.name);
+        } else {
+            showErrorDialog({
+                header: "Virhe",
+                message: `Reseptiä ${this.props.recipeName} ei löytynyt.`,
+            });
+        }
     }
 
     onFavoriteClicked() {

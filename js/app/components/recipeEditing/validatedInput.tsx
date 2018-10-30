@@ -25,7 +25,7 @@ export const ValidatedInput: React.SFC<ValidatedInputProps> = props => {
     );
 };
 
-const getValidationErrors = (
+export const getValidationErrors = (
     validators: ((input: string | number) => ValidationResult)[],
     input
 ) => {

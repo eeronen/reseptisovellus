@@ -3,12 +3,12 @@ import { bindAll } from "../../utils";
 import { Search } from "./search";
 import { NavigationLinks } from "./navigationLinks";
 
-interface MenuProps {
+interface MenuState {
     searchExpanded: boolean;
     navigationExpanded: boolean;
 }
 
-export class Menu extends React.Component<{}, MenuProps> {
+export class Menu extends React.Component<{}, MenuState> {
     constructor(props) {
         super(props);
         this.state = {

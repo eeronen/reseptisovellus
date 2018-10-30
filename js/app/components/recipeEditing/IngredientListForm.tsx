@@ -4,13 +4,13 @@ import { MoveButtons, RemoveButton } from "./recipeEditing";
 import { ValidatedInput } from "./validatedInput";
 import { noSpecialChars } from "./FormValidators";
 
-type IngredientListFormProps = {
+export interface IngredientListFormProps {
     recipe: Recipe;
     valueChangeHandler: Function;
     addIngredient: Function;
     removeIngredient: any;
     moveIngredient: Function;
-};
+}
 
 export function IngredientListForm(props: IngredientListFormProps): any {
     return (
@@ -41,13 +41,13 @@ export function IngredientListForm(props: IngredientListFormProps): any {
     );
 }
 
-type IngredientListProps = {
+export interface IngredientListProps {
     ingredients: Ingredient[];
     valueChangeHandler: any;
     removeIngredient: any;
     moveIngredient: Function;
     addIngredient: Function;
-};
+}
 
 function IngredientsList(props: IngredientListProps): any {
     return props.ingredients.map((ingredient: Ingredient, index: number) => {

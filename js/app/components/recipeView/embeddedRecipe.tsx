@@ -22,7 +22,7 @@ interface EmbeddedRecipeState {
     portions: number;
 }
 
-class EmbeddedRecipe extends React.Component<EmbeddedRecipeProps, EmbeddedRecipeState> {
+export class EmbeddedRecipe extends React.Component<EmbeddedRecipeProps, EmbeddedRecipeState> {
     constructor(props) {
         super(props);
         this.state = {

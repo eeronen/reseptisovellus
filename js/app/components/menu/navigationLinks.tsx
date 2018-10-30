@@ -39,40 +39,25 @@ const NAVIGATION_LINKS = [
     },
 ];
 
-export class NavigationLinks extends React.Component<NavigationProps, {}> {
-    constructor(props) {
-        super(props);
-        this.state = {
-            isExpanded: false,
-        };
-    }
-
-    render() {
-        return (
-            <div>
-                <img
-                    className="navigation-bar__menu-icon"
-                    src={MenuIcon}
-                    onClick={this.props.toggleExpanded}
-                />
-                <div
-                    className={`navigation-bar__link-container ${
-                        this.props.isExpanded ? "expanded" : "collapsed"
-                    }`}
+export const NavigationLinks: React.SFC<NavigationProps> = props => (
+    <div>
+        <img className="navigation-bar__menu-icon" src={MenuIcon} onClick={props.toggleExpanded} />
+        <div
+            className={`navigation-bar__link-container ${
+                props.isExpanded ? "expanded" : "collapsed"
+            }`}
+        >
+            {NAVIGATION_LINKS.map(link => (
+                <a
+                    className="navigation-bar__link"
+                    onClick={props.toggleExpanded}
+                    href={link.url}
+                    key={link.name}
                 >
-                    {NAVIGATION_LINKS.map(link => (
-                        <a
-                            className="navigation-bar__link"
-                            onClick={this.props.toggleExpanded}
-                            href={link.url}
-                            key={link.name}
-                        >
-                            <img className="navigation-bar__icon" src={link.icon} />
-                            {link.name}
-                        </a>
-                    ))}
-                </div>
-            </div>
-        );
-    }
-}
+                    <img className="navigation-bar__icon" src={link.icon} />
+                    {link.name}
+                </a>
+            ))}
+        </div>
+    </div>
+);

@@ -45,7 +45,7 @@ export class RecipeList extends React.Component<{ category: string }, { recipes:
     }
 }
 
-function RecipeListItems(props: { recipes: Recipe[] }): any {
+export function RecipeListItems(props: { recipes: Recipe[] }): any {
     return props.recipes.map((recipe, i) => (
         <li className="recipelist-item" key={i}>
             <Link to={"/resepti/" + recipe.name} className="recipelist-item__link">

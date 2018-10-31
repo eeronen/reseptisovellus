@@ -15,7 +15,7 @@ type IngredientListFormProps = {
 export function IngredientListForm(props: IngredientListFormProps): any {
     return (
         <div className="recipeform-group ingredientlist">
-            <div className="recipeform-group__header">Työvaiheet:</div>
+            <div className="recipeform-group__header">Ainekset:</div>
             <IngredientsList
                 ingredients={props.recipe.ingredients}
                 valueChangeHandler={props.valueChangeHandler}
@@ -51,7 +51,7 @@ type IngredientListProps = {
 
 function IngredientsList(props: IngredientListProps): any {
     return props.ingredients.map((ingredient: Ingredient, index: number) => {
-        if (ingredient.subtitle) {
+        if (ingredient.subtitle !== undefined) {
             return (
                 <div className="ingredient-block" key={index}>
                     <MoveButtons index={index} moveFunction={props.moveIngredient} />

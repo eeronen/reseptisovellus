@@ -192,7 +192,7 @@ export class RecipeEditing extends React.Component<{ recipeName: string }, recip
     }
 
     async validateRecipe() {
-        if (document.getElementsByClassName("invalid")) {
+        if (document.getElementsByClassName("invalid").length !== 0) {
             return false;
         } else if (!(await ValidateName(this.props.recipeName, this.state.recipe.name))) {
             return false;

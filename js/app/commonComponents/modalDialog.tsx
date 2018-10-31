@@ -28,10 +28,7 @@ function ErrorDialog(props) {
                 <div className="error-dialog__message">{props.message}</div>
                 <div className="error-dialog__footer">
                     <div className="error-dialog__footer__buttons">
-                        <button
-                            className="error-dialog__primary-button"
-                            onClick={redirectToFrontpage}
-                        >
+                        <button className="error-dialog__primary-button" onClick={hideDialog}>
                             Sulje
                         </button>
                     </div>

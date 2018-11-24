@@ -1,8 +1,15 @@
 import * as React from "react";
 import { Recipe, Ingredient, newSubtitle, newIngredient } from "../../recipe";
-import { MoveButtons, RemoveButton } from "./recipeEditing";
-import { ValidatedInput } from "./validatedInput";
-import { noSpecialChars } from "./FormValidators";
+import { bindAll } from "../../utils/bindAll";
+import { ReactTabulator } from "react-tabulator";
+
+const TABULATOR_COLUMNS = [
+    { title: "Alaotsikko", field: "subtitle", visible: false },
+    { rowHandle: true, formatter: "handle", headerSort: false, width: 25 },
+    { title: "Määrä", field: "quantity", editor: "input", width: 80 },
+    { title: "Yksikkö", field: "unit", editor: "input", width: 50 },
+    { title: "Aines", field: "name", editor: "input" },
+];
 
 type IngredientListFormProps = {
     recipe: Recipe;
@@ -12,122 +19,128 @@ type IngredientListFormProps = {
     moveIngredient: Function;
 };
 
-export function IngredientListForm(props: IngredientListFormProps): any {
-    return (
-        <div className="recipeform-group ingredientlist">
-            <div className="recipeform-group__header">Ainekset:</div>
-            <IngredientsList
-                ingredients={props.recipe.ingredients}
-                valueChangeHandler={props.valueChangeHandler}
-                removeIngredient={props.removeIngredient}
-                moveIngredient={props.moveIngredient}
-                addIngredient={props.addIngredient}
-            />
-            <button
-                className="recipeform-add-button"
-                type="button"
-                onClick={() => props.addIngredient(newSubtitle())}
-            >
-                Lisää alaotsikko
-            </button>
-            <button
-                className="recipeform-add-button"
-                type="button"
-                onClick={() => props.addIngredient(newIngredient())}
-            >
-                Lisää aines
-            </button>
-        </div>
-    );
+export class IngredientListForm extends React.Component<IngredientListFormProps, {}> {
+    private selectedRowIndex: number | undefined;
+    constructor(props) {
+        super(props);
+        this.selectedRowIndex = undefined;
+        bindAll(this, "rowSelected", "onIngredientRemoved", "rowMoveHandler");
+    }
+
+    rowSelected(index) {
+        this.selectedRowIndex = index;
+    }
+
+    onIngredientRemoved() {
+        this.props.removeIngredient(this.selectedRowIndex);
+        this.selectedRowIndex = undefined;
+    }
+
+    render() {
+        const groupedIngredients = parseData(this.props.recipe.ingredients);
+
+        return (
+            <div className="recipeform-group ingredientlist">
+                <div className="recipeform-group__header">Ainekset:</div>
+                <AddSubtitleComponent addSubtitle={this.props.addIngredient} />
+                <ReactTabulator
+                    className="ingredient-table"
+                    data={groupedIngredients}
+                    columns={TABULATOR_COLUMNS}
+                    layout={"fitData"}
+                    movableRows={true}
+                    groupBy={"subtitle"}
+                    selectable={1}
+                    rowSelected={row => {
+                        this.rowSelected(row.getData().id);
+                    }}
+                    rowDeselected={_row => {
+                        this.rowSelected(undefined);
+                    }}
+                    cellEdited={cell =>
+                        this.props.valueChangeHandler(
+                            cell.getData().id,
+                            cell.getField(),
+                            cell.getValue()
+                        )
+                    }
+                    rowMoved={this.rowMoveHandler}
+                    groupHeader={value => value}
+                />
+                <button
+                    className="recipeform-add-button"
+                    type="button"
+                    onClick={() => this.props.addIngredient(newIngredient())}
+                >
+                    Lisää aines
+                </button>
+                <button
+                    className="recipeform-remove-button"
+                    type="button"
+                    onClick={this.onIngredientRemoved}
+                >
+                    Poista valittu
+                </button>
+            </div>
+        );
+    }
+
+    rowMoveHandler(row) {
+        let index = row.getPosition();
+        this.props.recipe.ingredients
+            .filter((_ingredient, i) => i !== row.getData().id)
+            .forEach((ingredient, i) => {
+                if (ingredient.subtitle && i <= index) {
+                    index++;
+                }
+            });
+        this.props.moveIngredient(row.getData().id, index);
+    }
 }
 
-type IngredientListProps = {
-    ingredients: Ingredient[];
-    valueChangeHandler: any;
-    removeIngredient: any;
-    moveIngredient: Function;
-    addIngredient: Function;
-};
+function parseData(data: Ingredient[]) {
+    const hasSubtitles = data.some(ingredient => !!ingredient.subtitle);
+    let groupName = hasSubtitles ? "Muut" : "Kaikki ainekset";
+    return data
+        .map((ingredient, id) => {
+            if (ingredient.subtitle) {
+                groupName = ingredient.subtitle;
+            } else {
+                return { ...ingredient, subtitle: groupName, id };
+            }
+        })
+        .filter(ingredient => !!ingredient);
+}
 
-function IngredientsList(props: IngredientListProps): any {
-    return props.ingredients.map((ingredient: Ingredient, index: number) => {
-        if (ingredient.subtitle !== undefined) {
-            return (
-                <div className="ingredient-block" key={index}>
-                    <MoveButtons index={index} moveFunction={props.moveIngredient} />
-                    <div className="recipeform-subtitle-group">
-                        <label className="recipeform-block">
-                            Alaotsikko:
-                            <ValidatedInput
-                                className="recipeform__input ingredient-subtitle-field"
-                                onChange={event =>
-                                    props.valueChangeHandler(index, "subtitle", event.target.value)
-                                }
-                                value={ingredient.subtitle}
-                                onKeyDown={event => {
-                                    if (event.key === "Enter") {
-                                        props.addIngredient(newIngredient());
-                                    }
-                                }}
-                                validators={[noSpecialChars]}
-                            />
-                        </label>
-                    </div>
-                    <RemoveButton removeFunction={() => props.removeIngredient(index)} />
-                </div>
-            );
-        } else {
-            return (
-                <div className="ingredient-block" key={index}>
-                    <MoveButtons index={index} moveFunction={props.moveIngredient} />
-                    <div className="recipeform-ingredient-quantity-group">
-                        <label className="recipeform-block">
-                            Määrä:
-                            <ValidatedInput
-                                className="recipeform__input ingredient-quantity-field"
-                                type="number"
-                                onChange={event =>
-                                    props.valueChangeHandler(index, "quantity", event.target.value)
-                                }
-                                value={ingredient.quantity}
-                                validators={[noSpecialChars]}
-                            />
-                        </label>
-                    </div>
-                    <div className="recipeform-ingredient-unit-group">
-                        <label className="recipeform-block">
-                            Yksikkö:
-                            <ValidatedInput
-                                className="recipeform__input ingredient-unit-field"
-                                onChange={event =>
-                                    props.valueChangeHandler(index, "unit", event.target.value)
-                                }
-                                value={ingredient.unit}
-                                validators={[noSpecialChars]}
-                            />
-                        </label>
-                    </div>
-                    <div className="recipeform-ingredient-name-group">
-                        <label className="recipeform-block">
-                            Nimi:
-                            <ValidatedInput
-                                className="recipeform__input ingredient-name-field"
-                                onChange={event =>
-                                    props.valueChangeHandler(index, "name", event.target.value)
-                                }
-                                value={ingredient.name}
-                                onKeyDown={event => {
-                                    if (event.key === "Enter") {
-                                        props.addIngredient(newIngredient());
-                                    }
-                                }}
-                                validators={[noSpecialChars]}
-                            />
-                        </label>
-                    </div>
-                    <RemoveButton removeFunction={() => props.removeIngredient(index)} />
-                </div>
-            );
+class AddSubtitleComponent extends React.Component<{ addSubtitle: any }, {}> {
+    private inputElement;
+    constructor(props) {
+        super(props);
+        this.inputElement = React.createRef();
+        bindAll(this, "addSubtitle");
+    }
+
+    render() {
+        return (
+            <div className="recipeform__add-subtitle-wrapper">
+                <input
+                    type="text"
+                    ref={this.inputElement}
+                    className="recipeform__input add-subtitle-field"
+                />
+                <button className="recipeform-add-button" type="button" onClick={this.addSubtitle}>
+                    Lisää alaotsikko
+                </button>
+            </div>
+        );
+    }
+
+    addSubtitle() {
+        const name = this.inputElement.current.value;
+        if (name) {
+            this.props.addSubtitle(newSubtitle(this.inputElement.current.value));
+            this.props.addSubtitle(newIngredient());
+            this.inputElement.current.value = "";
         }
-    });
+    }
 }

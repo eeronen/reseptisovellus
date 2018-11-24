@@ -1,11 +1,11 @@
 import * as React from "react";
 import { getRecipe, putRecipe, editRecipe, deleteRecipe } from "../../services/recipeservice";
-import { Recipe } from "../../recipe";
+import { Recipe, Ingredient } from "../../recipe";
 import { BasicInfoForm } from "./BasicInfoForm";
 import { IngredientListForm } from "./IngredientListForm";
 import { InstructionListForm } from "./InstructionsListForm";
 import { showModalDialog, showErrorDialog } from "../../commonComponents/modalDialog";
-import { bindAll } from "underscore";
+import { bindAll } from "../../utils/bindAll";
 import { ValidateName } from "./FormValidators";
 
 //@ts-ignore
@@ -93,28 +93,21 @@ export class RecipeEditing extends React.Component<{ recipeName: string }, recip
     }
 
     removeIngredient(index: number): void {
-        this.state.recipe.ingredients.splice(index, 1);
+        if (index !== undefined) {
+            this.state.recipe.ingredients.splice(index, 1);
 
-        this.setState({
-            recipe: this.state.recipe,
-        });
+            this.setState({
+                recipe: this.state.recipe,
+            });
+        }
     }
 
-    moveIngredient(index: number, direction: string) {
-        let swapIndex = index;
-        if (direction === "up") {
-            swapIndex--;
-        } else if (direction === "down") {
-            swapIndex++;
-        }
+    moveIngredient(fromIndex: number, toIndex: number) {
+        const movedValue = this.state.recipe.ingredients[fromIndex];
+        this.state.recipe.ingredients.splice(fromIndex, 1);
+        this.state.recipe.ingredients.splice(toIndex, 0, movedValue);
 
-        if (swapIndex < 0 || swapIndex >= this.state.recipe.ingredients.length) {
-            return;
-        }
-
-        const movedValue = this.state.recipe.ingredients[index];
-        this.state.recipe.ingredients[index] = this.state.recipe.ingredients[swapIndex];
-        this.state.recipe.ingredients[swapIndex] = movedValue;
+        this.state.recipe.ingredients = removeEmptySubtitles(this.state.recipe.ingredients);
 
         this.setState({
             recipe: this.state.recipe,
@@ -284,4 +277,16 @@ export function RemoveButton(props: { removeFunction: any }) {
             <img src={trashIcon} alt="Poista" className="remove" />
         </div>
     );
+}
+
+function removeEmptySubtitles(ingredients: Ingredient[]) {
+    return ingredients.filter((ingredient, index) => {
+        if (ingredient.subtitle && index === ingredients.length - 1) {
+            return false;
+        } else if (ingredient.subtitle && ingredients[index + 1].subtitle) {
+            return false;
+        } else {
+            return true;
+        }
+    });
 }

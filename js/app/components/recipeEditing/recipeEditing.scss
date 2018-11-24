@@ -1,5 +1,6 @@
 @import 'colors';
 @import 'common';
+@import "tabulator";
 
 .ingredient-block{
     display: flex;
@@ -117,6 +118,13 @@ label.recipeform-block{
             border-color: $invalid-value-border-color;        
         }
     }
+    &.add-subtitle-field {
+        width: 15em;
+    }
+}
+
+.recipeform__add-subtitle-wrapper {
+    display: flex;
 }
 
 .validated-input {
@@ -136,6 +144,15 @@ label.recipeform-block{
 }
 .recipeform-add-button{
     background-color: $edit-add-button-bg-color;
+    border: none;
+    border-radius: 6px;
+    text-align: center;
+    padding: 0.5em;
+    font-weight: bold;
+    margin: 0.2em;
+}
+.recipeform-remove-button{
+    background-color: $edit-recipes-delete-button-bg;
     border: none;
     border-radius: 6px;
     text-align: center;

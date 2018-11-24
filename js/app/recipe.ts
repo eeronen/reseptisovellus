@@ -29,9 +29,9 @@ export class Ingredient {
     unit?: string;
     subtitle?: string;
 
-    constructor(isIngredient: Boolean) {
+    constructor(isIngredient: Boolean, value?: string) {
         if (!isIngredient) {
-            this.subtitle = "";
+            this.subtitle = value;
         } else {
             this.name = "";
             this.quantity = 0;
@@ -40,8 +40,8 @@ export class Ingredient {
     }
 }
 
-export function newSubtitle() {
-    return new Ingredient(false);
+export function newSubtitle(subtitle) {
+    return new Ingredient(false, subtitle);
 }
 
 export function newIngredient() {

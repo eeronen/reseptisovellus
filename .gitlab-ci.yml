@@ -9,8 +9,12 @@ cache:
   paths:
   - node_modules/
 
-pages:
-  stage: deploy
+stages:
+  - build
+  - test
+
+build-job:
+  stage: build
   script:
   - npm install
   - npm run build
@@ -21,3 +25,7 @@ pages:
     - public # mandatory, other folder won't work
   only:
   - master # or dev, the branch you want to publish
+
+test-job:
+  stage: test
+  script: npm run test

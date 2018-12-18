@@ -10,13 +10,22 @@ cache:
   - node_modules/
 
 stages:
-  - build
+  - preparation
   - test
+  - build
 
 build-job:
   stage: build
   script:
   - npm install
+
+test-job:
+  stage: test
+  script: npm run test
+  
+build-steps:
+  stage: build
+  script:
   - npm run build
   - rm -rf public
   - mv build public
@@ -25,7 +34,3 @@ build-job:
     - public # mandatory, other folder won't work
   only:
   - master # or dev, the branch you want to publish
-
-test-job:
-  stage: test
-  script: npm run test

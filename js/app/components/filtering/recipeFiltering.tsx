@@ -1,12 +1,12 @@
 import * as React from "react";
 import { Link } from "react-router-dom";
-import { bindAll } from "underscore";
+import { bindAll } from "../../utils";
 import { getAllIngredients, getRecipes } from "../../services/recipeservice";
 import { reduceIngredients } from "./utils/filteringFunctions";
 import { Recipe } from "../../recipe";
 import { SUBSTITUTES } from "./utils/filteringConstants";
 import { filterRecipes } from "./utils/filteringFunctions";
-import { LoadingPot } from "../../commonComponents/loadSpinner";
+import { LoadingSpinner } from "../../commonComponents/loadSpinner";
 
 import { FilterInput } from "./filterInput";
 import { FilterList } from "./filterList";
@@ -63,7 +63,7 @@ export class RecipeFiltering extends React.Component<Props, State> {
                 </div>
             );
         } else {
-            return <LoadingPot />;
+            return <LoadingSpinner />;
         }
     }
 

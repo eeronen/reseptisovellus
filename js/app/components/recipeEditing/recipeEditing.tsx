@@ -5,7 +5,7 @@ import { BasicInfoForm } from "./BasicInfoForm";
 import { IngredientListForm } from "./IngredientListForm";
 import { InstructionListForm } from "./InstructionsListForm";
 import { showModalDialog, showErrorDialog } from "../../commonComponents/modalDialog";
-import { bindAll } from "underscore";
+import { bindAll } from "../../utils";
 import { ValidateName } from "./FormValidators";
 
 //@ts-ignore

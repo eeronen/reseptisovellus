@@ -1,6 +1,6 @@
 import * as React from "react";
 import { Link } from "react-router-dom";
-import { bindAll } from "underscore";
+import { bindAll } from "../../utils";
 import { getRecipeNames, getRecipes } from "../../services/recipeservice";
 
 // @ts-ignore

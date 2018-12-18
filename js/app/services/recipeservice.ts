@@ -5,7 +5,6 @@
 
 import { Recipe } from "../recipe";
 import { environment } from "../../environments/environment";
-import { flatten } from "underscore";
 import { showErrorDialog } from "../commonComponents/modalDialog";
 import { BASIC_INGREDIENTS } from "../components/filtering/utils/filteringConstants";
 import { isCached, getRecipeFromCache } from "../utils/cacheUtils";
@@ -27,13 +26,15 @@ export async function getAllIngredients() {
     const allIngredients = recipes.map(recipe =>
         recipe.ingredients.map(ingredient => ingredient.name)
     );
-    return flatten(allIngredients).filter((ingredient, index, array) => {
-        return (
-            array.indexOf(ingredient) === index &&
-            ingredient &&
-            BASIC_INGREDIENTS.indexOf(ingredient) === -1
-        );
-    });
+    return allIngredients
+        .reduce((accum, ingredientlist) => accum.concat(ingredientlist), [] as string[])
+        .filter((ingredient, index, array) => {
+            return (
+                array.indexOf(ingredient) === index &&
+                ingredient &&
+                BASIC_INGREDIENTS.indexOf(ingredient) === -1
+            );
+        });
 }
 
 export async function getRecipeNames(): Promise<string[]> {
@@ -41,7 +42,7 @@ export async function getRecipeNames(): Promise<string[]> {
     return recipes.map(recipe => recipe.name);
 }
 
-export function getCategories(): Promise < String[] > {
+export function getCategories(): Promise<string[]> {
     return getRecipes()
         .then(recipes => {
             let categories = ["Kaikki"];
@@ -55,7 +56,7 @@ export function getCategories(): Promise < String[] > {
         .catch(handleError);
 }
 
-export function getRecipesWithCategory(category: string): Promise < Recipe[] > {
+export function getRecipesWithCategory(category: string): Promise<Recipe[]> {
     return getRecipes()
         .then(recipes => {
             if (category === "Kaikki") {
@@ -135,13 +136,13 @@ export function deleteRecipe(name: string) {
         xmlhttp.send();
     });
 }
-    
-function handleError(error: any): Promise < any > {
+
+function handleError(error: any): Promise<any> {
     console.log("virhe tapahtui", error);
     error = {
         header: "Virhe!",
         message: "Reseptiserveriin ei saatu yhteyttä, yritä hetken päästä uudestaan.",
     };
     showErrorDialog(error);
-            return Promise.reject(error.message || error);
+    return Promise.reject(error.message || error);
 }

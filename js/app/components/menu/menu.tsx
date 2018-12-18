@@ -1,5 +1,5 @@
 import * as React from "react";
-import { bindAll } from "../../utils/bindAll";
+import { bindAll } from "underscore";
 import { Search } from "./search";
 import { NavigationLinks } from "./navigationLinks";
 

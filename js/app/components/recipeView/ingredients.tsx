@@ -1,7 +1,7 @@
 import * as React from "react";
 import { RoundTo2Decimals } from "../../utils/maths";
 import { Ingredient } from "../../recipe";
-import { LoadingSpinner } from "../../commonComponents/loadSpinner";
+import { LoadingPot } from "../../commonComponents/loadSpinner";
 
 export function IngredientList(props: { ingredients: Ingredient[]; showEditDialog: Function }) {
     return (
@@ -36,6 +36,6 @@ export function Ingredients(props: { ingredients: Ingredient[]; showEditDialog: 
             }
         });
     } else {
-        return <LoadingSpinner />;
+        return <LoadingPot />;
     }
 }

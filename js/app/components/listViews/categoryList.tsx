@@ -1,9 +1,10 @@
 import * as React from "react";
 import { Link } from "react-router-dom";
 import { getCategories } from "../../services/recipeservice";
-import { LoadingSpinner } from "../../commonComponents/loadSpinner";
+import { LoadingPot } from "../../commonComponents/loadSpinner";
 
 export class CategoryList extends React.Component<{}, { categories: String[] }> {
+
     constructor(props) {
         super(props);
         this.state = {
@@ -32,7 +33,7 @@ export class CategoryList extends React.Component<{}, { categories: String[] }> 
                 </div>
             );
         } else {
-            return <LoadingSpinner />;
+            return <LoadingPot />;
         }
     }
 }

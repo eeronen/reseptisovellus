@@ -1,6 +1,6 @@
 import * as React from "react";
 import { Route } from "react-router-dom";
-import { bindAll } from "../utils/bindAll";
+import { bindAll } from "underscore";
 import { login, checkTokenValidity } from "../services/authService";
 
 export class PrivateRoute extends React.Component<

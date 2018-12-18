@@ -1,5 +1,5 @@
 import * as React from "react";
-import { bindAll } from "../../utils/bindAll";
+import { bindAll } from "underscore";
 import { getRecipe } from "../../services/recipeservice";
 import { Recipe } from "../../recipe";
 import { showErrorDialog } from "../../commonComponents/modalDialog";

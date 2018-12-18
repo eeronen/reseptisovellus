@@ -15,7 +15,7 @@ stages:
   - build
 
 build-job:
-  stage: build
+  stage: preparation
   script:
   - npm install
 

@@ -13,6 +13,7 @@ stages:
   - preparation
   - test
   - build
+  - deploy
 
 build-job:
   stage: preparation
@@ -34,3 +35,12 @@ build-steps:
     - public # mandatory, other folder won't work
   only:
   - master # or dev, the branch you want to publish
+
+deploy_step:
+  stage: deploy
+  script:
+  - cd public/
+  - ls
+  - sshpass -V
+  - export SSHPASS=$SSH_PASSWORD
+  - sshpass -e scp -o stricthostkeychecking=no -r . grfzhffh@veerola.fi:/home3/grfzhffh/test-deploy

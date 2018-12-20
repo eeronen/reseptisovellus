@@ -6,8 +6,9 @@ header('Access-Control-Allow-Origin: *');
 
 $password = $_POST["password"];
 $hashed = hash("sha256", $password);
+$correct = "4241d4b324d18c9ad170abe0d7b2c00452541754c23e892eb5712ea0dea3586b";
 
-if ($hashed == $hashedpassword) {
+if ($hashed == $correct) {
     $token = create_token();
     $sql = "INSERT INTO `auth_tokens` (`creation_time`, `token`) VALUES (CURRENT_TIMESTAMP, '{$token}')";
     mysqli_query($connection, $sql);

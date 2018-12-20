@@ -14,20 +14,20 @@ cache:
 
 stages:
   - preparation
-  - test
   - build
+  - test
   - deploy
 
-build-job:
+staging:
   stage: preparation
   script:
   - npm install
 
-test-job:
+run tests:
   stage: test
   script: npm run test
   
-build-steps:
+build app:
   stage: build
   script:
   - npm run build
@@ -36,14 +36,16 @@ build-steps:
   artifacts:
     paths:
     - public # mandatory, other folder won't work
-  only:
-  - master # or dev, the branch you want to publish
 
-deploy_step:
+deploy to reseptisovellus:
   stage: deploy
   script:
   - cd public/
   - ls
+  - rm api/utils/environment.php
+  - echo "<?php \$servername = \"${SQL_SERVER_IP}\"; \$username = \"${SQL_USERNAME}\"; \$password = \"${SQL_PASSWORD}\"; \$database = \"${SQL_DATABASE_NAME}\"; ?>" > api/utils/environment.php
   - sshpass -V
   - export SSHPASS=$SSH_PASSWORD
-  - sshpass -e scp -o stricthostkeychecking=no -r . grfzhffh@veerola.fi:/home3/grfzhffh/test-deploy
+  - sshpass -e scp -o stricthostkeychecking=no -r . grfzhffh@hotelli01.domainhotelli.fi:/home3/grfzhffh/test-deploy
+  only:
+  - production

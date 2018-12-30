@@ -6,6 +6,16 @@
 import { environment } from "../../environments/environment";
 
 export function login(password: string) {
+    if (environment.testing) {
+        return new Promise((resolve, reject) => {
+            if (password === "testpassword") {
+                localStorage.setItem("auth_token", "testToken");
+                resolve();
+            } else {
+                reject();
+            }
+        });
+    }
     return new Promise((resolve, reject) => {
         const xmlhttp = new XMLHttpRequest();
         xmlhttp.onload = () => {
@@ -24,6 +34,15 @@ export function login(password: string) {
 }
 
 export function checkTokenValidity(token) {
+    if (environment.testing) {
+        return new Promise((resolve, reject) => {
+            if (token === "testToken") {
+                resolve(true);
+            } else {
+                reject(false);
+            }
+        }) as Promise<boolean>;
+    }
     return new Promise((resolve, _reject) => {
         const xmlhttp = new XMLHttpRequest();
         xmlhttp.onload = () => {

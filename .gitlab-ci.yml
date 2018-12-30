@@ -14,8 +14,8 @@ cache:
 
 stages:
   - preparation
-  - build
   - test
+  - build
   - deploy
 
 staging:
@@ -23,7 +23,19 @@ staging:
   script:
   - npm install
 
-run tests:
+integration tests:
+  image: cypress/base:10
+  stage: test
+  script:
+  - npm rebuild node-sass
+  - npm install cypress
+  - npm run ci
+  artifacts:
+    when: on_failure
+    paths:
+    - cypress
+
+unit tests:
   stage: test
   script: npm run test
   

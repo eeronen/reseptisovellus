@@ -1,0 +1,32 @@
+[
+    {
+        "name": "recipe1",
+        "cookingTime": 1,
+        "portions": 4,
+        "category": "category1",
+        "description": "",
+        "ingredients": [
+            {
+                "name": "ingredient1",
+                "unit": "unit1",
+                "quantity": 1
+            }
+        ],
+        "instructions": ["instruction1", "instruction2"]
+    },
+    {
+        "name": "recipe2",
+        "cookingTime": 1,
+        "portions": 4,
+        "category": "category1",
+        "description": "",
+        "ingredients": [
+            {
+                "name": "ingredient2",
+                "unit": "unit2",
+                "quantity": 1
+            }
+        ],
+        "instructions": ["instruction1", "instruction2"]
+    }
+]

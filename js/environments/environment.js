@@ -5,12 +5,18 @@
 
 let production = false;
 let apiUrl = "http://localhost/reseptisovellus/api";
+let testing = false;
 
 if (process.env.NODE_ENV === "production") {
     (production = true), (apiUrl = "https://reseptit.veerola.fi/api");
+}
+console.log(process.env);
+if (process.env.TEST_ENV) {
+    testing = true;
 }
 
 export const environment = {
     production: production,
     apiUrl: apiUrl,
+    testing: testing,
 };

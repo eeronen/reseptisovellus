@@ -1,5 +1,5 @@
 import * as React from "react";
-import { isFavorite } from "../../utils/favoriteUtils";
+import { isFavorite, toggleFavorite } from "../../utils/favoriteUtils";
 import { showEmbeddedRecipe } from "./embeddedRecipe";
 
 export class FavoriteControl extends React.Component<
@@ -11,15 +11,15 @@ export class FavoriteControl extends React.Component<
         this.state = {
             isFavorite: isFavorite(this.props.recipeName),
         };
+        this.onFavoriteClicked = this.onFavoriteClicked.bind(this);
     }
 
     onFavoriteClicked() {
-        showEmbeddedRecipe("Mac & cheese");
-        /*
-        toggleFavorite(this.state.recipe.name);
+        //showEmbeddedRecipe("Mac & cheese");
+        toggleFavorite(this.props.recipeName);
         this.setState({
-            isFavorite: isFavorite(this.state.recipe.name),
-        });*/
+            isFavorite: isFavorite(this.props.recipeName),
+        });
     }
 
     render() {

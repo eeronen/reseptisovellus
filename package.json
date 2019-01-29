@@ -6,12 +6,12 @@
     "scripts": {
         "test": "mocha -r ts-node/register test/*.test.ts",
         "start": "webpack-dev-server --config webpack.dev.js",
-        "build": "webpack --config webpack.prod.js",
-        "build-test": "webpack --config webpack.prod.js",
-        "watch": "webpack --watch --progress --config webpack.dev.js",
+        "build": "webpack --config webpack.prod.ts",
+        "build-test": "webpack --config webpack.prod.ts",
+        "watch": "webpack --watch --progress --config webpack.dev.ts",
         "integration-tests": "cypress run",
         "serve": "http-server build",
-        "ci": "node integration.js",
+        "ci": "node integration.ts",
         "cypress": "cypress open"
     },
     "prettier": {
@@ -37,6 +37,7 @@
         "@types/react": "^16.0.40",
         "@types/react-dom": "^16.0.5",
         "@types/react-router-dom": "^4.2.4",
+        "@types/webpack": "^4.4.24",
         "babel-cli": "^6.26.0",
         "babel-core": "^6.26.0",
         "babel-loader": "^7.1.2",

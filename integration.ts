@@ -1,6 +1,5 @@
-const exec = require("child_process").exec;
-const spawn = require("child_process").spawn;
-const colors = require("colors");
+import { exec, spawn } from "child_process";
+import "colors";
 
 const buildTest = () => {
     return new Promise(resolve => {

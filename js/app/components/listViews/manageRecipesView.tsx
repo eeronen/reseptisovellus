@@ -3,17 +3,12 @@ import { Link } from "react-router-dom";
 import { getRecipes } from "../../services/recipeservice";
 import { Recipe } from "../../recipe";
 
-export class ManageRecipes extends React.Component<{ category: string }, { recipes: Recipe[] }> {
-    private category: string;
-
+export class ManageRecipes extends React.Component<{}, { recipes: Recipe[] }> {
     constructor(props) {
         super(props);
-        this.category = this.props.category;
-
         this.state = {
             recipes: [],
         };
-
         this.updateRecipes();
     }
 
@@ -34,7 +29,7 @@ export class ManageRecipes extends React.Component<{ category: string }, { recip
     }
 }
 
-function ManageRecipesListItems(props: { recipes: Recipe[] }): any {
+export function ManageRecipesListItems(props: { recipes: Recipe[] }): any {
     return props.recipes.map((recipe, i) => (
         <li className="recipelist-item" key={i}>
             <Link to={"/reseptin-muokkaus/" + recipe.name} className="recipelist-item__link">

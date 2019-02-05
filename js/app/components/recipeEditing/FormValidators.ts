@@ -43,7 +43,7 @@ export function notEmpty(name: string): ValidationResult {
 }
 
 export function isNumeric(input: string): ValidationResult {
-    return makeValidationResult(/\d/.test(input), "Pitää olla numero");
+    return makeValidationResult(/^-?\d$/.test(input), "Pitää olla numero");
 }
 
 export function isPositive(input: number): ValidationResult {

@@ -1,6 +1,6 @@
 import * as React from "react";
 import { getRecipe, putRecipe, editRecipe, deleteRecipe } from "../../services/recipeservice";
-import { Recipe } from "../../recipe";
+import { Recipe, Ingredient } from "../../recipe";
 import { BasicInfoForm } from "./BasicInfoForm";
 import { IngredientListForm } from "./IngredientListForm";
 import { InstructionListForm } from "./InstructionsListForm";
@@ -13,7 +13,7 @@ import * as arrowIcon from "../../../assets/icon-arrow.svg";
 //@ts-ignore
 import * as trashIcon from "../../../assets/icon-trash.svg";
 
-interface recipeEditingState {
+export interface recipeEditingState {
     recipe: Recipe;
 }
 
@@ -76,7 +76,7 @@ export class RecipeEditing extends React.Component<{ recipeName: string }, recip
         return this.props.recipeName === "uusi";
     }
 
-    addIngredient(ingredient): void {
+    addIngredient(ingredient: Ingredient): void {
         this.state.recipe.ingredients.push(ingredient);
         this.setState({
             recipe: this.state.recipe,
@@ -100,7 +100,7 @@ export class RecipeEditing extends React.Component<{ recipeName: string }, recip
         });
     }
 
-    moveIngredient(index: number, direction: string) {
+    moveIngredient(index: number, direction: "up" | "down") {
         let swapIndex = index;
         if (direction === "up") {
             swapIndex--;
@@ -135,7 +135,7 @@ export class RecipeEditing extends React.Component<{ recipeName: string }, recip
         });
     }
 
-    moveInstruction(index: number, direction: string) {
+    moveInstruction(index: number, direction: "up" | "down") {
         let swapIndex = index;
         if (direction === "up") {
             swapIndex--;

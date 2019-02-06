@@ -1,16 +1,19 @@
+import { BASE_URL } from "../support";
+
 const searchIcon = () => cy.get(".search__icon");
 const searchInput = () => cy.get(".search__input");
 const menuIcon = () => cy.get(".navigation-bar__menu-icon");
+const navigationLink = () => cy.get(".navigation-bar__link");
 
 describe("Menu", () => {
     it("Should display all items", () => {
-        cy.visit("http://localhost:8080/");
+        cy.visit(BASE_URL);
         menuIcon().should("exist");
         searchIcon().should("exist");
     });
 
     it("Should expand and collapse", () => {
-        cy.get(".navigation-bar__link").should("not.be.visible");
+        navigationLink().should("not.be.visible");
         menuIcon().click();
         cy.contains("Etusivu");
         cy.contains("Reseptit");
@@ -18,7 +21,7 @@ describe("Menu", () => {
         cy.contains("Hallitse reseptejä");
 
         menuIcon().click();
-        cy.get(".navigation-bar__link").should("not.be.visible");
+        navigationLink().should("not.be.visible");
     });
 
     it("Search should be expandable", () => {

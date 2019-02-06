@@ -1,12 +1,41 @@
+import { BASE_URL } from "../support";
+
+const ingredientItemClass = ".ingredient-block";
 const inputContainer = title => cy.get(".recipeform-block").contains(title);
 const inputField = title => inputContainer(title).find(".recipeform__input");
+
+const cookingTimeContainer = () => inputContainer("Valmistusaika");
+const cookingTimeField = () => inputField("Valmistusaika");
+
+const portionsContainer = () => inputContainer("Annokset");
+const portionsField = () => inputField("Annokset");
+
+const addIngredientButton = () => cy.contains("Lisää aines");
+const addSubtitleButton = () => cy.contains("Lisää alaotsikko");
+
+const shouldHaveXIngredients = x => cy.get(ingredientItemClass).should("have.lengthOf", x);
+const getNthIngredientBlock = n => cy.get(ingredientItemClass).eq(n);
+const getNthNameInput = n =>
+    getNthIngredientBlock(n)
+        .contains("Nimi")
+        .find("input");
+const removeNthIngredient = n =>
+    getNthIngredientBlock(n)
+        .find(".remove")
+        .click();
+
+const getInstructionBlock = () => cy.get(".instruction-block");
+const shoudContainNInstructions = n => getInstructionBlock().should("have.lengthOf", n);
+const getNthInstruction = n => getInstructionBlock().eq(n);
+const getInstructionInput = n => getNthInstruction(n).find("input");
+const addInstruction = () => cy.contains("Lisää työvaihe").click();
 
 const RECIPENAME = "testRecipe";
 
 describe("Recipe editing", () => {
     describe("Basic info", () => {
         it("Should display errors for empty name", () => {
-            cy.visit("http://localhost:8080/#/reseptin-muokkaus/uusi");
+            cy.visit(`${BASE_URL}#/reseptin-muokkaus/uusi`);
             inputContainer("Reseptin nimi:").contains("Ei saa olla tyhjä");
             inputField("Reseptin nimi:").type(RECIPENAME);
             inputContainer("Reseptin nimi:")
@@ -19,9 +48,6 @@ describe("Recipe editing", () => {
         });
 
         it("Should not allow incorrect cooking times", () => {
-            const cookingTimeContainer = () => inputContainer("Valmistusaika");
-            const cookingTimeField = () => inputField("Valmistusaika");
-
             cookingTimeField().clear();
             cookingTimeContainer().contains("Ei saa olla tyhjä");
 
@@ -37,9 +63,6 @@ describe("Recipe editing", () => {
         });
 
         it("Should not allow incorrect portions", () => {
-            const portionsContainer = () => inputContainer("Annokset");
-            const portionsField = () => inputField("Annokset");
-
             portionsField().clear();
             portionsContainer().contains("Ei saa olla tyhjä");
 
@@ -54,16 +77,6 @@ describe("Recipe editing", () => {
                 .should("not.exist");
         });
     });
-
-    const ingredientItemClass = ".ingredient-block";
-    const addIngredientButton = () => cy.contains("Lisää aines");
-    const addSubtitleButton = () => cy.contains("Lisää alaotsikko");
-    const shouldHaveXIngredients = x => cy.get(ingredientItemClass).should("have.lengthOf", x);
-    const getNthIngredientBlock = n => cy.get(ingredientItemClass).eq(n);
-    const getNthNameInput = n =>
-        getNthIngredientBlock(n)
-            .contains("Nimi")
-            .find("input");
 
     describe("Ingredients", () => {
         it("Should add subtitles", () => {
@@ -100,11 +113,6 @@ describe("Recipe editing", () => {
         });
 
         it("Should remove ingredients", () => {
-            const removeNthIngredient = n =>
-                getNthIngredientBlock(n)
-                    .find(".remove")
-                    .click();
-
             shouldHaveXIngredients(3);
             removeNthIngredient(1);
             shouldHaveXIngredients(2);
@@ -114,12 +122,6 @@ describe("Recipe editing", () => {
             cy.get(ingredientItemClass).should("not.exist");
         });
     });
-
-    const getInstructionBlock = () => cy.get(".instruction-block");
-    const shoudContainNInstructions = n => getInstructionBlock().should("have.lengthOf", n);
-    const getNthInstruction = n => getInstructionBlock().eq(n);
-    const getInstructionInput = n => getNthInstruction(n).find("input");
-    const addInstruction = () => cy.contains("Lisää työvaihe").click();
 
     describe("Instructions", () => {
         it("Should add instructions", () => {
@@ -199,7 +201,7 @@ describe("Recipe editing", () => {
                 status: 401,
                 response: "",
             });
-            cy.visit("http://localhost:8080/#/hallitse");
+            cy.visit(`${BASE_URL}#/hallitse`);
             cy.contains("Salasana");
             cy.get("input").type("wrongpassword");
             cy.contains("Kirjaudu").click();

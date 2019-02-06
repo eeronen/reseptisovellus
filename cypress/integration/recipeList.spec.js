@@ -1,6 +1,11 @@
+import { BASE_URL } from "../support";
+
+const filterInput = () => cy.get(".filter-input");
+const filterItem = () => cy.get(".filter-list__item");
+
 describe("Recipe list", () => {
     it("Should display available categories", () => {
-        cy.visit("http://localhost:8080/#/reseptit");
+        cy.visit(`${BASE_URL}#/reseptit`);
         cy.contains("Kategoriat");
         cy.contains("Kaikki");
         cy.contains("category1");
@@ -13,8 +18,6 @@ describe("Recipe list", () => {
     });
 
     describe("Filtering", () => {
-        const filterInput = () => cy.get(".filter-input");
-        const filterItem = () => cy.get(".filter-list__item");
         it("Should suggest filters", () => {
             filterInput().type("in");
             cy.contains("ingredient1");

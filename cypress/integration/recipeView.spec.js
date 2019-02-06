@@ -1,8 +1,15 @@
-const getPortionNumber = () => cy.get(".portion-control__portion-number");
+import { BASE_URL } from "../support";
+
+const portionNumber = () => cy.get(".portion-control__portion-number");
+const dialog = () => cy.get(".modal-dialog");
+const dialogInput = () => cy.get(".modal-dialog__input");
+const dialogPrimaryButton = () => cy.get(".modal-dialog__primary-button");
+const favoriteButton = () => cy.get(".recipe-details__header__favorite");
+const frontpageFavorites = () => cy.get(".landing-page__favorites__container");
 
 describe("Recipe view", () => {
     it("Should display all items", () => {
-        cy.visit("http://localhost:8080/#/resepti/recipe1");
+        cy.visit(`${BASE_URL}#/resepti/recipe1`);
         cy.contains("recipe1");
         cy.contains("Annokset");
         cy.contains("ingredient");
@@ -10,11 +17,11 @@ describe("Recipe view", () => {
     });
 
     it("should change portions on portion selector", () => {
-        getPortionNumber().should("contain", 4);
+        portionNumber().should("contain", 4);
         cy.contains("+").click();
-        getPortionNumber().should("contain", 5);
+        portionNumber().should("contain", 5);
         cy.contains("-").click();
-        getPortionNumber().should("contain", 4);
+        portionNumber().should("contain", 4);
     });
 
     it("Should change portions on recipe", () => {
@@ -30,33 +37,33 @@ describe("Recipe view", () => {
         cy.contains("Muuta aineksen määrää");
         cy.contains("ingredient1");
         cy.contains("Peruuta").click();
-        cy.get(".modal-dialog").should("not.exist");
+        dialog().should("not.exist");
         cy.contains("1 unit1");
     });
 
     it("Should change portions from dialog", () => {
         cy.contains("unit1").click();
-        cy.get(".modal-dialog__input").type("1.5");
-        cy.get(".modal-dialog__primary-button").click();
-        cy.get(".modal-dialog").should("not.exist");
+        dialogInput().type("1.5");
+        dialogPrimaryButton().click();
+        dialog().should("not.exist");
         cy.contains("1.5 unit1");
-        getPortionNumber().should("contain", 6);
+        portionNumber().should("contain", 6);
     });
 
     it("Should add and remove recipe to favorites", () => {
-        cy.get(".recipe-details__header__favorite").contains("☆");
-        cy.get(".recipe-details__header__favorite").click();
-        cy.get(".recipe-details__header__favorite").contains("★");
+        favoriteButton().contains("☆");
+        favoriteButton().click();
+        favoriteButton().contains("★");
 
-        cy.visit("http://localhost:8080/");
-        cy.get(".landing-page__favorites__container").should("contain", "recipe1");
+        cy.visit(BASE_URL);
+        frontpageFavorites().should("contain", "recipe1");
 
         cy.contains("recipe1").click();
-        cy.get(".recipe-details__header__favorite").contains("★");
-        cy.get(".recipe-details__header__favorite").click();
-        cy.get(".recipe-details__header__favorite").contains("☆");
+        favoriteButton().contains("★");
+        favoriteButton().click();
+        favoriteButton().contains("☆");
 
-        cy.visit("http://localhost:8080/");
-        cy.get(".landing-page__favorites__container").should("not.contain", "recipe1");
+        cy.visit(BASE_URL);
+        frontpageFavorites().should("not.contain", "recipe1");
     });
 });

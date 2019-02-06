@@ -1,6 +1,11 @@
+import { BASE_URL } from "../support";
+
+const logo = () => cy.get(".landing-page__title__logo");
+const versionInfo = () => cy.get(".landing-page__version-info");
+
 describe("Landing page", () => {
     it("Should display all items", () => {
-        cy.visit("http://localhost:8080/");
+        cy.visit(BASE_URL);
         cy.contains("Reseptivihko");
         cy.contains("Omat suosikit");
         cy.contains("Viimeksi katsotut");
@@ -9,11 +14,11 @@ describe("Landing page", () => {
     it("Should display version info", () => {
         cy.contains("Uutta tässä versiossa");
         cy.contains("Asia selvä").click();
-        cy.get(".landing-page__version-info").should("not.exist");
+        versionInfo().should("not.exist");
     });
 
     it("Clicking the hat should take to all recipes", () => {
-        cy.get(".landing-page__title__logo").click();
+        logo().click();
         cy.url().should("include", "reseptit");
         cy.contains("Kategoriat");
         cy.contains("Kaikki");

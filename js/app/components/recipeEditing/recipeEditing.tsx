@@ -10,8 +10,6 @@ import { ValidateName } from "./FormValidators";
 
 //@ts-ignore
 import * as arrowIcon from "../../../assets/icon-arrow.svg";
-//@ts-ignore
-import * as trashIcon from "../../../assets/icon-trash.svg";
 
 export interface recipeEditingState {
     recipe: Recipe;
@@ -280,8 +278,8 @@ export function MoveButtons(props: { index: number; moveFunction: Function }): J
 
 export function RemoveButton(props: { removeFunction: any }) {
     return (
-        <div className="icon-container" onClick={props.removeFunction}>
-            <img src={trashIcon} alt="Poista" className="remove" />
+        <div className="icon-container icon-remove" onClick={props.removeFunction}>
+            X
         </div>
     );
 }

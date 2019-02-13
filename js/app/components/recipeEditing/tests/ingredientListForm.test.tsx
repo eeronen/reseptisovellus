@@ -4,7 +4,8 @@ import { expect } from "chai";
 import { shallow } from "enzyme";
 import * as sinon from "sinon";
 
-import { IngredientListForm } from "../IngredientListForm";
+import { IngredientListForm, IngredientFormRow } from "../IngredientListForm";
+import { MoveButtons, RemoveButton } from "../recipeEditing";
 
 describe("ingredientListForm", () => {
     const recipe = {
@@ -58,5 +59,35 @@ describe("ingredientListForm", () => {
             .last()
             .simulate("click");
         expect(addIngredient.called).to.be.true;
+    });
+
+    it("Should contain move and remove row buttons", () => {
+        const wrapper = shallow(
+            <IngredientFormRow
+                selected={true}
+                index={1}
+                rowSelected={() => {}}
+                moveIngredient={() => {}}
+                removeIngredient={() => {}}
+            />
+        );
+
+        expect(wrapper.find(MoveButtons)).to.have.lengthOf(1);
+        expect(wrapper.find(RemoveButton)).to.have.lengthOf(1);
+    });
+
+    it("Should not contain move and remove row buttons", () => {
+        const wrapper = shallow(
+            <IngredientFormRow
+                selected={false}
+                index={1}
+                rowSelected={() => {}}
+                moveIngredient={() => {}}
+                removeIngredient={() => {}}
+            />
+        );
+
+        expect(wrapper.find(MoveButtons)).to.have.lengthOf(0);
+        expect(wrapper.find(RemoveButton)).to.have.lengthOf(0);
     });
 });

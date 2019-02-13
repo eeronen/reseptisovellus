@@ -14,15 +14,27 @@ const addIngredientButton = () => cy.contains("Lisää aines");
 const addSubtitleButton = () => cy.contains("Lisää alaotsikko");
 
 const shouldHaveXIngredients = x => cy.get(ingredientItemClass).should("have.lengthOf", x);
-const getNthIngredientBlock = n => cy.get(ingredientItemClass).eq(n);
-const getNthNameInput = n =>
-    getNthIngredientBlock(n)
-        .contains("Nimi")
-        .find("input");
+const ingredientBlock = n => cy.get(ingredientItemClass).eq(n);
+const ingredientNameInput = n =>
+    ingredientBlock(n)
+        .find("input")
+        .eq(2);
+const ingredientQuantityInput = n =>
+    ingredientBlock(n)
+        .find("input")
+        .eq(0);
+const ingredientUnitInput = n =>
+    ingredientBlock(n)
+        .find("input")
+        .eq(1);
 const removeNthIngredient = n =>
-    getNthIngredientBlock(n)
-        .find(".remove")
+    ingredientBlock(n)
+        .find(".icon-remove")
         .click();
+const subtitleInput = n =>
+    ingredientBlock(n)
+        .find("input")
+        .eq(0);
 
 const getInstructionBlock = () => cy.get(".instruction-block");
 const shoudContainNInstructions = n => getInstructionBlock().should("have.lengthOf", n);
@@ -80,42 +92,43 @@ describe("Recipe editing", () => {
 
     describe("Ingredients", () => {
         it("Should add subtitles", () => {
-            cy.contains("Alaotsikko").should("not.exist");
+            shouldHaveXIngredients(0);
             addSubtitleButton().click();
-            cy.contains("Alaotsikko");
-            inputField("Alaotsikko").type("subtitle");
             shouldHaveXIngredients(1);
+            subtitleInput(0).type("subtitle");
         });
 
         it("Should add ingredient", () => {
-            cy.contains("Määrä").should("not.exist");
             addIngredientButton().click();
             shouldHaveXIngredients(2);
-            cy.contains("Määrä");
-            inputField("Määrä").type("1");
-            inputField("Yksikkö").type("ml");
-            inputField("Nimi").type("ingredient1");
+            ingredientBlock(1);
+            ingredientQuantityInput(1).type("1");
+            ingredientUnitInput(1).type("ml");
+            ingredientNameInput(1).type("ingredient1");
         });
 
         it("Should reorder ingredients", () => {
             addIngredientButton().click();
             shouldHaveXIngredients(3);
-            getNthNameInput(2).should("have.value", "");
-            getNthIngredientBlock(2)
+            ingredientNameInput(2).should("have.value", "");
+            ingredientNameInput(2).click();
+            ingredientBlock(2)
                 .find(".moveup")
                 .click();
-            getNthNameInput(2).should("have.value", "ingredient1");
+            ingredientNameInput(2).should("have.value", "ingredient1");
 
-            getNthIngredientBlock(1)
+            ingredientBlock(1)
                 .find(".movedown")
                 .click();
-            getNthNameInput(1).should("have.value", "ingredient1");
+            ingredientNameInput(1).should("have.value", "ingredient1");
         });
 
         it("Should remove ingredients", () => {
             shouldHaveXIngredients(3);
+            ingredientNameInput(1).click();
             removeNthIngredient(1);
             shouldHaveXIngredients(2);
+            subtitleInput(0).click();
             removeNthIngredient(0);
             shouldHaveXIngredients(1);
             removeNthIngredient(0);
@@ -136,12 +149,14 @@ describe("Recipe editing", () => {
 
         it("Should move instructions", () => {
             getNthInstruction(1)
+                .click()
                 .find(".moveup")
                 .click();
             getInstructionInput(0).should("have.value", "instruction2");
             getInstructionInput(1).should("have.value", "instruction1");
 
             getNthInstruction(0)
+                .click()
                 .find(".movedown")
                 .click();
             getInstructionInput(1).should("have.value", "instruction2");
@@ -151,11 +166,13 @@ describe("Recipe editing", () => {
         it("Should remove instructions", () => {
             shoudContainNInstructions(2);
             getNthInstruction(1)
-                .find(".remove")
+                .click()
+                .find(".icon-remove")
                 .click();
             shoudContainNInstructions(1);
             getNthInstruction(0)
-                .find(".remove")
+                .click()
+                .find(".icon-remove")
                 .click();
             getInstructionBlock().should("not.exist");
         });
@@ -164,11 +181,11 @@ describe("Recipe editing", () => {
     describe("Add recipe", () => {
         before(() => {
             addIngredientButton().click();
-            inputField("Määrä")
+            ingredientQuantityInput(0)
                 .clear()
                 .type("1");
-            inputField("Yksikkö").type("ml");
-            inputField("Nimi").type("ingredient1");
+            ingredientUnitInput(0).type("ml");
+            ingredientNameInput(0).type("ingredient1");
 
             addInstruction();
             getInstructionInput(0).type("instruction1");
@@ -225,7 +242,7 @@ describe("Recipe editing", () => {
             cy.contains("Kirjaudu").click();
             cy.contains("recipe1").click();
 
-            getNthNameInput(0).should("have.value", "ingredient1");
+            ingredientNameInput(0).should("have.value", "ingredient1");
             inputField("Reseptin nimi").should("have.value", "recipe1");
 
             cy.contains("Peru muutokset");

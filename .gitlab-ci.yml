@@ -60,6 +60,6 @@ deploy to reseptisovellus:
   - echo "<?php \$servername = \"${SQL_SERVER_IP}\"; \$username = \"${SQL_USERNAME}\"; \$password = \"${SQL_PASSWORD}\"; \$database = \"${SQL_DATABASE_NAME}\"; ?>" > api/utils/environment.php
   - sshpass -V
   - export SSHPASS=$SSH_PASSWORD
-  - sshpass -e scp -o stricthostkeychecking=no -r . grfzhffh@hotelli01.domainhotelli.fi:/home3/grfzhffh/test-deploy
+  - sshpass -e scp -o stricthostkeychecking=no -r . grfzhffh@hotelli01.domainhotelli.fi:/home3/grfzhffh/reseptit.veerola.fi
   only:
   - production

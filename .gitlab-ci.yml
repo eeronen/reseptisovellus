@@ -1,7 +1,7 @@
 # This file is a template, and might need editing before it works on your project.
 # Official framework image. Look for the different tagged releases at:
 # https://hub.docker.com/r/library/node/tags/
-image: node:latest
+image: node:8
 
 before_script:
 - apt-get update -qq && apt-get install -y -qq sshpass
@@ -14,8 +14,8 @@ cache:
 
 stages:
   - preparation
-  - build
   - test
+  - build
   - deploy
 
 staging:
@@ -23,13 +23,27 @@ staging:
   script:
   - npm install
 
-run tests:
+integration tests:
+  image: cypress/base:10
   stage: test
-  script: npm run test
+  script:
+  - npm rebuild node-sass
+  - npm install cypress
+  - npm run ci
+  artifacts:
+    when: on_failure
+    paths:
+    - cypress
+
+unit tests:
+  stage: test
+  script:
+  - npm run test
   
 build app:
   stage: build
   script:
+  - npm rebuild node-sass
   - npm run build
   - rm -rf public
   - mv build public

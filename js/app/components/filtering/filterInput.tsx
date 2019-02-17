@@ -1,6 +1,6 @@
 import * as React from "react";
 
-interface FilterInputState {
+export interface FilterInputState {
     inputValue: string;
 }
 

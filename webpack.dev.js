@@ -15,7 +15,7 @@ module.exports = merge(common, {
         new webpack.DefinePlugin({
             "process.env.NODE_ENV": JSON.stringify("development"),
         }),
-        new CleanWebpackPlugin(["devbuild"]),
+        new CleanWebpackPlugin(["build"]),
         new HTMLWebpackPlugin({
             template: path.join(__dirname, "js", "index.html"),
             filename: "index.html",

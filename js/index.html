@@ -45,8 +45,8 @@
     <div class="startup-spinner"></div>
     <p style="position: absolute;bottom: 0px;">Jos sivu ei lataudu, varmista että selaimessasi on JavaScript päällä.</p>
     <script>
-        window.onerror = function() {
-              alert("Virhe avatessa sivua. Varmista, että selaimesi on ES6 yhteensopiva tai yritä uudelleen.");
+        window.onerror = function(message) {
+            document.getElementById("modal-root").innerHTML = message;
         };
     </script>
     

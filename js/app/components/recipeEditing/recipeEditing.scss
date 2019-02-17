@@ -1,9 +1,20 @@
 @import 'colors';
 @import 'common';
 
-.ingredient-block{
+.ingredient-block, .instruction-block{
     display: flex;
+    &--selected input {
+        background-color: $green-1;
+    }
+    &:hover input {
+        background-color: $grey-1;
+    }
 }
+
+.recipeform-ingredient-quantity-group {
+    margin-left: 2em;
+}
+
 .instruction-block{
     display: flex;
     width: 100%;
@@ -12,6 +23,7 @@
 .recipeform-instruction-group {
     box-sizing: border-box;
     width: 100%;
+    margin-left: 2em;
 }
 
 .remove{
@@ -20,14 +32,18 @@
     width: 20px;
 }
 
-.icon-container {
+.icon-container.icon-remove {
+    background-color: $red-3;
+    color: white;
     cursor: pointer;
-    margin: 10px;
-    padding: 10px;
-    height: 20px;
-    width: 20px;
+    margin: 0.4em;
+    padding: 0.4em;
+    height: 0.8em;
+    width: 0.8em;
     border-radius: 50%;
-    background-color: $edit-remove-button-bg;
+    font-size: 0.8em;
+    line-height: 0.8em;
+    text-align: center;
 }
 
 .submitbutton{
@@ -63,8 +79,9 @@
 .movebuttons-container{
     width: 1.5em;
     margin-bottom: 0.2em;
-    margin-top: 0.2em;
+    margin-top: -0.9em;
     margin-right: 0.5em;
+    position: absolute;
 }
 .form-group{
     width: 100%;
@@ -74,12 +91,11 @@
     margin-right: auto;
     margin-left: auto;
     width: 100%;
-    
 }
 
 label.recipeform-block{
     max-width: 100%;
-    margin-bottom: 5px;
+    //margin-bottom: 5px;
     font-weight: 700;
     font-size: 14px;
 }
@@ -97,7 +113,6 @@ label.recipeform-block{
     width: 100%;
     height: 2.3em;
     padding: 0.5em 1em;
-    border-radius: 0.3em;
     border-style: solid;
     border-width: 1px;
     border-color: #ccc;
@@ -116,6 +131,23 @@ label.recipeform-block{
             border-width: 2px;
             border-color: $invalid-value-border-color;        
         }
+    }
+}
+
+.recipeform__ingredient-buttons {
+    margin-left: 2em;
+}
+
+.ingredient-row {
+    margin-left: 2em;
+    display: flex;
+}
+
+.ingredient-label {
+    width: 10em;
+    &__block {
+        margin-left: 2em;
+        display: flex;
     }
 }
 

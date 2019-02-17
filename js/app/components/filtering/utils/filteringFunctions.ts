@@ -8,7 +8,7 @@ export function reduceIngredients(allIngredients: string[]): string[] {
     return removeDuplicateValues(strippedIngredients);
 }
 
-function removeDuplicateValues<type>(array: type[]): type[] {
+export function removeDuplicateValues<type>(array: type[]): type[] {
     return array.reduce(
         (newArray, value) => (newArray.includes(value) ? newArray : [value, ...newArray]),
         [] as type[]

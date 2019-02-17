@@ -3,11 +3,11 @@
  * Created under Creative Commons licence
  */
 
-import { Recipe } from "../recipe";
-import { environment } from "../../environments/environment";
-import { showErrorDialog } from "../commonComponents/modalDialog";
-import { BASIC_INGREDIENTS } from "../components/filtering/utils/filteringConstants";
-import { isCached, getRecipeFromCache } from "../utils/cacheUtils";
+import { Recipe } from "../../recipe";
+import { environment } from "../../../environments/environment";
+import { showErrorDialog } from "../../commonComponents/modalDialog";
+import { BASIC_INGREDIENTS } from "../../components/filtering/utils/filteringConstants";
+import { isCached, getRecipeFromCache } from "../../utils/cacheUtils";
 
 export function getRecipes(): Promise<Recipe[]> {
     return new Promise((resolve, reject) => {
@@ -19,6 +19,57 @@ export function getRecipes(): Promise<Recipe[]> {
         xmlhttp.open("GET", environment.apiUrl + "/get_recipes.php", true);
         xmlhttp.send();
     }) as Promise<Recipe[]>;
+}
+
+export function putRecipe(data: Recipe): any {
+    return new Promise((resolve, reject) => {
+        const xmlhttp = new XMLHttpRequest();
+        xmlhttp.onload = () => {
+            if (xmlhttp.status === 200) {
+                resolve(true);
+            } else {
+                reject(false);
+            }
+        };
+        xmlhttp.onerror = () => reject(xmlhttp.statusText);
+        xmlhttp.open("POST", environment.apiUrl + "/post_recipe.php?is_new=true", true);
+        xmlhttp.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
+        xmlhttp.send(`name=${data.name}&json_data=${JSON.stringify(data)}`);
+    });
+}
+
+export function editRecipe(data: Recipe) {
+    return new Promise((resolve, reject) => {
+        const xmlhttp = new XMLHttpRequest();
+        xmlhttp.onload = () => {
+            if (xmlhttp.status === 200) {
+                resolve(true);
+            } else {
+                reject(false);
+            }
+        };
+        xmlhttp.onerror = () => reject(xmlhttp.statusText);
+        xmlhttp.open("POST", environment.apiUrl + "/post_recipe.php?is_new=false", true);
+        xmlhttp.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
+        xmlhttp.send(`name=${data.name}&json_data=${JSON.stringify(data)}`);
+    });
+}
+
+export function deleteRecipe(name: string) {
+    return new Promise((resolve, reject) => {
+        const xmlhttp = new XMLHttpRequest();
+        xmlhttp.onload = () => {
+            if (xmlhttp.status === 200) {
+                resolve(true);
+            } else {
+                reject(false);
+            }
+        };
+        xmlhttp.onerror = () => reject(xmlhttp.statusText);
+        xmlhttp.open("DELETE", environment.apiUrl + "/delete_recipe.php?name=" + name, true);
+        xmlhttp.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
+        xmlhttp.send();
+    });
 }
 
 export async function getAllIngredients() {
@@ -84,57 +135,6 @@ export async function getRecipe(name) {
             handleError(error);
         }
     }
-}
-
-export function putRecipe(data: Recipe): any {
-    return new Promise((resolve, reject) => {
-        const xmlhttp = new XMLHttpRequest();
-        xmlhttp.onload = () => {
-            if (xmlhttp.status === 200) {
-                resolve(true);
-            } else {
-                reject(false);
-            }
-        };
-        xmlhttp.onerror = () => reject(xmlhttp.statusText);
-        xmlhttp.open("POST", environment.apiUrl + "/post_recipe.php?is_new=true", true);
-        xmlhttp.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
-        xmlhttp.send(`name=${data.name}&json_data=${JSON.stringify(data)}`);
-    });
-}
-
-export function editRecipe(data: Recipe) {
-    return new Promise((resolve, reject) => {
-        const xmlhttp = new XMLHttpRequest();
-        xmlhttp.onload = () => {
-            if (xmlhttp.status === 200) {
-                resolve(true);
-            } else {
-                reject(false);
-            }
-        };
-        xmlhttp.onerror = () => reject(xmlhttp.statusText);
-        xmlhttp.open("POST", environment.apiUrl + "/post_recipe.php?is_new=false", true);
-        xmlhttp.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
-        xmlhttp.send(`name=${data.name}&json_data=${JSON.stringify(data)}`);
-    });
-}
-
-export function deleteRecipe(name: string) {
-    return new Promise((resolve, reject) => {
-        const xmlhttp = new XMLHttpRequest();
-        xmlhttp.onload = () => {
-            if (xmlhttp.status === 200) {
-                resolve(true);
-            } else {
-                reject(false);
-            }
-        };
-        xmlhttp.onerror = () => reject(xmlhttp.statusText);
-        xmlhttp.open("DELETE", environment.apiUrl + "/delete_recipe.php?name=" + name, true);
-        xmlhttp.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
-        xmlhttp.send();
-    });
 }
 
 function handleError(error: any): Promise<any> {

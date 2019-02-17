@@ -126,7 +126,7 @@ export class RecipeView extends React.Component<{ recipeName: string }, RecipeVi
     }
 }
 
-function RecipeViewHeader(props: { recipeName: string }) {
+export function RecipeViewHeader(props: { recipeName: string }) {
     return (
         <div className="recipe-details__header">
             {props.recipeName}

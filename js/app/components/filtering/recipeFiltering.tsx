@@ -28,6 +28,10 @@ export class RecipeFiltering extends React.Component<Props, State> {
             ingredientList: [],
             appliedFilters: [],
         };
+        this.updateState();
+    }
+
+    updateState() {
         getAllIngredients().then(ingredients => {
             this.setState({
                 ingredientList: reduceIngredients(ingredients),
@@ -92,7 +96,7 @@ export class RecipeFiltering extends React.Component<Props, State> {
     }
 }
 
-function FilteredRecipes(props: { recipes: Recipe[]; filters: string[] }) {
+export function FilteredRecipes(props: { recipes: Recipe[]; filters: string[] }) {
     const filteredRecipes = filterRecipes(props.filters, props.recipes);
 
     return (

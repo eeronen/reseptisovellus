@@ -2,7 +2,7 @@ import { expect } from "chai";
 import "mocha";
 import { RoundTo2Decimals, RoundToOneDecimal, RoundToQuarters } from "../js/app/utils/maths";
 
-describe("Rounders", () => {
+describe("maths", () => {
     it("Should round to 2 decimals", () => {
         expect(RoundTo2Decimals(1)).to.equal(1);
         expect(RoundTo2Decimals(1.1234567)).to.equal(1.12);

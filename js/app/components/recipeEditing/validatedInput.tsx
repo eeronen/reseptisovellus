@@ -9,6 +9,7 @@ interface ValidatedInputProps {
     onChange: any;
     validators: ((input: string | number) => ValidationResult)[];
     onKeyDown?: any;
+    placeholder?: string;
 }
 
 export const ValidatedInput: React.SFC<ValidatedInputProps> = props => {
@@ -25,7 +26,7 @@ export const ValidatedInput: React.SFC<ValidatedInputProps> = props => {
     );
 };
 
-const getValidationErrors = (
+export const getValidationErrors = (
     validators: ((input: string | number) => ValidationResult)[],
     input
 ) => {

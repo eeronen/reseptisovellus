@@ -16,13 +16,13 @@ export function PortionControl(props: { portions: number; updatePortions: Functi
     return (
         <div className="portion-control__container">
             <label className="portion-control__portions-label">Annokset</label>
-            <div onClick={handleMinusClick} className="portion-control__change-portions">
+            <div onClick={handleMinusClick} className="portion-control__change-portions minus">
                 -
             </div>
             <div className="portion-control__change-portions portion-control__portion-number">
                 {RoundToOneDecimal(props.portions)}
             </div>
-            <div onClick={handlePlusClick} className="portion-control__change-portions">
+            <div onClick={handlePlusClick} className="portion-control__change-portions plus">
                 +
             </div>
         </div>

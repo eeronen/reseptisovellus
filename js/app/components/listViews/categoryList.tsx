@@ -1,41 +1,48 @@
 import * as React from "react";
 import { Link } from "react-router-dom";
-import { getCategories } from "../../services/recipeservice";
 import { LoadingSpinner } from "../../commonComponents/loadSpinner";
+import { selectors } from "../../state";
+import { connect } from "react-redux";
 
-export class CategoryList extends React.Component<{}, { categories: string[] }> {
-    constructor(props) {
-        super(props);
-        this.state = {
-            categories: [],
-        };
+interface OwnProps {}
 
-        this.updateCategories();
-    }
-
-    updateCategories() {
-        getCategories().then(categories => {
-            this.setState({
-                categories: categories,
-            });
-        });
-    }
-
-    render() {
-        if (this.state.categories.length !== 0) {
-            return (
-                <div>
-                    <div className="category-list__header">Kategoriat</div>
-                    <ul className="category-list">
-                        <CategoryListItems categories={this.state.categories} />
-                    </ul>
-                </div>
-            );
-        } else {
-            return <LoadingSpinner />;
-        }
-    }
+interface StateProps {
+    categories: string[];
+    isLoaded: boolean;
 }
+
+interface DispatchProps {}
+
+type CategoryListProps = OwnProps & StateProps & DispatchProps;
+
+function mapStateToProps(state): StateProps & OwnProps {
+    const categories = selectors.getCategories(state);
+    const isLoaded = selectors.isRecipesLoaded(state);
+    return {
+        categories,
+        isLoaded,
+    };
+}
+
+export const CategoryList: React.SFC<CategoryListProps> = props => {
+    if (props.isLoaded) {
+        return (
+            <div>
+                <div className="category-list__header">Kategoriat</div>
+                <ul className="category-list">
+                    <CategoryListItems categories={props.categories} />
+                </ul>
+            </div>
+        );
+    } else {
+        return <LoadingSpinner />;
+    }
+};
+
+export const ConnectedCategoryList = connect(
+    mapStateToProps,
+    undefined
+)(CategoryList);
 
 export function CategoryListItems(props: { categories: string[] }): any {
     return props.categories.map((category, i) => (

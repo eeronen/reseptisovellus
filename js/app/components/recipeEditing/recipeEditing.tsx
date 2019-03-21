@@ -1,165 +1,71 @@
 import * as React from "react";
-import { getRecipe, putRecipe, editRecipe, deleteRecipe } from "../../services/recipeservice";
-import { Recipe, Ingredient } from "../../recipe";
-import { BasicInfoForm } from "./BasicInfoForm";
-import { IngredientListForm } from "./IngredientListForm";
-import { InstructionListForm } from "./InstructionsListForm";
+import { putRecipe, editRecipe, deleteRecipe } from "../../services/recipeservice";
+import { ConnectedBasicInfoForm } from "./BasicInfoForm";
+import { ConnectedIngredientListForm } from "./IngredientListForm";
+import { ConnectedInstructionListForm } from "./InstructionsListForm";
 import { showModalDialog, showErrorDialog } from "../../commonComponents/modalDialog";
-import { bindAll } from "../../utils";
 import { ValidateName } from "./FormValidators";
 
 //@ts-ignore
 import * as arrowIcon from "../../../assets/icon-arrow.svg";
+import { store, selectors } from "../../state";
+import { resetEditableRecipe } from "../../state/operations";
+import { getEditableRecipe } from "../../state/selectors";
+import { LoadingSpinner } from "../../commonComponents/loadSpinner";
+import { connect } from "react-redux";
+import { bindAll } from "../../utils";
 
-export interface recipeEditingState {
-    recipe: Recipe;
+interface OwnProps {
+    recipeName: string;
 }
 
-export class RecipeEditing extends React.Component<{ recipeName: string }, recipeEditingState> {
+interface StateProps {
+    isRecipesLoaded: boolean;
+}
+
+interface DispatchProps {
+    resetEditableRecipe: (name: string) => void;
+}
+
+export type RecipeEditingProps = OwnProps & StateProps & DispatchProps;
+
+const mapStateToProps = (state, ownProps): OwnProps & StateProps => {
+    const isRecipesLoaded = selectors.isRecipesLoaded(state);
+    return {
+        isRecipesLoaded,
+        ...ownProps,
+    };
+};
+
+const mapDispatchToProps = (dispatch): DispatchProps => {
+    return {
+        resetEditableRecipe: name => {
+            resetEditableRecipe(dispatch, store.getState(), name);
+        },
+    };
+};
+
+export class RecipeEditing extends React.Component<RecipeEditingProps, {}> {
     constructor(props) {
         super(props);
-
-        this.state = {
-            recipe: new Recipe(),
-        };
-
-        if (this.props.recipeName !== "uusi") {
-            this.updateRecipe();
-        }
-
-        bindAll(
-            this,
-            "handleInputChange",
-            "addIngredient",
-            "handleIngredientChange",
-            "removeIngredient",
-            "moveIngredient",
-            "handleInstructionChange",
-            "moveInstruction",
-            "removeInstruction",
-            "addInstruction",
-            "onSubmit",
-            "deleteRecipe",
-            "updateRecipe"
-        );
+        bindAll(this, "onSubmit", "deleteRecipe");
     }
 
-    componentWillReceiveProps(newProps) {
-        if (newProps.recipeName === "uusi") {
-            this.setState({ recipe: new Recipe() });
-        } else {
-            this.updateRecipe();
+    componentWillUpdate(nextProps: RecipeEditingProps) {
+        if (
+            nextProps.isRecipesLoaded !== this.props.isRecipesLoaded ||
+            nextProps.recipeName !== this.props.recipeName
+        ) {
+            this.props.resetEditableRecipe(nextProps.recipeName);
         }
     }
 
-    async updateRecipe() {
-        const recipe = await getRecipe(this.props.recipeName);
-        await this.setState({ recipe: recipe });
-    }
-
-    handleInputChange(event): void {
-        const target = event.target;
-        const value = target.type === "checkbox" ? target.checked : target.value;
-        const parsedValue = parseFloat(value) || value;
-        const name = target.name;
-
-        this.state.recipe[name] = parsedValue;
-
-        this.setState({
-            recipe: this.state.recipe,
-        });
+    componentDidMount() {
+        this.props.resetEditableRecipe(this.props.recipeName);
     }
 
     isNewRecipe() {
         return this.props.recipeName === "uusi";
-    }
-
-    addIngredient(ingredient: Ingredient): void {
-        this.state.recipe.ingredients.push(ingredient);
-        this.setState({
-            recipe: this.state.recipe,
-        });
-    }
-
-    handleIngredientChange(index: number, property: string, newValue: string): void {
-        const parsedValue = parseFloat(newValue) || newValue;
-        this.state.recipe.ingredients[index][property] = parsedValue;
-
-        this.setState({
-            recipe: this.state.recipe,
-        });
-    }
-
-    removeIngredient(index: number): void {
-        this.state.recipe.ingredients.splice(index, 1);
-
-        this.setState({
-            recipe: this.state.recipe,
-        });
-    }
-
-    moveIngredient(index: number, direction: "up" | "down") {
-        let swapIndex = index;
-        if (direction === "up") {
-            swapIndex--;
-        } else if (direction === "down") {
-            swapIndex++;
-        }
-
-        if (swapIndex < 0 || swapIndex >= this.state.recipe.ingredients.length) {
-            return;
-        }
-
-        const movedValue = this.state.recipe.ingredients[index];
-        this.state.recipe.ingredients[index] = this.state.recipe.ingredients[swapIndex];
-        this.state.recipe.ingredients[swapIndex] = movedValue;
-
-        this.setState({
-            recipe: this.state.recipe,
-        });
-    }
-
-    addInstruction() {
-        this.state.recipe.instructions.push("");
-        this.setState({
-            recipe: this.state.recipe,
-        });
-    }
-
-    removeInstruction(index) {
-        this.state.recipe.instructions.splice(index, 1);
-        this.setState({
-            recipe: this.state.recipe,
-        });
-    }
-
-    moveInstruction(index: number, direction: "up" | "down") {
-        let swapIndex = index;
-        if (direction === "up") {
-            swapIndex--;
-        } else if (direction === "down") {
-            swapIndex++;
-        }
-
-        if (swapIndex < 0 || swapIndex >= this.state.recipe.instructions.length) {
-            return;
-        }
-
-        const movedValue = this.state.recipe.instructions[index];
-        this.state.recipe.instructions[index] = this.state.recipe.instructions[swapIndex];
-        this.state.recipe.instructions[swapIndex] = movedValue;
-
-        this.setState({
-            recipe: this.state.recipe,
-        });
-    }
-
-    handleInstructionChange(index: number, newValue: string): void {
-        this.state.recipe.instructions[index] = newValue;
-
-        this.setState({
-            recipe: this.state.recipe,
-        });
     }
 
     async onSubmit() {
@@ -171,7 +77,7 @@ export class RecipeEditing extends React.Component<{ recipeName: string }, recip
                 message: "Reseptissä on virheitä. tarkista resepti",
             });
         } else if (this.props.recipeName === "uusi") {
-            putRecipe(this.state.recipe).then(() => {
+            putRecipe(getEditableRecipe(store.getState())).then(() => {
                 showModalDialog({
                     header: "Valmis",
                     message: "Resepti lisätty onnistuneesti.",
@@ -179,7 +85,7 @@ export class RecipeEditing extends React.Component<{ recipeName: string }, recip
                 });
             });
         } else {
-            editRecipe(this.state.recipe).then(() => {
+            editRecipe(getEditableRecipe(store.getState())).then(() => {
                 showModalDialog({
                     header: "Valmis",
                     message: "Resepti päivitetty onnistuneesti.",
@@ -192,7 +98,9 @@ export class RecipeEditing extends React.Component<{ recipeName: string }, recip
     async validateRecipe() {
         if (document.getElementsByClassName("invalid").length !== 0) {
             return false;
-        } else if (!(await ValidateName(this.props.recipeName, this.state.recipe.name))) {
+        } else if (
+            !(await ValidateName(this.props.recipeName, getEditableRecipe(store.getState()).name))
+        ) {
             return false;
         }
         return true;
@@ -216,61 +124,60 @@ export class RecipeEditing extends React.Component<{ recipeName: string }, recip
     }
 
     render() {
-        return (
-            <div>
-                <div className="recipeform-header">
-                    {this.isNewRecipe() ? "Lisää Resepti" : "Muokkaa reseptiä"}
-                </div>
-                <div className="recipeform">
-                    <BasicInfoForm
-                        recipe={this.state.recipe}
-                        changeHandler={this.handleInputChange}
-                    />
-                    <IngredientListForm
-                        recipe={this.state.recipe}
-                        valueChangeHandler={this.handleIngredientChange}
-                        addIngredient={this.addIngredient}
-                        removeIngredient={this.removeIngredient}
-                        moveIngredient={this.moveIngredient}
-                    />
-                    <InstructionListForm
-                        recipe={this.state.recipe}
-                        valueChangeHandler={this.handleInstructionChange}
-                        addInstruction={this.addInstruction}
-                        removeInstruction={this.removeInstruction}
-                        moveInstruction={this.moveInstruction}
-                    />
-                </div>
-                <button className="submitbutton submit" onClick={this.onSubmit}>
-                    {this.isNewRecipe() ? "Lisää" : "Tallenna"}
-                </button>
-                {!this.isNewRecipe() && (
-                    <button className="submitbutton reset" onClick={this.updateRecipe}>
+        if (this.props.isRecipesLoaded) {
+            return (
+                <div>
+                    <div className="recipeform-header">
+                        {this.props.recipeName === "uusi" ? "Lisää Resepti" : "Muokkaa reseptiä"}
+                    </div>
+                    <div className="recipeform">
+                        <ConnectedBasicInfoForm />
+                        <ConnectedIngredientListForm />
+                        <ConnectedInstructionListForm />
+                    </div>
+                    <button className="submitbutton submit" onClick={this.onSubmit}>
+                        {this.props.recipeName === "uusi" ? "Lisää" : "Tallenna"}
+                    </button>
+                    <button
+                        className="submitbutton reset"
+                        onClick={() => this.props.resetEditableRecipe(this.props.recipeName)}
+                    >
                         Peru muutokset
                     </button>
-                )}
-                {!this.isNewRecipe() && (
-                    <button className="submitbutton delete" onClick={this.deleteRecipe}>
-                        Poista Resepti
-                    </button>
-                )}
-            </div>
-        );
+                    {this.props.recipeName !== "uusi" && (
+                        <button className="submitbutton delete" onClick={this.deleteRecipe}>
+                            Poista Resepti
+                        </button>
+                    )}
+                </div>
+            );
+        } else {
+            return <LoadingSpinner />;
+        }
     }
 }
 
-export function MoveButtons(props: { index: number; moveFunction: Function }): JSX.Element {
+export const ConnectedRecipeEditing = connect(
+    mapStateToProps,
+    mapDispatchToProps
+)(RecipeEditing);
+
+export function MoveButtons(props: {
+    index: number;
+    moveUpFunction: (index: number) => void;
+    moveDownFunction: (index: number) => void;
+}): JSX.Element {
     return (
         <div className="movebuttons-container">
             <img
                 src={arrowIcon}
                 className="movebutton moveup"
-                onClick={() => props.moveFunction(props.index, "up")}
+                onClick={() => props.moveUpFunction(props.index)}
             />
             <img
                 src={arrowIcon}
                 className="movebutton movedown"
-                onClick={() => props.moveFunction(props.index, "down")}
+                onClick={() => props.moveDownFunction(props.index)}
             />
         </div>
     );

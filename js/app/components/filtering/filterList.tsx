@@ -1,9 +1,9 @@
 import * as React from "react";
 
-export const FilterList: React.SFC<{ filters: string[]; removeFilter: (string) => () => void }> = ({
-    filters,
-    removeFilter,
-}) => {
+export const FilterList: React.SFC<{
+    filters: string[];
+    removeFilter: (filter: string) => () => void;
+}> = ({ filters, removeFilter }) => {
     return (
         <div className="filter-list__container">
             {filters.map(filter => (

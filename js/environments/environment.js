@@ -4,7 +4,7 @@
 // The list of which env maps to which file can be found in `.angular-cli.json`.
 
 let production = false;
-let apiUrl = "http://localhost/reseptisovellus/api";
+let apiUrl = "http://localhost/api";
 let testing = false;
 
 if (process.env.NODE_ENV === "production") {

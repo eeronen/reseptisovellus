@@ -4,59 +4,97 @@ import { MoveButtons } from "./recipeEditing";
 import { RemoveButton } from "./recipeEditing";
 import { ValidatedInput } from "./validatedInput";
 import { noSpecialChars, notEmpty } from "./FormValidators";
-import { bindAll, classNames } from "../../utils";
+import { classNames } from "../../utils";
+import { getEditableRecipe, getEditableField } from "../../state/selectors";
+import { store, actions, selectors } from "../../state";
+import { connect } from "react-redux";
+import { FIELD_TYPES } from "../../state/editState/actionTypes";
 
-type InstructionListFormProps = {
-    recipe: Recipe;
-    valueChangeHandler: Function;
-    addInstruction: any;
+interface StateProps {
+    instructions: string[];
+    editableIndex: number | undefined;
+}
+
+interface DispatchProps {
+    setInstruction: any;
     removeInstruction: any;
-    moveInstruction: Function;
+    moveInstructionUp: any;
+    moveInstructionDown: any;
+    setSelectedInstruction: any;
+    addInstruction: any;
+}
+
+export type InstructionListFormProps = StateProps & DispatchProps;
+
+const mapStateToProps = (state): StateProps => {
+    const recipe = getEditableRecipe(state);
+    const editableIndex = getEditableField(state, FIELD_TYPES.INSTRUCTIONS);
+    return {
+        instructions: recipe.instructions,
+        editableIndex,
+    };
 };
 
-export class InstructionListForm extends React.Component<InstructionListFormProps, any> {
-    constructor(props) {
-        super(props);
-        this.state = {
-            selectedInstruction: undefined,
-        };
-        bindAll(this, "setSelectedInstruction");
-    }
+const mapDispatchToProps = (): DispatchProps => {
+    return {
+        setInstruction: (index: number, value: string) =>
+            store.dispatch(actions.setInstruction(index, value)),
+        removeInstruction: index => store.dispatch(actions.removeInstruction(index)),
+        moveInstructionUp: index => {
+            store.dispatch(actions.moveInstructionUp(index));
+            store.dispatch(
+                actions.setEditableField(Math.max(0, index - 1), FIELD_TYPES.INSTRUCTIONS)
+            );
+        },
+        moveInstructionDown: index => {
+            store.dispatch(actions.moveInstructionDown(index));
+            const instructionsLenght = selectors.getEditableRecipe(store.getState()).instructions
+                .length;
+            store.dispatch(
+                actions.setEditableField(
+                    Math.min(instructionsLenght - 1, index + 1),
+                    FIELD_TYPES.INSTRUCTIONS
+                )
+            );
+        },
+        setSelectedInstruction: index =>
+            store.dispatch(actions.setEditableField(index, FIELD_TYPES.INSTRUCTIONS)),
+        addInstruction: () => store.dispatch(actions.addInstruction()),
+    };
+};
 
-    setSelectedInstruction(index: number) {
-        this.setState({ selectedInstruction: index });
-    }
+export const InstructionListForm: React.SFC<InstructionListFormProps> = props => {
+    return (
+        <div className="recipeform-group ingredientlist">
+            <div className="recipeform-group__header">Työvaiheet:</div>
+            <InstructionList
+                instructions={props.instructions}
+                valueChangeHandler={props.setInstruction}
+                removeInstruction={props.removeInstruction}
+                moveInstructionUp={props.moveInstructionUp}
+                moveInstructionDown={props.moveInstructionDown}
+                addInstruction={props.addInstruction}
+                setSelectedInstruction={props.setSelectedInstruction}
+                selectedInstruction={props.editableIndex}
+            />
+            <button className="recipeform-add-button" type="button" onClick={props.addInstruction}>
+                Lisää työvaihe
+            </button>
+        </div>
+    );
+};
 
-    render() {
-        return (
-            <div className="recipeform-group ingredientlist">
-                <div className="recipeform-group__header">Työvaiheet:</div>
-                <InstructionList
-                    instructions={this.props.recipe.instructions}
-                    valueChangeHandler={this.props.valueChangeHandler}
-                    removeInstruction={this.props.removeInstruction}
-                    moveInstruction={this.props.moveInstruction}
-                    addInstruction={this.props.addInstruction}
-                    setSelectedInstruction={this.setSelectedInstruction}
-                    selectedInstruction={this.state.selectedInstruction}
-                />
-                <button
-                    className="recipeform-add-button"
-                    type="button"
-                    onClick={this.props.addInstruction}
-                >
-                    Lisää työvaihe
-                </button>
-            </div>
-        );
-    }
-}
+export const ConnectedInstructionListForm = connect(
+    mapStateToProps,
+    mapDispatchToProps
+)(InstructionListForm);
 
 type InstructionListProps = {
     instructions: string[];
     valueChangeHandler: any;
     removeInstruction: any;
-    moveInstruction: Function;
+    moveInstructionUp: any;
+    moveInstructionDown: any;
     addInstruction: Function;
     setSelectedInstruction: (index: number) => void;
     selectedInstruction: number | undefined;
@@ -76,7 +114,13 @@ function InstructionList(props: InstructionListProps): any {
                 tabIndex={-1}
                 onFocus={() => props.setSelectedInstruction(index)}
             >
-                {selected && <MoveButtons index={index} moveFunction={props.moveInstruction} />}
+                {selected && (
+                    <MoveButtons
+                        index={index}
+                        moveUpFunction={props.moveInstructionUp}
+                        moveDownFunction={props.moveInstructionDown}
+                    />
+                )}
                 <div className="recipeform-instruction-group">
                     <ValidatedInput
                         className="recipeform__input instruction-field"

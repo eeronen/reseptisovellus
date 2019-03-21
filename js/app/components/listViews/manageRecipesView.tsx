@@ -1,39 +1,51 @@
 import * as React from "react";
 import { Link } from "react-router-dom";
-import { getRecipes } from "../../services/recipeservice";
-import { Recipe } from "../../recipe";
+import { selectors } from "../../state";
+import { LoadingSpinner } from "../../commonComponents/loadSpinner";
+import { connect } from "react-redux";
 
-export class ManageRecipes extends React.Component<{}, { recipes: Recipe[] }> {
-    constructor(props) {
-        super(props);
-        this.state = {
-            recipes: [],
-        };
-        this.updateRecipes();
-    }
+interface OwnProps {}
 
-    updateRecipes(): void {
-        getRecipes().then(recipes => {
-            this.setState({
-                recipes: recipes,
-            });
-        });
-    }
+interface StateProps {
+    recipes: string[];
+    isLoaded: boolean;
+}
 
-    render() {
+interface DispatchProps {}
+
+type RecipeListProps = OwnProps & StateProps & DispatchProps;
+
+function mapStateToProps(state): StateProps {
+    const recipes = selectors.getAllRecipeNames(state);
+    const isLoaded = selectors.isRecipesLoaded(state);
+    return {
+        recipes,
+        isLoaded,
+    };
+}
+
+export const ManageRecipes: React.SFC<RecipeListProps> = props => {
+    if (!props.isLoaded) {
+        return <LoadingSpinner />;
+    } else {
         return (
             <ul className="recipe-list">
-                <ManageRecipesListItems recipes={this.state.recipes} />
+                <ManageRecipesListItems recipes={props.recipes} />
             </ul>
         );
     }
-}
+};
 
-export function ManageRecipesListItems(props: { recipes: Recipe[] }): any {
-    return props.recipes.map((recipe, i) => (
+export const ConnectedManageRecipes = connect(
+    mapStateToProps,
+    undefined
+)(ManageRecipes);
+
+export function ManageRecipesListItems(props: { recipes: string[] }): any {
+    return props.recipes.map((name, i) => (
         <li className="recipelist-item" key={i}>
-            <Link to={"/reseptin-muokkaus/" + recipe.name} className="recipelist-item__link">
-                {recipe.name}
+            <Link to={"/reseptin-muokkaus/" + name} className="recipelist-item__link">
+                {name}
             </Link>
         </li>
     ));

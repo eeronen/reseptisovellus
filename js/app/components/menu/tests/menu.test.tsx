@@ -4,7 +4,7 @@ import { expect } from "chai";
 import { shallow } from "enzyme";
 
 import { Menu } from "../menu";
-import { Search } from "../search";
+import { ConnectedSearch } from "../search";
 import { NavigationLinks } from "../navigationLinks";
 
 describe("menu", () => {
@@ -15,7 +15,7 @@ describe("menu", () => {
 
     it("Should contain search button", () => {
         const wrapper = shallow(<Menu />);
-        expect(wrapper.find(Search)).to.have.lengthOf(1);
+        expect(wrapper.find(ConnectedSearch)).to.have.lengthOf(1);
     });
 
     it("Should contain links", () => {

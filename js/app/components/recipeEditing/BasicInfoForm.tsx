@@ -1,19 +1,62 @@
 import * as React from "react";
-import { Recipe } from "../../recipe";
 import { CATEGORIES } from "../../constants";
 import { noSpecialChars, notEmpty, isNumeric, isPositive } from "./FormValidators";
 import { ValidatedInput } from "./validatedInput";
+import { getEditableRecipe } from "../../state/selectors";
+import { store, actions } from "../../state";
+import { connect } from "react-redux";
+import { handleInputChange } from "../../utils";
 
-export function BasicInfoForm(props: { recipe: Recipe; changeHandler: any }) {
+interface StateProps {
+    name: string;
+    category: string;
+    cookingTime: number;
+    portions: number;
+}
+
+interface DispatchProps {
+    setName: any;
+    setCategory: any;
+    setCookingTime: any;
+    setPortions: any;
+}
+
+const mapStateToProps = (state): StateProps => {
+    const recipe = getEditableRecipe(state);
+    return {
+        name: recipe.name,
+        category: recipe.category,
+        cookingTime: recipe.cookingTime,
+        portions: recipe.portions,
+    };
+};
+
+const mapDispatchToProps = (): DispatchProps => {
+    return {
+        setName: event =>
+            handleInputChange(event, name => store.dispatch(actions.setRecipeName(name))),
+        setCategory: event =>
+            handleInputChange(event, category => store.dispatch(actions.setCategory(category))),
+        setCookingTime: event =>
+            handleInputChange(event, cookingTime =>
+                store.dispatch(actions.setCoookingTime(cookingTime))
+            ),
+        setPortions: event =>
+            handleInputChange(event, portions => store.dispatch(actions.setPortions(portions))),
+    };
+};
+
+export type BasicInfoFormProps = StateProps & DispatchProps;
+
+export const BasicInfoForm: React.SFC<BasicInfoFormProps> = props => {
     return (
         <div className="recipeform-group recipeform_basic-info">
             <label className="recipeform-block">
                 Reseptin nimi:
                 <ValidatedInput
                     className={"recipeform__input"}
-                    name="name"
-                    value={props.recipe.name}
-                    onChange={props.changeHandler}
+                    value={props.name}
+                    onChange={props.setName}
                     validators={[noSpecialChars, notEmpty]}
                 />
             </label>
@@ -22,9 +65,8 @@ export function BasicInfoForm(props: { recipe: Recipe; changeHandler: any }) {
                 Kategoria:
                 <select
                     className="recipeform__input category-options"
-                    name="category"
-                    value={props.recipe.category}
-                    onChange={props.changeHandler}
+                    value={props.category}
+                    onChange={props.setCategory}
                 >
                     <CategoryOptions />
                 </select>
@@ -34,10 +76,9 @@ export function BasicInfoForm(props: { recipe: Recipe; changeHandler: any }) {
                 Valmistusaika tunteina:
                 <ValidatedInput
                     className="recipeform__input"
-                    name="cookingTime"
                     type="number"
-                    value={props.recipe.cookingTime}
-                    onChange={props.changeHandler}
+                    value={props.cookingTime}
+                    onChange={props.setCookingTime}
                     validators={[notEmpty, isNumeric, isPositive]}
                 />
             </label>
@@ -46,16 +87,20 @@ export function BasicInfoForm(props: { recipe: Recipe; changeHandler: any }) {
                 Annokset:
                 <ValidatedInput
                     className="recipeform__input"
-                    name="portions"
                     type="number"
-                    value={props.recipe.portions}
-                    onChange={props.changeHandler}
+                    value={props.portions}
+                    onChange={props.setPortions}
                     validators={[notEmpty, isNumeric, isPositive]}
                 />
             </label>
         </div>
     );
-}
+};
+
+export const ConnectedBasicInfoForm = connect(
+    mapStateToProps,
+    mapDispatchToProps
+)(BasicInfoForm);
 
 function CategoryOptions(): any {
     return CATEGORIES.map(category => {

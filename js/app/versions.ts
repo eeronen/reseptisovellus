@@ -12,4 +12,10 @@ export const versions: Version[] = [
         name: "Aioli",
         features: ["Versionumerointi otettu käyttöön", "Mahdollisuus hakea reseptejä"],
     },
+    {
+        releaseDate: "21.3.2018",
+        number: "1.1.0",
+        name: "Bechamel",
+        features: ["Performanssiparannuksia"]
+    }
 ];

@@ -1,100 +1,73 @@
 import * as React from "react";
 import { Link } from "react-router-dom";
-import { bindAll } from "../../utils";
-import { getAllIngredients, getRecipes } from "../../services/recipeservice";
 import { reduceIngredients } from "./utils/filteringFunctions";
 import { Recipe } from "../../recipe";
-import { SUBSTITUTES } from "./utils/filteringConstants";
 import { filterRecipes } from "./utils/filteringFunctions";
 import { LoadingSpinner } from "../../commonComponents/loadSpinner";
 
 import { FilterInput } from "./filterInput";
 import { FilterList } from "./filterList";
+import { selectors, store, actions } from "../../state";
+import { connect } from "react-redux";
 
-interface Props {}
+interface OwnProps {}
 
-interface State {
+interface StateProps {
     recipes: Recipe[];
     ingredientList: string[];
     appliedFilters: string[];
+    isLoaded: boolean;
 }
 
-export class RecipeFiltering extends React.Component<Props, State> {
-    constructor(props) {
-        super(props);
-        bindAll(this, "resetAppliedFilters", "removeFilter");
-        this.state = {
-            recipes: [],
-            ingredientList: [],
-            appliedFilters: [],
-        };
-        this.updateState();
-    }
+interface DispatchProps {
+    addFilter: (filter: string) => void;
+    removeFilter: (filter: string) => () => void;
+    clearFilters: (filter: string) => void;
+}
 
-    updateState() {
-        getAllIngredients().then(ingredients => {
-            this.setState({
-                ingredientList: reduceIngredients(ingredients),
-            });
-        });
-        getRecipes().then(recipes => {
-            this.setState({ recipes: recipes });
-        });
-    }
+export type RecipeFilteringProps = OwnProps & StateProps & DispatchProps;
 
-    render() {
-        if (this.state.recipes.length !== 0) {
-            return (
-                <div className="filter-content">
-                    <FilterList
-                        filters={this.state.appliedFilters}
-                        removeFilter={this.removeFilter}
-                    />
-                    <FilterInput
-                        ingredients={this.state.ingredientList}
-                        filterAdded={filter =>
-                            this.setState({
-                                appliedFilters: [...this.state.appliedFilters, filter],
-                            })
-                        }
-                    />
-                    <div className="filtered-recipes">
-                        <FilteredRecipes
-                            recipes={this.state.recipes}
-                            filters={this.state.appliedFilters}
-                        />
-                    </div>
+const mapStateToProps = (state): StateProps & OwnProps => {
+    const recipes = selectors.getAllRecipes(state);
+    const allIngredients = selectors.getAllIngredientNames(state);
+    const ingredientList = reduceIngredients(allIngredients);
+    const appliedFilters = selectors.getAppliedFilters(state);
+    const isLoaded = selectors.isRecipesLoaded(state);
+
+    return {
+        recipes,
+        ingredientList,
+        appliedFilters,
+        isLoaded,
+    };
+};
+
+const mapDispatchToProps = (): DispatchProps => ({
+    addFilter: filter => store.dispatch(actions.addFilter(filter)),
+    removeFilter: filter => () => store.dispatch(actions.removeFilter(filter)),
+    clearFilters: () => store.dispatch(actions.resetFilters()),
+});
+
+export const RecipeFiltering: React.SFC<RecipeFilteringProps> = props => {
+    if (props.isLoaded) {
+        return (
+            <div className="filter-content">
+                <FilterList filters={props.appliedFilters} removeFilter={props.removeFilter} />
+                <FilterInput ingredients={props.ingredientList} filterAdded={props.addFilter} />
+                <div className="filtered-recipes">
+                    <FilteredRecipes recipes={props.recipes} filters={props.appliedFilters} />
                 </div>
-            );
-        } else {
-            return <LoadingSpinner />;
-        }
+            </div>
+        );
+    } else {
+        return <LoadingSpinner />;
     }
+};
 
-    getAppliedFiltersWithSubsitutes(): string[] {
-        let filters = [];
-        this.state.appliedFilters.forEach(ingredient => {
-            if (SUBSTITUTES[ingredient]) {
-                filters = filters.concat(SUBSTITUTES[ingredient]);
-            } else {
-                filters.push(ingredient);
-            }
-        });
-        return filters;
-    }
-
-    resetAppliedFilters() {
-        this.setState({ appliedFilters: [] });
-    }
-
-    removeFilter(removable) {
-        return () => {
-            this.setState({
-                appliedFilters: this.state.appliedFilters.filter(filter => filter !== removable),
-            });
-        };
-    }
-}
+export const ConnectedRecipeFiltering = connect(
+    mapStateToProps,
+    mapDispatchToProps
+)(RecipeFiltering);
 
 export function FilteredRecipes(props: { recipes: Recipe[]; filters: string[] }) {
     const filteredRecipes = filterRecipes(props.filters, props.recipes);

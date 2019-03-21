@@ -1,0 +1,115 @@
+import * as React from "react";
+import { Recipe } from "../../recipe";
+import { IngredientList } from "./ingredients";
+import { InstructionList } from "./instructions";
+import { PortionControl } from "./portions";
+import { PortionDialog } from "./portionDialog";
+
+import { store, selectors, actions } from "../../state";
+import { connect } from "react-redux";
+import { RecipeViewHeader } from "./recipeView";
+import { LoadingSpinner } from "../../commonComponents/loadSpinner";
+import { setPortionsMultiplierWithPortionsNumber } from "../../state/operations";
+
+interface OwnProps {
+    recipeName: string;
+}
+
+interface StateProps {
+    recipe: Recipe;
+    portionMultiplier: number;
+    isInEditMode: boolean;
+    editableIndex: number;
+    portions: number;
+    recipesLoaded: boolean;
+}
+
+interface DispatchProps {
+    setEditableIndex: (index: number) => void;
+    setPortions: (portions: number) => void;
+    resetEditMode: () => void;
+}
+
+type RecipeViewProps = OwnProps & StateProps & DispatchProps;
+
+const mapStateToProps = (state, ownProps: OwnProps) => {
+    const recipeName = ownProps.recipeName;
+    const recipe = selectors.getRecipeByName(state, recipeName) || new Recipe();
+    const portionMultiplier = selectors.getPortionsMultiplier(state);
+    const isInEditMode = selectors.getEditMode(state);
+    const editableIndex = selectors.getEditableIndex(state);
+    const portions = recipe.portions * portionMultiplier;
+    const recipesLoaded = selectors.isRecipesLoaded(state);
+
+    return {
+        recipe,
+        portionMultiplier,
+        isInEditMode,
+        editableIndex,
+        portions,
+        recipeName,
+        recipesLoaded,
+    };
+};
+
+const mapDispatchToProps = (dispatch, ownProps: OwnProps) => {
+    const recipeName = ownProps.recipeName;
+    return {
+        setEditableIndex: index => {
+            dispatch(actions.setEditableIndex(index));
+        },
+        resetEditMode: () => {
+            dispatch(actions.resetEditMode());
+        },
+        setPortions: newPortions => {
+            setPortionsMultiplierWithPortionsNumber(
+                dispatch,
+                store.getState(),
+                recipeName,
+                newPortions
+            );
+        },
+    };
+};
+
+const RecipeView: React.SFC<RecipeViewProps> = props => {
+    if (!props.recipesLoaded) {
+        return <LoadingSpinner />;
+    } else {
+        return (
+            <div className="recipe-details__content">
+                <RecipeViewHeader recipeName={props.recipeName} />
+                <PortionControl portions={props.portions} updatePortions={props.setPortions} />
+                <IngredientList
+                    ingredients={props.recipe.ingredients.map(ingredient => ({
+                        ...ingredient,
+                        quantity: ingredient.quantity * props.portionMultiplier,
+                    }))}
+                    showEditDialog={props.setEditableIndex}
+                />
+                <InstructionList instructions={props.recipe.instructions} />
+                {props.isInEditMode ? (
+                    <PortionDialog
+                        ingredientName={props.recipe.ingredients[props.editableIndex].name}
+                        cancelFn={props.resetEditMode}
+                        setFunction={newQuantity => {
+                            const originalQuantity =
+                                props.recipe.ingredients[props.editableIndex].quantity;
+                            const portionsOnRecipe = props.recipe.portions || 1;
+
+                            const newPortions = (newQuantity / originalQuantity) * portionsOnRecipe;
+
+                            props.setEditableIndex(undefined);
+                            props.setPortions(newPortions);
+                        }}
+                    />
+                ) : null}
+            </div>
+        );
+    }
+};
+
+export const ConnectedRecipeView = connect(
+    mapStateToProps,
+    mapDispatchToProps
+)(RecipeView);

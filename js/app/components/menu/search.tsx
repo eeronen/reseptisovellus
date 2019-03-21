@@ -1,36 +1,49 @@
 import * as React from "react";
 import { Link } from "react-router-dom";
 import { bindAll } from "../../utils";
-import { getRecipeNames, getRecipes } from "../../services/recipeservice";
+import { getRecipeNames } from "../../services/recipeservice";
 
 // @ts-ignore
 import * as SearchIcon from "../../../assets/icon-search.svg";
+import { connect } from "react-redux";
+import { selectors } from "../../state";
 
-interface SearchProps {
+interface StateProps {
+    isRecipesLoaded: boolean;
+    recipeNames: string[];
+}
+
+interface OwnProps {
     isExpanded: boolean;
     toggleExpanded: () => void;
 }
 
+type SearchProps = StateProps & OwnProps;
+
 interface SearchState {
     inputValue: string;
-    allRecipes: string[];
     results: string[];
 }
 
-export class Search extends React.Component<SearchProps, SearchState> {
+const mapStateToProps = (state, ownProps: OwnProps): SearchProps => {
+    const isRecipesLoaded = selectors.isRecipesLoaded(state);
+    const recipeNames = selectors.getAllRecipeNames(state);
+    return {
+        isRecipesLoaded,
+        recipeNames,
+        ...ownProps,
+    };
+};
+
+export class Search extends React.Component<SearchProps & StateProps, SearchState> {
     private searchInput;
     constructor(props) {
         super(props);
         this.state = {
             inputValue: "",
-            allRecipes: [],
             results: [],
         };
         bindAll(this, "onSearchInputChange", "updateResults", "onLinkClicked");
-        this.onSearchInputChange = this.onSearchInputChange.bind(this);
-        getRecipeNames().then(recipes => {
-            this.setState({ allRecipes: recipes });
-        });
     }
 
     onSearchInputChange(newValue: any) {
@@ -40,7 +53,7 @@ export class Search extends React.Component<SearchProps, SearchState> {
     updateResults(query: string) {
         return query === ""
             ? []
-            : this.state.allRecipes.filter(recipe => {
+            : this.props.recipeNames.filter(recipe => {
                   return recipe.toLowerCase().includes(query.toLowerCase());
               });
     }
@@ -91,6 +104,11 @@ export class Search extends React.Component<SearchProps, SearchState> {
         }
     }
 }
+
+export const ConnectedSearch = connect(
+    mapStateToProps,
+    undefined
+)(Search);
 
 function SearchResultList(props: { results: string[]; onClickedFunction: () => void }) {
     return (

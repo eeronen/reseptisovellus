@@ -1,6 +1,6 @@
 import * as React from "react";
 import { bindAll } from "../../utils";
-import { Search } from "./search";
+import { Search, ConnectedSearch } from "./search";
 import { NavigationLinks } from "./navigationLinks";
 
 interface MenuState {
@@ -61,7 +61,7 @@ export class Menu extends React.Component<{}, MenuState> {
     render() {
         return (
             <nav className="navigation-bar">
-                <Search
+                <ConnectedSearch
                     isExpanded={this.state.searchExpanded}
                     toggleExpanded={this.toggleSearchExpanded}
                 />

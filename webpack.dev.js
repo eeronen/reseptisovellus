@@ -8,7 +8,7 @@ const CleanWebpackPlugin = require("clean-webpack-plugin");
 module.exports = merge(common, {
     devtool: "source-map",
     output: {
-        filename: "[hash].bundle.js",
+        filename: "main.bundle.js",
         path: path.join(__dirname, "build"),
     },
     plugins: [

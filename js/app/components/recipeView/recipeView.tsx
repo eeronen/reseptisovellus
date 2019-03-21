@@ -10,6 +10,8 @@ import { PortionControl } from "./portions";
 import { FavoriteControl } from "./favoriteControl";
 import { PortionDialog } from "./portionDialog";
 
+import { store } from "../../state";
+
 interface RecipeViewState {
     recipe: Recipe;
     portions: number;
@@ -42,7 +44,7 @@ export class RecipeView extends React.Component<{ recipeName: string }, RecipeVi
         const recipe = await getRecipe(this.props.recipeName);
         if (recipe) {
             this.setState({
-                recipe: recipe,
+                recipe,
                 portions: recipe.portions,
             });
             addToHistory(this.state.recipe.name);

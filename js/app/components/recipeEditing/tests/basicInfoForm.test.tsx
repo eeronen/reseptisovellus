@@ -3,24 +3,22 @@ import * as React from "react";
 import { expect } from "chai";
 import { shallow } from "enzyme";
 
-import { BasicInfoForm } from "../BasicInfoForm";
+import { BasicInfoForm, BasicInfoFormProps } from "../BasicInfoForm";
+
+const basicInfoFormProps: BasicInfoFormProps = {
+    name: "",
+    category: "",
+    cookingTime: 0,
+    portions: 0,
+    setCategory: _ => {},
+    setCookingTime: _ => {},
+    setName: _ => {},
+    setPortions: _ => {},
+};
 
 describe("basicInfoForm", () => {
     it("Should contain all fields for empty recipe", () => {
-        const wrapper = shallow(
-            <BasicInfoForm
-                recipe={{
-                    name: "",
-                    category: "",
-                    cookingTime: 0,
-                    portions: 0,
-                    ingredients: [],
-                    instructions: [],
-                    description: "",
-                }}
-                changeHandler={() => {}}
-            />
-        );
+        const wrapper = shallow(<BasicInfoForm {...basicInfoFormProps} />);
         expect(wrapper.find(".recipeform__input")).to.have.lengthOf(4);
         expect(wrapper.text()).to.contain("Reseptin nimi");
         expect(wrapper.text()).to.contain("Kategoria");

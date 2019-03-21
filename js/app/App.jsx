@@ -1,40 +1,49 @@
 import * as React from "react";
 import { HashRouter, Route, Link } from "react-router-dom";
 import { Menu } from "./components/menu/menu";
-import { CategoryList } from "./components/listViews/categoryList";
-import { RecipeList } from "./components/listViews/recipeList";
-import { RecipeView } from "./components/recipeView/recipeView";
-import { RecipeEditing } from "./components/recipeEditing/recipeEditing";
-import { ManageRecipes } from "./components/listViews/manageRecipesView";
+import { ConnectedCategoryList } from "./components/listViews/categoryList";
+import { ConnectedRecipeList } from "./components/listViews/recipeList";
+import { RecipeEditing, ConnectedRecipeEditing } from "./components/recipeEditing/recipeEditing";
+import { ConnectedManageRecipes } from "./components/listViews/manageRecipesView";
 import { PrivateRoute } from "./utils/PrivateRoute";
 import { LandingPage } from "./components/landingPage/landingPage";
 import { showErrorDialog } from "./commonComponents/modalDialog";
+import { Provider } from "react-redux";
+import { store } from "./state";
+import { getRecipes } from "./services/recipeservice";
+import { setAllRecipes } from "./state/actions";
+import { ConnectedRecipeView } from "./components/recipeView/reduxRecipeView";
 
 export class App extends React.Component {
     constructor(props) {
         super(props);
-        window.onerror = (msg) => {
+        window.onerror = msg => {
             console.error(msg);
-            showErrorDialog({header: "Tuntematon virhe", message: msg});
-        }
+            showErrorDialog({ header: "Tuntematon virhe", message: msg });
+        };
+        getRecipes().then(recipes => {
+            store.dispatch(setAllRecipes(recipes));
+        });
     }
 
     render() {
         return (
             <HashRouter hashType="slash">
                 <div className="main-content">
-                    <Menu />
-                    <div className="content-container">
-                        <Route exact path="/" component={LandingPage} />
-                        <Route exact path="/reseptit" component={CategoryList} />
-                        <Route path="/reseptit/:category" component={recipeListComponent} />
-                        <Route path="/resepti/:recipeName" component={recipeViewComponent} />
-                        <Route
-                            path="/reseptin-muokkaus/:recipeName"
-                            component={recipeEditingComponent}
-                        />
-                        <PrivateRoute path="/hallitse" component={ManageRecipes} />
-                    </div>
+                    <Provider store={store}>
+                        <Menu />
+                        <div className="content-container">
+                            <Route exact path="/" component={LandingPage} />
+                            <Route exact path="/reseptit" component={ConnectedCategoryList} />
+                            <Route path="/reseptit/:category" component={recipeListComponent} />
+                            <Route path="/resepti/:recipeName" component={recipeViewComponent} />
+                            <Route
+                                path="/reseptin-muokkaus/:recipeName"
+                                component={recipeEditingComponent}
+                            />
+                            <PrivateRoute path="/hallitse" component={ConnectedManageRecipes} />
+                        </div>
+                    </Provider>
                 </div>
             </HashRouter>
         );
@@ -42,13 +51,13 @@ export class App extends React.Component {
 }
 
 const recipeListComponent = ({ match }) => {
-    return <RecipeList category={match.params.category} />;
+    return <ConnectedRecipeList category={match.params.category} />;
 };
 
 const recipeViewComponent = ({ match }) => {
-    return <RecipeView recipeName={match.params.recipeName} />;
+    return <ConnectedRecipeView recipeName={match.params.recipeName} />;
 };
 
 const recipeEditingComponent = ({ match }) => {
-    return <RecipeEditing recipeName={match.params.recipeName} />;
+    return <ConnectedRecipeEditing recipeName={match.params.recipeName} />;
 };

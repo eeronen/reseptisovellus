@@ -1,0 +1,5 @@
+export const SET_RECIPE_NAME = "SET_RECIPE_NAME";
+export const SET_CATEGORY = "SET_CATEGORY";
+export const SET_PORTIONS = "SET_PORTIONS";
+export const SET_COOKING_TIME = "SET_COOKING_TIME";
+export const SET_DESCRIPTION = "SET_DESCRIPTION";

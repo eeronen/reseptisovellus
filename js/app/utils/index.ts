@@ -1,3 +1,5 @@
+export * from "./inputUtils";
+
 export function bindAll(thisObject: any, ...methods: string[]) {
     methods.forEach(
         methodName => (thisObject[methodName] = thisObject[methodName].bind(thisObject))

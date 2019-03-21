@@ -4,79 +4,106 @@ import { MoveButtons, RemoveButton } from "./recipeEditing";
 import { ValidatedInput } from "./validatedInput";
 import { noSpecialChars } from "./FormValidators";
 import { bindAll, classNames } from "../../utils";
+import { selectors, actions, store } from "../../state";
+import { IngredientFieldType } from "../../state/actions";
+import { connect } from "react-redux";
+import { FIELD_TYPES } from "../../state/editState/actionTypes";
 
-export interface IngredientListFormProps {
-    recipe: Recipe;
-    valueChangeHandler: Function;
-    addIngredient: Function;
+interface StateProps {
+    ingredients: Ingredient[];
+    editableIndex: number | undefined;
+}
+
+interface DispatchProps {
+    addIngredient: () => void;
+    addSubtitle: () => void;
+    setIngredient: (index: number, field: IngredientFieldType, value: string) => void;
+    moveIngredientUp: (index: number) => void;
+    moveIngredientDown: (index: number) => void;
+    setEditableIndex: (index: number) => void;
     removeIngredient: (index: number) => void;
-    moveIngredient: (index: number, direction: "up" | "down") => void;
 }
 
-export class IngredientListForm extends React.Component<IngredientListFormProps, any> {
-    constructor(props) {
-        super(props);
-        bindAll(this, "rowSelected", "moveIngredientHandler");
-        this.state = {
-            selectedRow: undefined,
-        };
-    }
+export type IngredientListFormProps = StateProps & DispatchProps;
 
-    rowSelected(index: number | undefined) {
-        this.setState({ selectedRow: index });
-    }
+const mapStateToProps = (state): StateProps => {
+    const recipe = selectors.getEditableRecipe(state);
+    const editableIndex = selectors.getEditableField(state, FIELD_TYPES.INGREDIENTS);
+    return {
+        ingredients: recipe.ingredients,
+        editableIndex,
+    };
+};
 
-    moveIngredientHandler(index, direction) {
-        this.setState({
-            selectedRow:
-                direction === "up"
-                    ? Math.max(index - 1, 0)
-                    : Math.min(index + 1, this.props.recipe.ingredients.length - 1),
-        });
-        this.props.moveIngredient(index, direction);
-    }
-
-    render() {
-        return (
-            <div className="recipeform-group ingredientlist">
-                <div className="recipeform-group__header">Ainekset:</div>
-                <IngredientLabels />
-                <IngredientsList
-                    ingredients={this.props.recipe.ingredients}
-                    valueChangeHandler={this.props.valueChangeHandler}
-                    removeIngredient={this.props.removeIngredient}
-                    moveIngredient={this.moveIngredientHandler}
-                    addIngredient={this.props.addIngredient}
-                    rowSelected={this.rowSelected}
-                    selectedRow={this.state.selectedRow}
-                />
-                <div className="recipeform__ingredient-buttons">
-                    <button
-                        className="recipeform-add-button"
-                        type="button"
-                        onClick={() => this.props.addIngredient(newSubtitle())}
-                    >
-                        Lisää alaotsikko
-                    </button>
-                    <button
-                        className="recipeform-add-button"
-                        type="button"
-                        onClick={() => this.props.addIngredient(newIngredient())}
-                    >
-                        Lisää aines
-                    </button>
-                </div>
+const mapDispatchToProps = (dispatch): DispatchProps => {
+    return {
+        addIngredient: () => dispatch(actions.addIngredient()),
+        addSubtitle: () => dispatch(actions.addSubtitle()),
+        setIngredient: (index, field, value) =>
+            dispatch(actions.setIngredient(index, field, value)),
+        moveIngredientUp: index => {
+            dispatch(actions.moveIngredientUp(index));
+            dispatch(actions.setEditableField(Math.max(0, index - 1), FIELD_TYPES.INGREDIENTS));
+        },
+        moveIngredientDown: index => {
+            dispatch(actions.moveIngredientDown(index));
+            const ingredientsLenght = selectors.getEditableRecipe(store.getState()).ingredients
+                .length;
+            dispatch(
+                actions.setEditableField(
+                    Math.min(ingredientsLenght - 1, index + 1),
+                    FIELD_TYPES.INGREDIENTS
+                )
+            );
+        },
+        setEditableIndex: index =>
+            dispatch(actions.setEditableField(index, FIELD_TYPES.INGREDIENTS)),
+        removeIngredient: index => dispatch(actions.removeIngredient(index)),
+    };
+};
+export const IngredientListForm: React.SFC<IngredientListFormProps> = props => {
+    return (
+        <div className="recipeform-group ingredientlist">
+            <div className="recipeform-group__header">Ainekset:</div>
+            <IngredientLabels />
+            <IngredientsList
+                ingredients={props.ingredients}
+                valueChangeHandler={props.setIngredient}
+                removeIngredient={props.removeIngredient}
+                moveIngredientUp={props.moveIngredientUp}
+                moveIngredientDown={props.moveIngredientDown}
+                addIngredient={props.addIngredient}
+                rowSelected={props.setEditableIndex}
+                selectedRow={props.editableIndex}
+            />
+            <div className="recipeform__ingredient-buttons">
+                <button className="recipeform-add-button" type="button" onClick={props.addSubtitle}>
+                    Lisää alaotsikko
+                </button>
+                <button
+                    className="recipeform-add-button"
+                    type="button"
+                    onClick={props.addIngredient}
+                >
+                    Lisää aines
+                </button>
             </div>
-        );
-    }
-}
+        </div>
+    );
+};
+
+export const ConnectedIngredientListForm = connect(
+    mapStateToProps,
+    mapDispatchToProps
+)(IngredientListForm);
 
 export interface IngredientListProps {
     ingredients: Ingredient[];
-    valueChangeHandler: any;
-    removeIngredient: any;
-    moveIngredient: (index: number, direction: "up" | "down") => void;
-    addIngredient: Function;
+    valueChangeHandler: (index: number, field: IngredientFieldType, value: string) => void;
+    removeIngredient: (index: number) => void;
+    moveIngredientUp: (index: number) => void;
+    moveIngredientDown: (index: number) => void;
+    addIngredient: () => void;
     rowSelected: (index: number | undefined) => void;
     selectedRow: number | undefined;
 }
@@ -90,7 +117,8 @@ function IngredientsList(props: IngredientListProps): any {
                     selected={selected}
                     index={index}
                     rowSelected={props.rowSelected}
-                    moveIngredient={props.moveIngredient}
+                    moveIngredientUp={props.moveIngredientUp}
+                    moveIngredientDown={props.moveIngredientDown}
                     removeIngredient={props.removeIngredient}
                     key={index}
                 >
@@ -101,7 +129,7 @@ function IngredientsList(props: IngredientListProps): any {
                         valueChangeHandler={props.valueChangeHandler}
                         onKeyDown={event => {
                             if (event.key === "Enter") {
-                                props.addIngredient(newIngredient());
+                                props.addIngredient();
                             }
                         }}
                         placeholder="Alaotsikko"
@@ -114,7 +142,8 @@ function IngredientsList(props: IngredientListProps): any {
                     selected={selected}
                     index={index}
                     rowSelected={props.rowSelected}
-                    moveIngredient={props.moveIngredient}
+                    moveIngredientUp={props.moveIngredientUp}
+                    moveIngredientDown={props.moveIngredientDown}
                     removeIngredient={props.removeIngredient}
                     key={index}
                 >
@@ -139,7 +168,7 @@ function IngredientsList(props: IngredientListProps): any {
                         valueChangeHandler={props.valueChangeHandler}
                         onKeyDown={event => {
                             if (event.key === "Enter") {
-                                props.addIngredient(newIngredient());
+                                props.addIngredient();
                             }
                         }}
                         placeholder=""
@@ -154,7 +183,8 @@ export const IngredientFormRow: React.SFC<{
     selected: boolean;
     index: number;
     rowSelected: (index: number) => void;
-    moveIngredient: (index: number, direction: "up" | "down") => void;
+    moveIngredientUp: (index: number) => void;
+    moveIngredientDown: (index: number) => void;
     removeIngredient: (index: number) => void;
 }> = props => {
     const ingredientClasses = classNames({
@@ -171,7 +201,11 @@ export const IngredientFormRow: React.SFC<{
             }}
         >
             {props.selected && (
-                <MoveButtons index={props.index} moveFunction={props.moveIngredient} />
+                <MoveButtons
+                    index={props.index}
+                    moveUpFunction={props.moveIngredientUp}
+                    moveDownFunction={props.moveIngredientDown}
+                />
             )}
             <div className="ingredient-row">{props.children}</div>
             {props.selected && (

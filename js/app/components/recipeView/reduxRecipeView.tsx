@@ -10,6 +10,7 @@ import { connect } from "react-redux";
 import { LoadingSpinner } from "../../commonComponents/loadSpinner";
 import { setPortionsMultiplierWithPortionsNumber } from "../../state/operations";
 import { FavoriteControl } from "./favoriteControl";
+import { addToHistory } from "../../utils/historyUtils";
 
 interface OwnProps {
     recipeName: string;
@@ -28,6 +29,7 @@ interface DispatchProps {
     setEditableIndex: (index: number) => void;
     setPortions: (portions: number) => void;
     resetEditMode: () => void;
+    resetPortions: () => void;
 }
 
 type RecipeViewProps = OwnProps & StateProps & DispatchProps;
@@ -69,12 +71,18 @@ const mapDispatchToProps = (dispatch, ownProps: OwnProps) => {
                 newPortions
             );
         },
+        resetPortions: () => {
+            dispatch(actions.setPortionsMultiplier(1));
+        },
     };
 };
 
 class RecipeView extends React.Component<RecipeViewProps, {}> {
-    componentDidMounts() {
-        this.props.setPortions(1);
+    componentDidUpdate(prevProps: RecipeViewProps) {
+        if (prevProps.recipeName !== this.props.recipeName) {
+            this.props.resetPortions();
+            addToHistory(this.props.recipeName);
+        }
     }
 
     render() {

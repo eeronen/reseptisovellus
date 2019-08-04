@@ -1,5 +1,10 @@
-@import './colors';
-@import './common';
+@import 'common';
+@import '../../styles/color-theme.scss';
+
+$navbar-hover-color:        $monocromatic-medium;
+$navbar-background-color:   #c3dde5;
+$navbar-item-background:    #e5f9ff;
+$dark-text-color: $grey-5;
 
 @keyframes dropMenuExpand {
     from {
@@ -16,7 +21,7 @@ nav {
         align-items: center;
         display: flex;
         flex: none;
-        background-color: $navbar-text-color;
+        background-color: $navbar-item-background;
         color: $dark-text-color;
         border-radius: 4px;
         margin: 0.4em;

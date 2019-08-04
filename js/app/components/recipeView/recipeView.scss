@@ -1,5 +1,12 @@
-@import 'colors';
 @import 'common';
+
+$recipe-view-header-color:          $monocromatic-dark;
+$portionchanger-background-color:   $monocromatic-light;
+$portionchanger-text-color:         $grey-4;
+$ingredient-subtitle-color:         $monocromatic-medium;
+$ingredient-quantity-color:         $grey-3;
+$description-background-color:      $monocromatic-light;
+$recipe-instruction-color:          black;
 
 ul {
     padding: 0;
@@ -19,7 +26,7 @@ ul {
         font-size: 1.25em;
         color: #999999;
         &.favorite {
-            color: $yellow-4;
+            color: $favourite-yellow;
         }
     }
 }

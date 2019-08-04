@@ -1,6 +1,8 @@
-@import 'colors';
 @import 'common';
 
+$recipelist-text-color:             $grey-4;
+$recipelist-active-color:           $monocromatic-light;
+$recipelist-hover-color:            $monocromatic-light;
 .recipe-list {
     list-style-type: none;
     padding: 0;
@@ -19,7 +21,7 @@
     cursor: pointer;
     position: relative;
     left: 0;
-    background-color: $recipelist-background-color;
+    background-color: $grey-light;
     color: $recipelist-text-color;
     margin-top: .5em;
     margin-bottom: .5em;

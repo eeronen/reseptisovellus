@@ -1,13 +1,22 @@
-@import 'colors';
 @import 'common';
+
+$edit-input-focus-border:                   $monocromatic-dark;
+$edit-input-focus-shadow:                   $monocromatic-medium;
+$edit-recipes-header-color:                 $monocromatic-dark;
+$edit-recipes-background-color:             $grey-0;
+$invalid-value-border-color:                $error-red;
+$edit-move-button-bg:                       $monocromatic-light;
+$edit-add-button-bg-color:                  $monocromatic-base;
+$edit-recipes-submit-button-bg:             $monocromatic-medium;
+$edit-recipes-reset-button-bg:              $grey-0;
 
 .ingredient-block, .instruction-block{
     display: flex;
     &--selected input {
-        background-color: $green-1;
+        background-color: $monocromatic-light;
     }
     &:hover input {
-        background-color: $grey-1;
+        background-color: $monocromatic-base;
     }
 }
 
@@ -33,8 +42,7 @@
 }
 
 .icon-container.icon-remove {
-    background-color: $red-3;
-    color: white;
+    color: $monocromatic-gray;
     cursor: pointer;
     margin: 0.4em;
     padding: 0.4em;
@@ -61,7 +69,7 @@
         background-color: $edit-recipes-reset-button-bg;
     }
     &.delete{
-        background-color: $edit-recipes-delete-button-bg;
+        background-color: initial;
     }
 }
 .movebutton{
@@ -124,10 +132,9 @@ label.recipeform-block{
         box-shadow: 0 0 2px 2px $edit-input-focus-shadow;
     }
     &.invalid{
-        background-color: $invalid-value-background-color;
         border-color: $invalid-value-border-color;
         &:focus{
-            box-shadow: 0 0 2px 2px $invalid-value-background-color;
+            box-shadow: 0 0 2px 2px $invalid-value-border-color;
             border-width: 2px;
             border-color: $invalid-value-border-color;        
         }

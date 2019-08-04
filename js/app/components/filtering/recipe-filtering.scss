@@ -1,6 +1,9 @@
-@import 'colors';
 @import 'common';
 
+
+$recipelist-text-color:             $grey-4;
+$recipelist-active-color:           $monocromatic-light;
+$recipelist-hover-color:            $monocromatic-light;
 .filter-content {
     margin-top: 1em;
     max-width: 20em;
@@ -11,7 +14,7 @@
     margin-top: 1em;
     height: 2em;
     border-radius: 0.5em;
-    border: 1px solid $blue-3;
+    border: 1px solid $monocromatic-medium;
     padding-left: 1em;
     &__list {
         list-style-type: none;
@@ -19,9 +22,9 @@
         &__container {
             position: absolute;
             z-index: 1000;
-            background-color: $blue-1;
+            background-color: $grey-0;
             width: 100%;
-            border: 1px solid $blue-3;
+            border: 1px solid $monocromatic-base;
             max-width: 20em;
             margin-right: 2em;
         }
@@ -31,7 +34,7 @@
         padding: 0.5em 0.8em;
         text-overflow: ellipsis;
         &:nth-child(odd) {
-            background-color: $blue-1-0;
+            background-color: $monocromatic-light;
         }
     }
 }
@@ -42,7 +45,7 @@
         align-items: center;
         display: flex;
         border-radius: 0.6em;
-        background-color: #dadada;
+        background-color: $monocromatic-light;
         margin: 0.2em;
         font-size: 0.8em;
         line-height: 0.8em
@@ -52,7 +55,7 @@
         flex-wrap: wrap;
     }
     &__remove {
-        background-color: $red-2;
+        background-color: $grey-2;
         display: flex;
         padding: 0.2em;
         width: 1em;
@@ -62,36 +65,7 @@
         margin-left: 0.5em;
         border-radius: 50%;
         &__icon {
-            color: $red-5;
-        }
-    }
-}
-
-.filter-menu{
-    border-style: solid;
-    border-width: 6px 2px 2px 2px;
-    border-radius: 4px;
-    padding: 1em;
-    border-color: $blue-3 $grey-1 $grey-1 $grey-1;
-    margin-top: 1em;
-    &__expand {
-        background-color: $blue-2;
-        padding: 0.75em;
-        display: inline-block;
-        border-radius: 5px;
-    }
-    &.hidden {
-        display: none;
-    }
-    &__buttons {
-        display: flex;
-        flex-direction: row-reverse;
-
-        &__empty {
-            display: inline-block;
-            padding: 0.75em;
-            border-radius: 5px;
-            background-color: $grey-2;
+            color: $grey-5;
         }
     }
 }
@@ -102,25 +76,6 @@
     width: 100%;
     max-width: 20em;
 
-    &__title {
-        display: flex;
-        font-size: 1.5em;
-        font-weight: bold;
-        color: $blue-3;
-        align-items: center;
-
-        &__icon {
-            width: 0.7em;
-            height: 0.7em;
-            padding: 0.4em;
-            border-width: 1px;
-            border-radius: 50%;
-            border-color: #666666;
-            border-style: solid;
-            margin-right: 0.5em;
-            transform: rotate(90deg);
-        }
-    }
     &.collapsed{
         & li {
             display: none;
@@ -128,45 +83,6 @@
         & .filter-list__title__icon {
             transform: rotate(0deg);
         }
-    }
-}
-
-.filter-item {
-    cursor: pointer;
-    position: relative;
-    left: 0;
-    background-color: $blue-1;
-    color: $blue-3;
-    margin-top: .5em;
-    margin-bottom: .5em;
-    margin-left: 3em;
-    border-radius: 0.2em;
-    padding: 0.7em 0.5em;
-
-    &.checked {
-        background-color: $blue-2;
-        color: $blue-4;
-
-        &:hover {
-            background-color: $blue-3;
-            color: $blue-5;
-            left: .1em;
-        }
-    }
-
-    &:hover {
-        color: $blue-5;
-        background-color: $blue-2;
-        left: .1em;
-    }
-
-    &:active {
-        background-color: $blue-3;
-    }
-
-    .text {
-        position: relative;
-        top: -3px;
     }
 }
 
@@ -181,8 +97,8 @@
             cursor: pointer;
             position: relative;
             left: 0;
-            background-color: $categorylist-background-color;
-            color: $categorylist-text-color;
+            background-color: $grey-light;
+            color: $recipelist-text-color;
             margin-top: .5em;
             margin-bottom: .5em;
             border-radius: 0.2em;
@@ -197,13 +113,13 @@
                 }
             }
             &:hover {
-                color: $categorylist-text-color;
-                background-color: $categorylist-hover-color;
+                color: $recipelist-text-color;
+                background-color: $recipelist-hover-color;
                 left: .1em;
             }
         
             &:active {
-                background-color: $categorylist-active-color
+                background-color: $recipelist-active-color
             }
         }
     }

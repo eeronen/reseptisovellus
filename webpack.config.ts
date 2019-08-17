@@ -1,15 +1,16 @@
-const path = require("path");
-const ExtractTextWebpackPlugin = require("extract-text-webpack-plugin");
-const CopyWebpackPlugin = require("copy-webpack-plugin");
+import { join } from "path";
+import * as CopyWebpackPlugin from "copy-webpack-plugin";
+import * as ExtractTextWebpackPlugin from "extract-text-webpack-plugin";
+import { Configuration } from "webpack";
 
-module.exports = {
-    entry: path.join(__dirname, "js", "index.js"),
+const config: Configuration = {
+    entry: join(__dirname, "js", "index.tsx"),
     output: {
         filename: "[hash].bundle.js",
-        path: path.join(__dirname, "build"),
+        path: join(__dirname, "build"),
     },
     module: {
-        loaders: [
+        rules: [
             {
                 test: /\.(jsx?)$/,
                 exclude: /node_modules/,
@@ -35,7 +36,7 @@ module.exports = {
                     {
                         loader: "file-loader",
                         options: {
-                            name: path.join("assets", "[hash].[ext]"),
+                            name: join("assets", "[hash].[ext]"),
                         },
                     },
                 ],
@@ -49,19 +50,21 @@ module.exports = {
     plugins: [
         new ExtractTextWebpackPlugin("[hash].styles.css"),
         new CopyWebpackPlugin([
-            path.join("js", "manifest.json"),
+            join("js", "manifest.json"),
             "favicon.png",
             {
-                from: path.join("js", "assets", "PWA-icon.png"),
+                from: join("js", "assets", "PWA-icon.png"),
                 to: "assets",
             },
             {
-                from: path.join("js", "api"),
-                to: "api"
-            }
-        ])
+                from: join("js", "api"),
+                to: "api",
+            },
+        ]),
     ],
     resolve: {
         extensions: [".js", ".jsx", ".ts", ".tsx", ".scss"],
     },
 };
+
+export default config;

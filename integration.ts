@@ -1,11 +1,9 @@
-const exec = require("child_process").exec;
-const spawn = require("child_process").spawn;
+const { exec, spawn } = require("child_process");
 const colors = require("colors");
 
 const buildTest = () => {
     return new Promise(resolve => {
         const buildProcess = exec("npm run build-test", () => resolve());
-        buildProcess.stdout.pipe(process.stdout);
         buildProcess.stderr.pipe(process.stderr);
     });
 };
@@ -32,17 +30,17 @@ const runTests = () => {
     try {
         process.stdout.write("Building: ");
         await buildTest();
-        console.log("OK".green);
+        console.log(colors.green("OK"));
         const server = startServer();
         console.log("Server started, running tests");
         server.stderr.pipe(process.stderr);
         await runTests();
-        console.log("Tests completed, closing...".yellow);
+        console.log(colors.yellow("Tests completed, closing..."));
         server.kill();
         process.exit();
         return;
     } catch (err) {
-        console.log("FAIL".red);
+        console.log(colors.red("FAIL"));
         console.log(err.message);
         process.exit(1);
     }

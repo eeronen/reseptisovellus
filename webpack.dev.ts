@@ -1,11 +1,11 @@
-const path = require("path");
-const merge = require("webpack-merge");
-const webpack = require("webpack");
-const common = require("./webpack.config.js");
-const HTMLWebpackPlugin = require("html-webpack-plugin");
-const CleanWebpackPlugin = require("clean-webpack-plugin");
+import * as path from "path";
+import * as merge from "webpack-merge";
+import * as webpack from "webpack";
+import * as common from "./webpack.config";
+import * as HTMLWebpackPlugin from "html-webpack-plugin";
+import * as CleanWebpackPlugin from "clean-webpack-plugin";
 
-module.exports = merge(common, {
+const devConfig: webpack.Configuration = merge(common, {
     devtool: "source-map",
     output: {
         filename: "main.bundle.js",
@@ -23,3 +23,5 @@ module.exports = merge(common, {
         }),
     ],
 });
+
+export default devConfig;

@@ -13,9 +13,15 @@ export const versions: Version[] = [
         features: ["Versionumerointi otettu käyttöön", "Mahdollisuus hakea reseptejä"],
     },
     {
-        releaseDate: "21.3.2018",
+        releaseDate: "21.3.2019",
         number: "1.1.0",
         name: "Bechamel",
-        features: ["Performanssiparannuksia"]
-    }
+        features: ["Performanssiparannuksia"],
+    },
+    {
+        releaseDate: "14.10.2019",
+        number: "1.2.0",
+        name: "",
+        features: ["Reseptin voi tallentaa välilehteen. Paina kirjanmerkin kuvaa reseptissä."],
+    },
 ];

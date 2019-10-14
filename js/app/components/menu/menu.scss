@@ -14,24 +14,22 @@ $dark-text-color: $grey-5;
     }
 }
 
-nav {
-    .navigation-bar__link {
-        padding: 10px 10px;
-        text-decoration: none;
-        align-items: center;
-        display: flex;
-        flex: none;
-        background-color: $navbar-item-background;
+.navigation-bar__link {
+    padding: 10px 10px;
+    text-decoration: none;
+    align-items: center;
+    display: flex;
+    flex: none;
+    background-color: $navbar-item-background;
+    color: $dark-text-color;
+    border-radius: 4px;
+    margin: 0.4em;
+    a:visited, a:link {
         color: $dark-text-color;
-        border-radius: 4px;
-        margin: 0.4em;
-        a:visited, a:link {
-            color: $dark-text-color;
-        }
-        a:hover {
-            color: $dark-text-color;
-            background-color: $navbar-hover-color;
-        }
+    }
+    a:hover {
+        color: $dark-text-color;
+        background-color: $navbar-hover-color;
     }
 }
 
@@ -39,6 +37,7 @@ nav {
     background-color: $navbar-background-color;
     padding: 0.7em;
     overflow: hidden;
+    display: flex;
     
     &__link-container.collapsed {
         display: none;
@@ -46,9 +45,11 @@ nav {
 
     &__link-container.expanded {
         height: auto;
+        overflow: hidden;
         display: flex;
         flex-direction: column;
-        margin-top: 1em;
+        padding: 1em;
+        background-color: $navbar-background-color;
         animation-name: dropMenuExpand;
         animation-duration: 0.5s;
         animation-timing-function: ease-out;
@@ -78,8 +79,7 @@ nav {
 }
 
 .search {
-    float: right;
-    width: 80%;
+    margin-left: auto;
 
     &__icon {
         float: right;
@@ -101,8 +101,9 @@ nav {
 
     &__results-list {
         list-style-type: none;
-        width: 100%;
-        float: left;
+        padding: 1em;
+        margin: 0;
+        background-color: $navbar-background-color;
         &.no-results {
             display: none;
         }
@@ -115,6 +116,30 @@ nav {
             background-color: initial;
         }
         a:visited, a:link {
+            color: $dark-text-color;
+        }
+    }
+}
+
+.tabs {
+    &__container {
+        display: flex;
+        margin-left: 2em;
+
+    }
+    &__tab {
+        background-color: $monocromatic-medium;
+        align-items: center;
+        border-radius: 0.5em;
+        width: 5em;
+        margin-right: 1em;
+        text-decoration: none; 
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        overflow: hidden;
+        padding: 0.5em;
+        display: inline-block;
+        &:visited, &:link {
             color: $dark-text-color;
         }
     }

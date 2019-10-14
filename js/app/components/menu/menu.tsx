@@ -1,7 +1,10 @@
 import * as React from "react";
 import { bindAll } from "../../utils";
-import { Search, ConnectedSearch } from "./search";
-import { NavigationLinks } from "./navigationLinks";
+import { ConnectedSearch } from "./search";
+import { NavigationLinks, NavigationIcon } from "./navigationLinks";
+import { ConnectedTabs } from "./tabs";
+import { ConnectedSearchResults } from "./searchResults";
+import { store, actions } from "../../state";
 
 interface MenuState {
     searchExpanded: boolean;
@@ -23,6 +26,7 @@ export class Menu extends React.Component<{}, MenuState> {
         this.setState({ navigationExpanded: false });
         if (this.state.searchExpanded) {
             this.setState({ searchExpanded: false });
+            store.dispatch(actions.setSearchValue(""));
             this.removeOutsideEventListener();
         } else {
             this.setState({ searchExpanded: true });
@@ -32,6 +36,7 @@ export class Menu extends React.Component<{}, MenuState> {
 
     toggleNavigationLinkExpanded() {
         this.setState({ searchExpanded: false });
+        store.dispatch(actions.setSearchValue(""));
         if (this.state.navigationExpanded) {
             this.setState({ navigationExpanded: false });
             this.removeOutsideEventListener();
@@ -50,7 +55,9 @@ export class Menu extends React.Component<{}, MenuState> {
     }
 
     handleOutsideClick(e) {
-        if (!e.target.closest(".navigation-bar")) {
+        if (!e.target.closest(".menu-wrapper")) {
+            store.dispatch(actions.setSearchValue(""));
+
             this.setState({
                 searchExpanded: false,
                 navigationExpanded: false,
@@ -60,16 +67,24 @@ export class Menu extends React.Component<{}, MenuState> {
 
     render() {
         return (
-            <nav className="navigation-bar">
-                <ConnectedSearch
-                    isExpanded={this.state.searchExpanded}
-                    toggleExpanded={this.toggleSearchExpanded}
-                />
+            <div className="menu-wrapper">
+                <nav className="navigation-bar">
+                    <NavigationIcon
+                        isExpanded={this.state.navigationExpanded}
+                        toggleExpanded={this.toggleNavigationLinkExpanded}
+                    />
+                    <ConnectedTabs />
+                    <ConnectedSearch
+                        isExpanded={this.state.searchExpanded}
+                        toggleExpanded={this.toggleSearchExpanded}
+                    />
+                </nav>
                 <NavigationLinks
                     isExpanded={this.state.navigationExpanded}
                     toggleExpanded={this.toggleNavigationLinkExpanded}
                 />
-            </nav>
+                <ConnectedSearchResults toggleExpanded={this.toggleSearchExpanded} />
+            </div>
         );
     }
 }

@@ -9,8 +9,8 @@ import { store, selectors, actions } from "../../state";
 import { connect } from "react-redux";
 import { LoadingSpinner } from "../../commonComponents/loadSpinner";
 import { setPortionsMultiplierWithPortionsNumber } from "../../state/operations";
-import { FavoriteControl } from "./favoriteControl";
 import { addToHistory } from "../../utils/historyUtils";
+import { ConnectedRecipeViewHeader } from "./recipeViewHeader";
 
 interface OwnProps {
     recipeName: string;
@@ -91,7 +91,7 @@ class RecipeView extends React.Component<RecipeViewProps, {}> {
         } else {
             return (
                 <div className="recipe-details__content">
-                    <RecipeViewHeader recipeName={this.props.recipeName} />
+                    <ConnectedRecipeViewHeader recipeName={this.props.recipeName} />
                     <PortionControl
                         portions={this.props.portions}
                         updatePortions={this.props.setPortions}
@@ -134,12 +134,3 @@ export const ConnectedRecipeView = connect(
     mapStateToProps,
     mapDispatchToProps
 )(RecipeView);
-
-export function RecipeViewHeader(props: { recipeName: string }) {
-    return (
-        <div className="recipe-details__header">
-            {props.recipeName}
-            <FavoriteControl recipeName={props.recipeName} />
-        </div>
-    );
-}

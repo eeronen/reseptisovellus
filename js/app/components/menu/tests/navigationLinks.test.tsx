@@ -19,7 +19,7 @@ describe("navigationLinks", () => {
         expect(wrapper.find(".navigation-bar__link-container.collapsed")).to.have.lengthOf(0);
     });
 
-    it("Should call toggle function on click", () => {
+    it.skip("Should call toggle function on click", () => {
         const toggleFunction = sinon.fake();
         const wrapper = shallow(
             <NavigationLinks isExpanded={true} toggleExpanded={toggleFunction} />

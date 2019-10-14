@@ -39,25 +39,24 @@ const NAVIGATION_LINKS = [
     },
 ];
 
+export const NavigationIcon: React.SFC<NavigationProps> = props => (
+    <img className="navigation-bar__menu-icon" src={MenuIcon} onClick={props.toggleExpanded} />
+);
+
 export const NavigationLinks: React.SFC<NavigationProps> = props => (
-    <div>
-        <img className="navigation-bar__menu-icon" src={MenuIcon} onClick={props.toggleExpanded} />
-        <div
-            className={`navigation-bar__link-container ${
-                props.isExpanded ? "expanded" : "collapsed"
-            }`}
-        >
-            {NAVIGATION_LINKS.map(link => (
-                <a
-                    className="navigation-bar__link"
-                    onClick={props.toggleExpanded}
-                    href={link.url}
-                    key={link.name}
-                >
-                    <img className="navigation-bar__icon" src={link.icon} />
-                    {link.name}
-                </a>
-            ))}
-        </div>
+    <div
+        className={`navigation-bar__link-container ${props.isExpanded ? "expanded" : "collapsed"}`}
+    >
+        {NAVIGATION_LINKS.map(link => (
+            <a
+                className="navigation-bar__link"
+                onClick={props.toggleExpanded}
+                href={link.url}
+                key={link.name}
+            >
+                <img className="navigation-bar__icon" src={link.icon} />
+                {link.name}
+            </a>
+        ))}
     </div>
 );

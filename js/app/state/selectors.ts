@@ -81,3 +81,11 @@ export function getEditableField(state: State, fieldType: FIELD_TYPES): number |
         return undefined;
     }
 }
+
+export function getTabs(state: State): string[] {
+    return state.appState.tabs;
+}
+
+export function getSearchValue(state: State): string {
+    return state.appState.searchValue;
+}

@@ -1,9 +1,9 @@
 import * as React from "react";
-import { HashRouter, Route, Link } from "react-router-dom";
+import { HashRouter, Route } from "react-router-dom";
 import { Menu } from "./components/menu/menu";
 import { ConnectedCategoryList } from "./components/listViews/categoryList";
 import { ConnectedRecipeList } from "./components/listViews/recipeList";
-import { RecipeEditing, ConnectedRecipeEditing } from "./components/recipeEditing/recipeEditing";
+import { ConnectedRecipeEditing } from "./components/recipeEditing/recipeEditing";
 import { ConnectedManageRecipes } from "./components/listViews/manageRecipesView";
 import { PrivateRoute } from "./utils/PrivateRoute";
 import { LandingPage } from "./components/landingPage/landingPage";
@@ -13,6 +13,7 @@ import { store } from "./state";
 import { getRecipes } from "./services/recipeservice";
 import { setAllRecipes } from "./state/actions";
 import { ConnectedRecipeView } from "./components/recipeView/reduxRecipeView";
+import { Calculator } from "./components/calculator/calculator";
 
 export class App extends React.Component {
     constructor(props) {
@@ -41,6 +42,7 @@ export class App extends React.Component {
                                 path="/reseptin-muokkaus/:recipeName"
                                 component={recipeEditingComponent}
                             />
+                            <Route path="/laskin" component={Calculator} />
                             <PrivateRoute path="/hallitse" component={ConnectedManageRecipes} />
                         </div>
                     </Provider>

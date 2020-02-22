@@ -34,15 +34,19 @@ const mapStateToProps = (state): StateProps => {
 const mapDispatchToProps = (): DispatchProps => {
     return {
         setName: event =>
-            handleInputChange(event, name => store.dispatch(actions.setRecipeName(name))),
+            handleInputChange(event, name => store.dispatch(actions.setRecipeName(name as string))),
         setCategory: event =>
-            handleInputChange(event, category => store.dispatch(actions.setCategory(category))),
+            handleInputChange(event, category =>
+                store.dispatch(actions.setCategory(category as string))
+            ),
         setCookingTime: event =>
             handleInputChange(event, cookingTime =>
-                store.dispatch(actions.setCoookingTime(cookingTime))
+                store.dispatch(actions.setCoookingTime(cookingTime as number))
             ),
         setPortions: event =>
-            handleInputChange(event, portions => store.dispatch(actions.setPortions(portions))),
+            handleInputChange(event, portions =>
+                store.dispatch(actions.setPortions(portions as number))
+            ),
     };
 };
 

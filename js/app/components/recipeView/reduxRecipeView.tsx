@@ -77,58 +77,47 @@ const mapDispatchToProps = (dispatch, ownProps: OwnProps) => {
     };
 };
 
-class RecipeView extends React.Component<RecipeViewProps, {}> {
-    componentDidUpdate(prevProps: RecipeViewProps) {
-        if (prevProps.recipeName !== this.props.recipeName) {
-            this.props.resetPortions();
-            addToHistory(this.props.recipeName);
-        }
-    }
+const RecipeView: React.FC<RecipeViewProps> = props => {
+    React.useEffect(() => {
+        props.resetPortions();
+        addToHistory(props.recipeName);
+    }, [props.recipeName]);
 
-    render() {
-        if (!this.props.recipesLoaded) {
-            return <LoadingSpinner />;
-        } else {
-            return (
-                <div className="recipe-details__content">
-                    <ConnectedRecipeViewHeader recipeName={this.props.recipeName} />
-                    <PortionControl
-                        portions={this.props.portions}
-                        updatePortions={this.props.setPortions}
+    if (!props.recipesLoaded) {
+        return <LoadingSpinner />;
+    } else {
+        return (
+            <div className="recipe-details__content">
+                <ConnectedRecipeViewHeader recipeName={props.recipeName} />
+                <PortionControl portions={props.portions} updatePortions={props.setPortions} />
+                <IngredientList
+                    ingredients={props.recipe.ingredients.map(ingredient => ({
+                        ...ingredient,
+                        quantity: ingredient.quantity * props.portionMultiplier,
+                    }))}
+                    showEditDialog={props.setEditableIndex}
+                />
+                <InstructionList instructions={props.recipe.instructions} />
+                {props.isInEditMode ? (
+                    <PortionDialog
+                        ingredientName={props.recipe.ingredients[props.editableIndex].name}
+                        cancelFn={props.resetEditMode}
+                        setFunction={newQuantity => {
+                            const originalQuantity =
+                                props.recipe.ingredients[props.editableIndex].quantity;
+                            const portionsOnRecipe = props.recipe.portions || 1;
+
+                            const newPortions = (newQuantity / originalQuantity) * portionsOnRecipe;
+
+                            props.setEditableIndex(undefined);
+                            props.setPortions(newPortions);
+                        }}
                     />
-                    <IngredientList
-                        ingredients={this.props.recipe.ingredients.map(ingredient => ({
-                            ...ingredient,
-                            quantity: ingredient.quantity * this.props.portionMultiplier,
-                        }))}
-                        showEditDialog={this.props.setEditableIndex}
-                    />
-                    <InstructionList instructions={this.props.recipe.instructions} />
-                    {this.props.isInEditMode ? (
-                        <PortionDialog
-                            ingredientName={
-                                this.props.recipe.ingredients[this.props.editableIndex].name
-                            }
-                            cancelFn={this.props.resetEditMode}
-                            setFunction={newQuantity => {
-                                const originalQuantity = this.props.recipe.ingredients[
-                                    this.props.editableIndex
-                                ].quantity;
-                                const portionsOnRecipe = this.props.recipe.portions || 1;
-
-                                const newPortions =
-                                    (newQuantity / originalQuantity) * portionsOnRecipe;
-
-                                this.props.setEditableIndex(undefined);
-                                this.props.setPortions(newPortions);
-                            }}
-                        />
-                    ) : null}
-                </div>
-            );
-        }
+                ) : null}
+            </div>
+        );
     }
-}
+};
 
 export const ConnectedRecipeView = connect(
     mapStateToProps,

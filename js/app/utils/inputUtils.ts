@@ -1,6 +1,6 @@
 export const handleInputChange = (
     event,
-    changeFunction: (input: string & number) => void
+    changeFunction: (input: string | number) => void
 ): void => {
     const target = event.target;
     const value = target.type === "checkbox" ? target.checked : target.value;

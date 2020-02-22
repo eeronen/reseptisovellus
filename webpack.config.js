@@ -1,5 +1,5 @@
 const path = require("path");
-const ExtractTextWebpackPlugin = require("extract-text-webpack-plugin");
+const MiniCssExtractPlugin = require("mini-css-extract-plugin");
 const CopyWebpackPlugin = require("copy-webpack-plugin");
 
 module.exports = {
@@ -9,24 +9,22 @@ module.exports = {
         path: path.join(__dirname, "build"),
     },
     module: {
-        loaders: [
+        rules: [
             {
-                test: /\.(jsx?)$/,
-                exclude: /node_modules/,
-                loader: "babel-loader",
-            },
-            {
-                test: /\.tsx?$/,
-                loaders: ["babel-loader", "ts-loader"],
+                test: /\.(tsx?|jsx?)$/,
+                loaders: ["ts-loader"],
                 exclude: /node_modules/,
             },
             {
                 test: /\.scss$/,
                 exclude: /node_modules/,
-                use: ExtractTextWebpackPlugin.extract({
-                    fallback: "style-loader",
-                    use: ["css-loader", "sass-loader"],
-                }),
+                use: [
+                    {
+                        loader: MiniCssExtractPlugin.loader,
+                    },
+                    "css-loader",
+                    "sass-loader",
+                ],
             },
             {
                 test: /\.(png|svg|jpg|gif)$/,
@@ -47,7 +45,7 @@ module.exports = {
         ],
     },
     plugins: [
-        new ExtractTextWebpackPlugin("[hash].styles.css"),
+        new MiniCssExtractPlugin({ filename: "[hash].styles.css" }),
         new CopyWebpackPlugin([
             path.join("js", "manifest.json"),
             "favicon.png",
@@ -57,9 +55,9 @@ module.exports = {
             },
             {
                 from: path.join("js", "api"),
-                to: "api"
-            }
-        ])
+                to: "api",
+            },
+        ]),
     ],
     resolve: {
         extensions: [".js", ".jsx", ".ts", ".tsx", ".scss"],

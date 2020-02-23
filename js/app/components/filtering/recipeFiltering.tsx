@@ -7,7 +7,7 @@ import { LoadingSpinner } from "../../commonComponents/loadSpinner";
 
 import { FilterInput } from "./filterInput";
 import { FilterList } from "./filterList";
-import { selectors, store, actions } from "../../state";
+import { selectors, store, actions, StoreState } from "../../state";
 import { connect } from "react-redux";
 
 interface OwnProps {}
@@ -27,7 +27,7 @@ interface DispatchProps {
 
 export type RecipeFilteringProps = OwnProps & StateProps & DispatchProps;
 
-const mapStateToProps = (state): StateProps & OwnProps => {
+const mapStateToProps = (state: StoreState): StateProps & OwnProps => {
     const recipes = selectors.getAllRecipes(state);
     const allIngredients = selectors.getAllIngredientNames(state);
     const ingredientList = reduceIngredients(allIngredients);
@@ -48,7 +48,7 @@ const mapDispatchToProps = (): DispatchProps => ({
     clearFilters: () => store.dispatch(actions.resetFilters()),
 });
 
-export const RecipeFiltering: React.SFC<RecipeFilteringProps> = props => {
+export const RecipeFiltering: React.FC<RecipeFilteringProps> = props => {
     if (props.isLoaded) {
         return (
             <div className="filter-content">

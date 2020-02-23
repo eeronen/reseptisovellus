@@ -1,6 +1,6 @@
 import * as React from "react";
 
-export const FilterList: React.SFC<{
+export const FilterList: React.FC<{
     filters: string[];
     removeFilter: (filter: string) => () => void;
 }> = ({ filters, removeFilter }) => {

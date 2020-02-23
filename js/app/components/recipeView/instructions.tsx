@@ -1,23 +1,25 @@
 import * as React from "react";
 
-export function InstructionList(props: { instructions: string[] }) {
-    return (
-        <ol>
-            <Instructions instructions={props.instructions} />
-        </ol>
-    );
-}
+export const InstructionList: React.FC<{ instructions: string[] }> = props => (
+    <ol>
+        <Instructions instructions={props.instructions} />
+    </ol>
+);
 
-function Instructions(props: { instructions: string[] }): any {
+const Instructions: React.FC<{ instructions: string[] }> = props => {
     if (props.instructions) {
-        return props.instructions.map((instruction, i) => {
-            return (
-                <li className="instructionsList__instruction" key={i}>
-                    {instruction}
-                </li>
-            );
-        });
+        return (
+            <>
+                {props.instructions.map((instruction, i) => {
+                    return (
+                        <li className="instructionsList__instruction" key={i}>
+                            {instruction}
+                        </li>
+                    );
+                })}
+            </>
+        );
     } else {
         return null;
     }
-}
+};

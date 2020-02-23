@@ -5,12 +5,13 @@ import { InstructionList } from "./instructions";
 import { PortionControl } from "./portions";
 import { PortionDialog } from "./portionDialog";
 
-import { store, selectors, actions } from "../../state";
+import { store, selectors, actions, StoreState } from "../../state";
 import { connect } from "react-redux";
 import { LoadingSpinner } from "../../commonComponents/loadSpinner";
 import { setPortionsMultiplierWithPortionsNumber } from "../../state/operations";
 import { addToHistory } from "../../utils/historyUtils";
 import { ConnectedRecipeViewHeader } from "./recipeViewHeader";
+import { Dispatch } from "redux";
 
 interface OwnProps {
     recipeName: string;
@@ -34,7 +35,7 @@ interface DispatchProps {
 
 type RecipeViewProps = OwnProps & StateProps & DispatchProps;
 
-const mapStateToProps = (state, ownProps: OwnProps) => {
+const mapStateToProps = (state: StoreState, ownProps: OwnProps) => {
     const recipeName = ownProps.recipeName;
     const recipe = selectors.getRecipeByName(state, recipeName) || new Recipe();
     const portionMultiplier = selectors.getPortionsMultiplier(state);
@@ -54,7 +55,7 @@ const mapStateToProps = (state, ownProps: OwnProps) => {
     };
 };
 
-const mapDispatchToProps = (dispatch, ownProps: OwnProps) => {
+const mapDispatchToProps = (dispatch: Dispatch, ownProps: OwnProps): DispatchProps => {
     const recipeName = ownProps.recipeName;
     return {
         setEditableIndex: index => {

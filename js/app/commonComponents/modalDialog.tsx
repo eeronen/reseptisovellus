@@ -6,7 +6,7 @@ interface IGenericDialog {
     message?: string;
 }
 
-export function showErrorDialog(error: IGenericDialog) {
+export const showErrorDialog = (error: IGenericDialog) => {
     const errorHeader = error.header || "Otsikko";
     const errorMessage = error.message || "Tuntematon virhe";
 
@@ -14,13 +14,13 @@ export function showErrorDialog(error: IGenericDialog) {
         <ErrorDialog header={errorHeader} message={errorMessage} />,
         document.getElementById("modal-root")
     );
-}
+};
 
-export function hideDialog() {
+export const hideDialog = () => {
     ReactDOM.render(null, document.getElementById("modal-root"));
-}
+};
 
-function ErrorDialog(props) {
+const ErrorDialog: React.FC<{ header: string; message: string }> = props => {
     return (
         <div className="modal-dialog__background">
             <div className="error-dialog">
@@ -36,16 +36,12 @@ function ErrorDialog(props) {
             </div>
         </div>
     );
-}
-
-function redirectToFrontpage() {
-    window.location.replace(window.location.origin);
-}
+};
 
 interface IModalDialog extends IGenericDialog {
-    primaryAction: Function;
+    primaryAction: () => void;
 }
-export function showModalDialog(props: IModalDialog) {
+export const showModalDialog = (props: IModalDialog) => {
     const headerText = props.header || "Imoitus";
     const messageText = props.message || "";
     const primaryAction = props.primaryAction || (() => {});
@@ -54,9 +50,13 @@ export function showModalDialog(props: IModalDialog) {
         <ModalDialog header={headerText} message={messageText} primaryAction={primaryAction} />,
         document.getElementById("modal-root")
     );
-}
+};
 
-function ModalDialog(props) {
+const ModalDialog: React.FC<{
+    header: string;
+    message: string;
+    primaryAction: () => void;
+}> = props => {
     const onPrimaryClick = () => {
         props.primaryAction();
         hideDialog();
@@ -76,27 +76,18 @@ function ModalDialog(props) {
             </div>
         </div>
     );
-}
+};
 
-const modalRoot = document.getElementById("modal-root");
+export const Modal: React.FC<{}> = props => {
+    const modalRoot = document.getElementById("modal-root");
+    const el = document.createElement("div");
+    modalRoot.appendChild(el);
 
-export class Modal extends React.Component {
-    el: any;
+    React.useEffect(() => {
+        return () => {
+            modalRoot.removeChild(el);
+        };
+    }, []);
 
-    constructor(props) {
-        super(props);
-        this.el = document.createElement("div");
-    }
-
-    componentDidMount() {
-        modalRoot.appendChild(this.el);
-    }
-
-    componentWillUnmount() {
-        modalRoot.removeChild(this.el);
-    }
-
-    render() {
-        return ReactDOM.createPortal(this.props.children, this.el);
-    }
-}
+    return ReactDOM.createPortal(props.children, el);
+};

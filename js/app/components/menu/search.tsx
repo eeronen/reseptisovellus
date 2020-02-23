@@ -1,10 +1,9 @@
 import * as React from "react";
-import { Link } from "react-router-dom";
 
 // @ts-ignore
 import * as SearchIcon from "../../../assets/icon-search.svg";
 import { connect } from "react-redux";
-import { selectors, store, actions } from "../../state";
+import { selectors, store, actions, StoreState } from "../../state";
 
 interface StateProps {
     isRecipesLoaded: boolean;
@@ -23,7 +22,7 @@ interface DispachProps {
 
 type SearchProps = StateProps & OwnProps;
 
-const mapStateToProps = (state, ownProps: OwnProps): SearchProps => {
+const mapStateToProps = (state: StoreState, ownProps: OwnProps): SearchProps => {
     const isRecipesLoaded = selectors.isRecipesLoaded(state);
     const recipeNames = selectors.getAllRecipeNames(state);
     const searchValue = selectors.getSearchValue(state);
@@ -41,41 +40,35 @@ const mapDispatchToProps = (): DispachProps => ({
     },
 });
 
-export class Search extends React.Component<SearchProps & StateProps & DispachProps, {}> {
-    private searchInput;
+export const Search: React.FC<SearchProps & StateProps & DispachProps> = props => {
+    const searchInput = React.createRef<HTMLInputElement>();
 
-    componentDidUpdate() {
-        if (this.props.isExpanded) {
-            this.searchInput.focus();
+    React.useEffect(() => {
+        if (props.isExpanded) {
+            searchInput.current.focus();
         }
-    }
+    }, [props.isExpanded]);
 
-    render() {
-        if (this.props.isExpanded) {
-            return (
-                <div className="search">
-                    <input
-                        className="search__input"
-                        value={this.props.searchValue}
-                        onChange={event => this.props.setSearchValue(event.target.value)}
-                        placeholder="Hae reseptejä..."
-                        ref={input => (this.searchInput = input)}
-                    />
-                </div>
-            );
-        } else {
-            return (
-                <div className="search">
-                    <img
-                        className="search__icon"
-                        src={SearchIcon}
-                        onClick={this.props.toggleExpanded}
-                    />
-                </div>
-            );
-        }
+    if (props.isExpanded) {
+        return (
+            <div className="search">
+                <input
+                    className="search__input"
+                    value={props.searchValue}
+                    onChange={event => props.setSearchValue(event.target.value)}
+                    placeholder="Hae reseptejä..."
+                    ref={searchInput}
+                />
+            </div>
+        );
+    } else {
+        return (
+            <div className="search">
+                <img className="search__icon" src={SearchIcon} onClick={props.toggleExpanded} />
+            </div>
+        );
     }
-}
+};
 
 export const ConnectedSearch = connect(
     mapStateToProps,

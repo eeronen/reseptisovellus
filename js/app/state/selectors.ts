@@ -1,33 +1,33 @@
 import { Recipe } from "../recipe";
-import { State } from "./reducer";
+import { StoreState } from "./reducer";
 import { BASIC_INGREDIENTS } from "../components/filtering/utils/filteringConstants";
 import { FIELD_TYPES } from "./editState/actionTypes";
 
-export function getEditableIndex(state: State): number {
+export function getEditableIndex(state: StoreState): number {
     return state.viewState.editableIndex;
 }
 
-export function getEditMode(state: State): boolean {
+export function getEditMode(state: StoreState): boolean {
     return state.viewState.editableIndex !== undefined;
 }
 
-export function getPortionsMultiplier(state: State): number {
+export function getPortionsMultiplier(state: StoreState): number {
     return state.viewState.portionMultiplier;
 }
 
-export function getAllRecipes(state): Recipe[] {
+export function getAllRecipes(state: StoreState): Recipe[] {
     return state.recipes;
 }
 
-export function getAllRecipeNames(state: State): string[] {
+export function getAllRecipeNames(state: StoreState): string[] {
     return state.recipes.map(recipe => recipe.name);
 }
 
-export function isRecipesLoaded(state: State): boolean {
+export function isRecipesLoaded(state: StoreState): boolean {
     return state.recipes.length > 0;
 }
 
-export function getRecipeByName(state: State, recipeName: String): Recipe {
+export function getRecipeByName(state: StoreState, recipeName: String): Recipe {
     if (state.recipes.length > 0) {
         return state.recipes.find(recipe => recipe.name === recipeName);
     } else {
@@ -35,7 +35,7 @@ export function getRecipeByName(state: State, recipeName: String): Recipe {
     }
 }
 
-export function getCategories(state: State): string[] {
+export function getCategories(state: StoreState): string[] {
     return (state.recipes as Recipe[]).reduce(
         (accum: string[], recipe) =>
             accum.includes(recipe.category) ? accum : [...accum, recipe.category],
@@ -43,7 +43,7 @@ export function getCategories(state: State): string[] {
     );
 }
 
-export function getRecipesWithCategory(state: State, category: string): string[] {
+export function getRecipesWithCategory(state: StoreState, category: string): string[] {
     if (category === "Kaikki") {
         return getAllRecipeNames(state);
     } else {
@@ -53,11 +53,11 @@ export function getRecipesWithCategory(state: State, category: string): string[]
     }
 }
 
-export function getAppliedFilters(state: State): string[] {
+export function getAppliedFilters(state: StoreState): string[] {
     return state.viewState.appliedFilters;
 }
 
-export function getAllIngredientNames(state: State): string[] {
+export function getAllIngredientNames(state: StoreState): string[] {
     return state.recipes
         .map(recipe => recipe.ingredients.map(ingredient => ingredient.name))
         .reduce((accum, ingredientlist) => accum.concat(ingredientlist), [] as string[])
@@ -70,11 +70,11 @@ export function getAllIngredientNames(state: State): string[] {
         });
 }
 
-export function getEditableRecipe(state: State): Recipe {
+export function getEditableRecipe(state: StoreState): Recipe {
     return state.editState.recipe;
 }
 
-export function getEditableField(state: State, fieldType: FIELD_TYPES): number | undefined {
+export function getEditableField(state: StoreState, fieldType: FIELD_TYPES): number | undefined {
     if (fieldType === state.editState.selectedField.field) {
         return state.editState.selectedField.index;
     } else {
@@ -82,10 +82,10 @@ export function getEditableField(state: State, fieldType: FIELD_TYPES): number |
     }
 }
 
-export function getTabs(state: State): string[] {
+export function getTabs(state: StoreState): string[] {
     return state.appState.tabs;
 }
 
-export function getSearchValue(state: State): string {
+export function getSearchValue(state: StoreState): string {
     return state.appState.searchValue;
 }

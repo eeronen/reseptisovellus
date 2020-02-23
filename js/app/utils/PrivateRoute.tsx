@@ -7,7 +7,7 @@ export class PrivateRoute extends React.Component<
     any,
     { isLoggedIn: boolean; isLoaded: boolean; isFirstTry: boolean }
 > {
-    constructor(props) {
+    constructor(props: any) {
         super(props);
         this.state = {
             isLoaded: false,

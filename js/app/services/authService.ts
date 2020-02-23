@@ -33,7 +33,7 @@ export function login(password: string) {
     });
 }
 
-export function checkTokenValidity(token) {
+export function checkTokenValidity(token: string) {
     if (environment.testing) {
         return new Promise((resolve, reject) => {
             if (token === "testToken") {

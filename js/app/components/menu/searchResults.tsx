@@ -1,7 +1,7 @@
 import * as React from "react";
 import { Link } from "react-router-dom";
 import { connect } from "react-redux";
-import { selectors } from "../../state";
+import { selectors, StoreState } from "../../state";
 
 interface OwnProps {
     toggleExpanded: () => void;
@@ -14,7 +14,7 @@ interface StateProps {
 
 type SearchProps = StateProps;
 
-const mapStateToProps = (state): SearchProps => {
+const mapStateToProps = (state: StoreState): SearchProps => {
     const searchValue = selectors.getSearchValue(state);
     const recipeNames = selectors.getAllRecipeNames(state);
     return {
@@ -23,7 +23,7 @@ const mapStateToProps = (state): SearchProps => {
     };
 };
 
-export const SearchResults: React.SFC<StateProps & OwnProps> = props => {
+export const SearchResults: React.FC<StateProps & OwnProps> = props => {
     if (props.searchValue === "") {
         return null;
     } else {

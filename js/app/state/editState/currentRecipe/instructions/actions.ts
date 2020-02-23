@@ -7,7 +7,7 @@ import {
     ADD_INSTRUCTION,
 } from "./actionTypes";
 
-export const setInstructions = instructions => ({
+export const setInstructions = (instructions: string[]) => ({
     type: SET_INSTRUCTIONS,
     payload: {
         instructions,

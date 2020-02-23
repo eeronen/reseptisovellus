@@ -1,72 +1,47 @@
 import * as React from "react";
 import * as ReactDOM from "react-dom";
 import { Recipe } from "../../recipe";
-import { getRecipe } from "../../services/recipeservice";
-import { showErrorDialog } from "../../commonComponents/modalDialog";
 import { IngredientList } from "./ingredients";
 import { InstructionList } from "./instructions";
+import { connect } from "react-redux";
+import { selectors } from "../../state";
 
-export function showEmbeddedRecipe(recipeName: string): void {
+export const showEmbeddedRecipe = (recipeName: string) => {
     ReactDOM.render(
-        <EmbeddedRecipe recipeName={recipeName} />,
+        <ConnectedEmbeddedRecipe recipeName={recipeName} />,
         document.getElementById("modal-root")
     );
-}
+};
 
-interface EmbeddedRecipeProps {
+interface OwnProps {
     recipeName: string;
 }
 
-interface EmbeddedRecipeState {
+interface StateProps {
     recipe: Recipe;
-    portions: number;
 }
 
-export class EmbeddedRecipe extends React.Component<EmbeddedRecipeProps, EmbeddedRecipeState> {
-    constructor(props) {
-        super(props);
-        this.state = {
-            recipe: new Recipe(),
-            portions: 1,
-        };
-        this.updateRecipe();
-    }
+type EmbeddedRecipeProps = OwnProps & StateProps;
 
-    async updateRecipe() {
-        const recipe = await getRecipe(this.props.recipeName);
-        if (recipe) {
-            this.setState({
-                recipe: recipe,
-                portions: recipe.portions,
-            });
-        } else {
-            showErrorDialog({
-                header: "Virhe",
-                message: `Reseptiä ${this.props.recipeName} ei löytynyt.`,
-            });
-        }
-    }
+export const EmbeddedRecipe: React.FC<EmbeddedRecipeProps> = props => (
+    <div className="modal-dialog__background">
+        <div className="modal-dialog">
+            <ul>
+                <IngredientList ingredients={props.recipe.ingredients} showEditDialog={() => {}} />
+            </ul>
+            <ul>
+                <InstructionList instructions={props.recipe.instructions} />
+            </ul>
+        </div>
+    </div>
+);
 
-    render() {
-        return (
-            <div className="modal-dialog__background">
-                <div className="modal-dialog">
-                    <ul>
-                        <IngredientList
-                            ingredients={this.state.recipe.ingredients}
-                            showEditDialog={() => {}}
-                        />
-                    </ul>
-                    <ul>
-                        <InstructionList instructions={this.state.recipe.instructions} />
-                    </ul>
-                </div>
-            </div>
-        );
-    }
-}
+const mapStateToProps = (state, ownProps: OwnProps): StateProps => {
+    const recipe = selectors.getRecipeByName(state, ownProps.recipeName) || new Recipe();
 
-function bindAll(object: any, ...methods: string[]) {
-    methods.forEach(methodName => (object[methodName] = object[methodName].bind(object)));
-    return object;
-}
+    return {
+        recipe,
+    };
+};
+
+export const ConnectedEmbeddedRecipe = connect(mapStateToProps)(EmbeddedRecipe);

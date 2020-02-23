@@ -1,12 +1,11 @@
 import * as React from "react";
-import { Recipe } from "../../recipe";
 import { MoveButtons } from "./recipeEditing";
 import { RemoveButton } from "./recipeEditing";
 import { ValidatedInput } from "./validatedInput";
 import { noSpecialChars, notEmpty } from "./FormValidators";
 import { classNames } from "../../utils";
 import { getEditableRecipe, getEditableField } from "../../state/selectors";
-import { store, actions, selectors } from "../../state";
+import { store, actions, selectors, StoreState } from "../../state";
 import { connect } from "react-redux";
 import { FIELD_TYPES } from "../../state/editState/actionTypes";
 
@@ -16,17 +15,17 @@ interface StateProps {
 }
 
 interface DispatchProps {
-    setInstruction: any;
-    removeInstruction: any;
-    moveInstructionUp: any;
-    moveInstructionDown: any;
-    setSelectedInstruction: any;
-    addInstruction: any;
+    setInstruction: (index: number, value: string) => void;
+    removeInstruction: (index: number) => void;
+    moveInstructionUp: (index: number) => void;
+    moveInstructionDown: (index: number) => void;
+    setSelectedInstruction: (index: number) => void;
+    addInstruction: () => void;
 }
 
 export type InstructionListFormProps = StateProps & DispatchProps;
 
-const mapStateToProps = (state): StateProps => {
+const mapStateToProps = (state: StoreState): StateProps => {
     const recipe = getEditableRecipe(state);
     const editableIndex = getEditableField(state, FIELD_TYPES.INSTRUCTIONS);
     return {
@@ -63,20 +62,24 @@ const mapDispatchToProps = (): DispatchProps => {
     };
 };
 
-export const InstructionListForm: React.SFC<InstructionListFormProps> = props => {
+export const InstructionListForm: React.FC<InstructionListFormProps> = props => {
     return (
         <div className="recipeform-group ingredientlist">
             <div className="recipeform-group__header">Työvaiheet:</div>
-            <InstructionList
-                instructions={props.instructions}
-                valueChangeHandler={props.setInstruction}
-                removeInstruction={props.removeInstruction}
-                moveInstructionUp={props.moveInstructionUp}
-                moveInstructionDown={props.moveInstructionDown}
-                addInstruction={props.addInstruction}
-                setSelectedInstruction={props.setSelectedInstruction}
-                selectedInstruction={props.editableIndex}
-            />
+            {props.instructions.map((instruction, index) => (
+                <InstructionListItem
+                    index={index}
+                    instruction={instruction}
+                    valueChangeHandler={props.setInstruction}
+                    removeInstruction={props.removeInstruction}
+                    moveInstructionUp={props.moveInstructionUp}
+                    moveInstructionDown={props.moveInstructionDown}
+                    addInstruction={props.addInstruction}
+                    setSelectedInstruction={props.setSelectedInstruction}
+                    selectedInstruction={props.editableIndex}
+                    key={index}
+                />
+            ))}
             <button className="recipeform-add-button" type="button" onClick={props.addInstruction}>
                 Lisää työvaihe
             </button>
@@ -90,7 +93,8 @@ export const ConnectedInstructionListForm = connect(
 )(InstructionListForm);
 
 type InstructionListProps = {
-    instructions: string[];
+    instruction: string;
+    index: number;
     valueChangeHandler: any;
     removeInstruction: any;
     moveInstructionUp: any;
@@ -100,42 +104,46 @@ type InstructionListProps = {
     selectedInstruction: number | undefined;
 };
 
-function InstructionList(props: InstructionListProps): any {
-    return props.instructions.map((instruction: string, index: number) => {
-        const selected = props.selectedInstruction === index;
-        const instructionClasses = classNames({
-            "instruction-block": true,
-            "instruction-block--selected": selected,
-        });
-        return (
-            <div
-                className={instructionClasses}
-                key={index}
-                tabIndex={-1}
-                onFocus={() => props.setSelectedInstruction(index)}
-            >
-                {selected && (
-                    <MoveButtons
-                        index={index}
-                        moveUpFunction={props.moveInstructionUp}
-                        moveDownFunction={props.moveInstructionDown}
-                    />
-                )}
-                <div className="recipeform-instruction-group">
-                    <ValidatedInput
-                        className="recipeform__input instruction-field"
-                        onChange={event => props.valueChangeHandler(index, event.target.value)}
-                        value={instruction}
-                        onKeyDown={event => {
-                            if (event.key === "Enter") {
-                                props.addInstruction();
-                            }
-                        }}
-                        validators={[noSpecialChars, notEmpty]}
-                    />
-                </div>
-                {selected && <RemoveButton removeFunction={() => props.removeInstruction(index)} />}
-            </div>
-        );
+const InstructionListItem: React.FC<InstructionListProps> = props => {
+    const isSelected = props.selectedInstruction === props.index;
+    const instructionClasses = classNames({
+        "instruction-block": true,
+        "instruction-block--selected": isSelected,
     });
-}
+    return (
+        <div
+            className={instructionClasses}
+            tabIndex={-1}
+            onFocus={() => props.setSelectedInstruction(props.index)}
+        >
+            {isSelected && (
+                <MoveButtons
+                    index={props.index}
+                    moveUpFunction={props.moveInstructionUp}
+                    moveDownFunction={props.moveInstructionDown}
+                />
+            )}
+            <div className="recipeform-instruction-group">
+                <ValidatedInput
+                    className="recipeform__input instruction-field"
+                    onChange={event =>
+                        props.valueChangeHandler(
+                            props.index,
+                            (event.target as HTMLInputElement).value
+                        )
+                    }
+                    value={props.instruction}
+                    onKeyDown={event => {
+                        if (event.key === "Enter") {
+                            props.addInstruction();
+                        }
+                    }}
+                    validators={[noSpecialChars, notEmpty]}
+                />
+            </div>
+            {isSelected && (
+                <RemoveButton removeFunction={() => props.removeInstruction(props.index)} />
+            )}
+        </div>
+    );
+};

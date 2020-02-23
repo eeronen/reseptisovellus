@@ -6,47 +6,35 @@ import {
     getLastSeenVersion,
 } from "../../utils/versionUtils";
 
-export class VersionInfo extends React.Component<{}, { isLatestSeen: boolean }> {
-    constructor(props) {
-        super(props);
-        this.state = {
-            isLatestSeen: isLatestVersionSeen(),
-        };
-        this.versionInfoSeen = this.versionInfoSeen.bind(this);
+export const VersionInfo: React.FC<{}> = () => {
+    const [isLatestSeen, setLatestSeen] = React.useState(isLatestVersionSeen());
+
+    if (!isLatestSeen) {
+        return (
+            <div className="landing-page__version-info">
+                <VersionInfoHeader />
+                <VersionInfoBody />
+                <button
+                    className="landing-page__version-info__ok-button"
+                    onClick={() => {
+                        markLatestVersionAsSeen();
+                        setLatestSeen(true);
+                    }}
+                >
+                    Asia selvä!
+                </button>
+            </div>
+        );
+    } else {
+        return null;
     }
+};
 
-    versionInfoSeen() {
-        markLatestVersionAsSeen();
-        this.setState({ isLatestSeen: true });
-    }
+const VersionInfoHeader: React.FC<{}> = () => (
+    <div className="landing-page__version-info__header">Reseptisovellusta on päivitetty</div>
+);
 
-    render() {
-        if (!this.state.isLatestSeen) {
-            return (
-                <div className="landing-page__version-info">
-                    <VersionInfoHeader />
-                    <VersionInfoBody />
-                    <button
-                        className="landing-page__version-info__ok-button"
-                        onClick={this.versionInfoSeen}
-                    >
-                        Asia selvä!
-                    </button>
-                </div>
-            );
-        } else {
-            return null;
-        }
-    }
-}
-
-function VersionInfoHeader() {
-    return (
-        <div className="landing-page__version-info__header">Reseptisovellusta on päivitetty</div>
-    );
-}
-
-function VersionInfoBody() {
+const VersionInfoBody: React.FC<{}> = () => {
     const features = getNewFeaturesSince(getLastSeenVersion());
     return (
         <div className="landing-page__version-info__body">
@@ -63,4 +51,4 @@ function VersionInfoBody() {
             </ul>
         </div>
     );
-}
+};

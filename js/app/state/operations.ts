@@ -1,12 +1,13 @@
 import { selectors, actions } from ".";
 import { Recipe } from "../recipe";
 import { initializeEditableRecipe } from "./actions";
-import { State } from "./reducer";
+import { StoreState } from "./reducer";
 import { getRecipeByName } from "./selectors";
+import { Dispatch } from "redux";
 
 export const setPortionsMultiplierWithPortionsNumber = (
-    dispatch,
-    state,
+    dispatch: Dispatch,
+    state: StoreState,
     recipeName: string,
     newPortions: number
 ) => {
@@ -20,7 +21,7 @@ export const setPortionsMultiplierWithPortionsNumber = (
     }
 };
 
-export const resetEditableRecipe = (dispatch, state: State, recipeName: string) => {
+export const resetEditableRecipe = (dispatch: Dispatch, state: StoreState, recipeName: string) => {
     if (recipeName === "uusi") {
         dispatch(initializeEditableRecipe(new Recipe()));
     } else {

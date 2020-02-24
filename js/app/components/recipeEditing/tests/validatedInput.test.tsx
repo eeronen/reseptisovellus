@@ -7,7 +7,7 @@ import { ValidatedInput, getValidationErrors } from "../validatedInput";
 
 describe("validatedInput", () => {
     it("Should not display errors when valid", () => {
-        const validator = input => ({ isValid: true, message: "" });
+        const validator = (_: any) => ({ isValid: true, message: "" });
         const wrapper = mount(
             <ValidatedInput
                 className="inputClass"
@@ -21,7 +21,7 @@ describe("validatedInput", () => {
     });
 
     it("Should display errors", () => {
-        const validator = input => ({ isValid: false, message: "errormessage" });
+        const validator = (_: any) => ({ isValid: false, message: "errormessage" });
         const wrapper = mount(
             <ValidatedInput
                 className="inputClass"
@@ -36,9 +36,9 @@ describe("validatedInput", () => {
 
     it("Should concatenate errors", () => {
         const validators = [
-            input => ({ isValid: false, message: "errormessage1" }),
-            input => ({ isValid: true, message: "" }),
-            input => ({ isValid: false, message: "errormessage2" }),
+            (_: any) => ({ isValid: false, message: "errormessage1" }),
+            (_: any) => ({ isValid: true, message: "" }),
+            (_: any) => ({ isValid: false, message: "errormessage2" }),
         ];
         const errors = getValidationErrors(validators, "");
         expect(errors).to.equal("errormessage1. errormessage2");

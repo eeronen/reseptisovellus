@@ -44,7 +44,7 @@ export const FilterInput: React.FC<FilterInputProps> = props => {
     );
 };
 
-const getSuggestions = (ingredients: string[], searchValue: string): string[] => {
+export const getSuggestions = (ingredients: string[], searchValue: string): string[] => {
     return ingredients.filter(ingredient =>
         ingredient.toLowerCase().includes(searchValue.toLowerCase())
     );

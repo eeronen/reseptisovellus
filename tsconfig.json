@@ -6,7 +6,9 @@
     "allowJs": true,
     "outDir": "build",
     "jsx": "react",
-    "moduleResolution": "node"
+    "moduleResolution": "node",
+    "noImplicitAny": true,
+    "noUnusedLocals": true
   },
   "include": [
     "./js/typings.d.ts"

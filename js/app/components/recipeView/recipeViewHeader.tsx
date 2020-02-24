@@ -1,12 +1,13 @@
 import * as React from "react";
 
-import { selectors, actions } from "../../state";
+import { selectors, actions, StoreState } from "../../state";
 import { connect } from "react-redux";
 import { FavoriteControl } from "./favoriteControl";
 //@ts-ignore
 import * as Bookmark from "../../../assets/icon-bookmark.svg";
 //@ts-ignore
 import * as UncheckedBookmark from "../../../assets/icon-bookmark-unchecked.svg";
+import { Dispatch } from "redux";
 
 interface OwnProps {
     recipeName: string;
@@ -23,14 +24,14 @@ interface DispatchProps {
 
 type RecipeViewHeaderProps = OwnProps & StateProps & DispatchProps;
 
-const mapStateToProps = (state, ownProps: OwnProps): StateProps => {
+const mapStateToProps = (state: StoreState, ownProps: OwnProps): StateProps => {
     const tabs = selectors.getTabs(state);
     return {
         isTabbed: tabs.includes(ownProps.recipeName),
     };
 };
 
-const mapDispatchToProps = (dispatch, ownProps: OwnProps): DispatchProps => {
+const mapDispatchToProps = (dispatch: Dispatch, ownProps: OwnProps): DispatchProps => {
     const recipeName = ownProps.recipeName;
     return {
         addTab: () => {

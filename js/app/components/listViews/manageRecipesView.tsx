@@ -1,6 +1,6 @@
 import * as React from "react";
 import { Link } from "react-router-dom";
-import { selectors } from "../../state";
+import { selectors, StoreState } from "../../state";
 import { LoadingSpinner } from "../../commonComponents/loadSpinner";
 import { connect } from "react-redux";
 
@@ -15,7 +15,7 @@ interface DispatchProps {}
 
 type RecipeListProps = OwnProps & StateProps & DispatchProps;
 
-function mapStateToProps(state): StateProps {
+function mapStateToProps(state: StoreState): StateProps {
     const recipes = selectors.getAllRecipeNames(state);
     const isLoaded = selectors.isRecipesLoaded(state);
     return {
@@ -24,7 +24,7 @@ function mapStateToProps(state): StateProps {
     };
 }
 
-export const ManageRecipes: React.SFC<RecipeListProps> = props => {
+export const ManageRecipes: React.FC<RecipeListProps> = props => {
     if (!props.isLoaded) {
         return <LoadingSpinner />;
     } else {
@@ -41,12 +41,14 @@ export const ConnectedManageRecipes = connect(
     undefined
 )(ManageRecipes);
 
-export function ManageRecipesListItems(props: { recipes: string[] }): any {
-    return props.recipes.map((name, i) => (
-        <li className="recipelist-item" key={i}>
-            <Link to={"/reseptin-muokkaus/" + name} className="recipelist-item__link">
-                {name}
-            </Link>
-        </li>
-    ));
-}
+export const ManageRecipesListItems: React.FC<{ recipes: string[] }> = props => (
+    <>
+        {props.recipes.map((name, i) => (
+            <li className="recipelist-item" key={i}>
+                <Link to={"/reseptin-muokkaus/" + name} className="recipelist-item__link">
+                    {name}
+                </Link>
+            </li>
+        ))}
+    </>
+);

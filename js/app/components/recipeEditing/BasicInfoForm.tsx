@@ -3,7 +3,7 @@ import { CATEGORIES } from "../../constants";
 import { noSpecialChars, notEmpty, isNumeric, isPositive } from "./FormValidators";
 import { ValidatedInput } from "./validatedInput";
 import { getEditableRecipe } from "../../state/selectors";
-import { store, actions } from "../../state";
+import { store, actions, StoreState } from "../../state";
 import { connect } from "react-redux";
 import { handleInputChange } from "../../utils";
 
@@ -15,13 +15,13 @@ interface StateProps {
 }
 
 interface DispatchProps {
-    setName: any;
-    setCategory: any;
-    setCookingTime: any;
-    setPortions: any;
+    setName: (event: React.KeyboardEvent<HTMLInputElement>) => void;
+    setCategory: (event: React.ChangeEvent<HTMLSelectElement>) => void;
+    setCookingTime: (event: React.KeyboardEvent<HTMLInputElement>) => void;
+    setPortions: (event: React.KeyboardEvent<HTMLInputElement>) => void;
 }
 
-const mapStateToProps = (state): StateProps => {
+const mapStateToProps = (state: StoreState): StateProps => {
     const recipe = getEditableRecipe(state);
     return {
         name: recipe.name,
@@ -52,7 +52,7 @@ const mapDispatchToProps = (): DispatchProps => {
 
 export type BasicInfoFormProps = StateProps & DispatchProps;
 
-export const BasicInfoForm: React.SFC<BasicInfoFormProps> = props => {
+export const BasicInfoForm: React.FC<BasicInfoFormProps> = props => {
     return (
         <div className="recipeform-group recipeform_basic-info">
             <label className="recipeform-block">

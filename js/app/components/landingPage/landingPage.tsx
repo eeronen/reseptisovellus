@@ -6,41 +6,25 @@ import { getHistory } from "../../utils/historyUtils";
 import * as Logo from "../../../assets/icon-main.svg";
 import { VersionInfo } from "./versionInfo";
 
-interface LandingPageProps {}
-interface LandingPageState {
-    favorites: string[];
-    history: string[];
-}
+export const LandingPage: React.FC<{}> = () => {
+    return (
+        <div className="landing-page__container">
+            <LandingPageTitle />
+            <VersionInfo />
+            <FavoriteList favorites={getFavorites()} />
+            <HistoryList history={getHistory()} />
+        </div>
+    );
+};
 
-export class LandingPage extends React.Component<LandingPageProps, LandingPageState> {
-    constructor(props) {
-        super(props);
-        this.state = {
-            favorites: getFavorites(),
-            history: getHistory(),
-        };
-    }
-
-    render() {
-        return (
-            <div className="landing-page__container">
-                <LandingPageTitle />
-                <VersionInfo />
-                <FavoriteList favorites={this.state.favorites} />
-                <HistoryList history={this.state.history} />
-            </div>
-        );
-    }
-}
-
-export const LandingPageTitle: React.SFC<{}> = () => (
+export const LandingPageTitle: React.FC<{}> = () => (
     <a className="landing-page__title__container" href="#/reseptit">
         <img className="landing-page__title__logo" src={Logo} />
         <div className="landing-page__title__title">Reseptivihko</div>
     </a>
 );
 
-export const FavoriteList: React.SFC<{ favorites: string[] }> = props => (
+export const FavoriteList: React.FC<{ favorites: string[] }> = props => (
     <div className="landing-page__favorites__container">
         <ul className="landing-page__favorites__list">
             <div className="landing-page__favorites__list__title">Omat suosikit</div>
@@ -61,7 +45,7 @@ export const FavoriteList: React.SFC<{ favorites: string[] }> = props => (
     </div>
 );
 
-export const HistoryList: React.SFC<{ history: string[] }> = props => (
+export const HistoryList: React.FC<{ history: string[] }> = props => (
     <div className="landing-page__history__container">
         <ul className="landing-page__history__list">
             <div className="landing-page__history__list__title">Viimeksi katsotut</div>

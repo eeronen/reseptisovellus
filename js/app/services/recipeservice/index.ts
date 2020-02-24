@@ -124,7 +124,7 @@ export function getRecipesWithCategory(category: string): Promise<Recipe[]> {
         .catch(handleError);
 }
 
-export async function getRecipe(name) {
+export async function getRecipe(name: string) {
     try {
         const recipes = await getRecipes();
         return recipes.find(recipe => recipe.name === name);

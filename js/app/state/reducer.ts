@@ -29,4 +29,4 @@ export const applicationState = combineReducers({
     appState,
 });
 
-export type State = ReturnType<typeof applicationState>;
+export type StoreState = ReturnType<typeof applicationState>;

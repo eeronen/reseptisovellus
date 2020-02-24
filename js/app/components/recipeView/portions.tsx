@@ -1,7 +1,7 @@
 import * as React from "react";
 import { RoundToOneDecimal } from "../../utils/maths";
 
-export function PortionControl(props: { portions: number; updatePortions: Function }): JSX.Element {
+export const PortionControl: React.FC<{ portions: number; updatePortions: Function }> = props => {
     const handlePlusClick = () => {
         Number.isInteger(props.portions)
             ? props.updatePortions(props.portions + 1)
@@ -27,4 +27,4 @@ export function PortionControl(props: { portions: number; updatePortions: Functi
             </div>
         </div>
     );
-}
+};

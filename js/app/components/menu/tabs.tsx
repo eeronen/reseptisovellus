@@ -1,7 +1,7 @@
 import * as React from "react";
 
 import { connect } from "react-redux";
-import { selectors } from "../../state";
+import { selectors, StoreState } from "../../state";
 import { Link } from "react-router-dom";
 
 interface StateProps {
@@ -10,7 +10,7 @@ interface StateProps {
 
 type TabProps = StateProps;
 
-const mapStateToProps = (state): TabProps => {
+const mapStateToProps = (state: StoreState): TabProps => {
     const tabs = selectors.getTabs(state);
     return {
         tabs,

@@ -85,6 +85,14 @@ ul {
         color: $ingredient-quantity-color;
         font-weight: bold;
         cursor: pointer;
+        &--input {
+            border: 1px solid $monocromatic-medium;
+            border-radius: 4px;
+            width: 60px;
+            min-width: 60px;
+            margin-right: 28px;
+            padding-left: 0.5em;
+        }
     }
 
     &__ingredient-container {

@@ -12,7 +12,8 @@ if ($hashed == $correct) {
     $token = create_token();
     $sql = "INSERT INTO `AUTH_TOKENS` (`token`) VALUES ('{$token}')";
     mysqli_query($connection, $sql);
-    echo $token;
+    setcookie("auth_token", $token, time() + 60*60*24*365, "/");
+    echo "Log in successful";
 } else {
     http_response_code(401);
     echo "login failed";

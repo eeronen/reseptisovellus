@@ -1,12 +1,9 @@
-<?php require "utils/connection.php";
+<?php
+require "utils/token.php";
+
 header('Access-Control-Allow-Origin: *');
 
-$token = $_POST["auth_token"];
-
-$sql = "SELECT 1 FROM `AUTH_TOKENS` WHERE token = '{$token}'";
-$result = mysqli_query($connection, $sql);
-
-if (mysqli_num_rows($result) > 0) {
+if (isset($_COOKIE["auth_token"]) && check_token($_COOKIE["auth_token"])) {
     echo "token valid";
 } else {
     http_response_code(401);

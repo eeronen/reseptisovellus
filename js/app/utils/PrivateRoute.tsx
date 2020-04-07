@@ -1,7 +1,7 @@
 import * as React from "react";
 import { Route } from "react-router-dom";
 import { bindAll } from "../utils";
-import { login, checkTokenValidity } from "../services/authService";
+import { login, checkAuthentication } from "../services/authService";
 
 export class PrivateRoute extends React.Component<
     any,
@@ -22,7 +22,7 @@ export class PrivateRoute extends React.Component<
 
     async checkAuthenthication() {
         try {
-            const isValid = await checkTokenValidity(localStorage.getItem("auth_token"));
+            const isValid = await checkAuthentication();
             this.setState({
                 isLoaded: true,
                 isLoggedIn: isValid,

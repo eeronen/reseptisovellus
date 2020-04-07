@@ -3,7 +3,7 @@ const merge = require("webpack-merge");
 const webpack = require("webpack");
 const common = require("./webpack.config.js");
 const HTMLWebpackPlugin = require("html-webpack-plugin");
-const { CleanWebpackPlugin } = require("clean-webpack-plugin");
+const MiniCssExtractPlugin = require("mini-css-extract-plugin");
 
 module.exports = merge(common, {
     devtool: "source-map",
@@ -12,10 +12,10 @@ module.exports = merge(common, {
         path: path.resolve(__dirname, "build"),
     },
     plugins: [
+        new MiniCssExtractPlugin({ filename: "styles.css" }),
         new webpack.DefinePlugin({
             "process.env.NODE_ENV": JSON.stringify("development"),
         }),
-        new CleanWebpackPlugin(),
         new HTMLWebpackPlugin({
             template: path.join(__dirname, "js", "index.html"),
             filename: "index.html",

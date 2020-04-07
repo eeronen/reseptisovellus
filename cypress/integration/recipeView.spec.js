@@ -1,9 +1,7 @@
 import { BASE_URL } from "../support";
 
 const portionNumber = () => cy.get(".portion-control__portion-number");
-const dialog = () => cy.get(".modal-dialog");
-const dialogInput = () => cy.get(".modal-dialog__input");
-const dialogPrimaryButton = () => cy.get(".modal-dialog__primary-button");
+const quantityInput = () => cy.get(".ingredientList__ingredient-quantity--input");
 const favoriteButton = () => cy.get(".recipe-details__header__favorite");
 const frontpageFavorites = () => cy.get(".landing-page__favorites__container");
 
@@ -32,20 +30,23 @@ describe("Recipe view", () => {
         cy.contains("1 unit1");
     });
 
-    it("Should open and close portion dialog", () => {
+    it("Should open and close portion quantity input", () => {
+        quantityInput().should("not.exist");
         cy.contains("unit1").click();
-        cy.contains("Muuta aineksen määrää");
-        cy.contains("ingredient1");
-        cy.contains("Peruuta").click();
-        dialog().should("not.exist");
-        cy.contains("1 unit1");
+        quantityInput().should("exist");
+        cy.contains("recipe1").click();
+        quantityInput().should("not.exist");
+
+        cy.contains("unit1").click();
+        quantityInput().should("exist");
+        quantityInput().type("{enter}");
+        quantityInput().should("not.exist");
     });
 
-    it("Should change portions from dialog", () => {
+    it("Should change portions from input", () => {
         cy.contains("unit1").click();
-        dialogInput().type("1.5");
-        dialogPrimaryButton().click();
-        dialog().should("not.exist");
+        quantityInput().type("1.5{enter}");
+        quantityInput().should("not.exist");
         cy.contains("1.5 unit1");
         portionNumber().should("contain", 6);
     });

@@ -1,9 +1,8 @@
 import * as React from "react";
 import { Recipe } from "../../recipe";
-import { IngredientList } from "./ingredients";
+import { ConnectedIngredientList } from "./ingredients";
 import { InstructionList } from "./instructions";
 import { PortionControl } from "./portions";
-import { PortionDialog } from "./portionDialog";
 
 import { store, selectors, actions, StoreState } from "../../state";
 import { connect } from "react-redux";
@@ -91,30 +90,8 @@ const RecipeView: React.FC<RecipeViewProps> = props => {
             <div className="recipe-details__content">
                 <ConnectedRecipeViewHeader recipeName={props.recipeName} />
                 <PortionControl portions={props.portions} updatePortions={props.setPortions} />
-                <IngredientList
-                    ingredients={props.recipe.ingredients.map(ingredient => ({
-                        ...ingredient,
-                        quantity: ingredient.quantity * props.portionMultiplier,
-                    }))}
-                    showEditDialog={props.setEditableIndex}
-                />
+                <ConnectedIngredientList recipeName={props.recipeName} />
                 <InstructionList instructions={props.recipe.instructions} />
-                {props.isInEditMode ? (
-                    <PortionDialog
-                        ingredientName={props.recipe.ingredients[props.editableIndex].name}
-                        cancelFn={props.resetEditMode}
-                        setFunction={newQuantity => {
-                            const originalQuantity =
-                                props.recipe.ingredients[props.editableIndex].quantity;
-                            const portionsOnRecipe = props.recipe.portions || 1;
-
-                            const newPortions = (newQuantity / originalQuantity) * portionsOnRecipe;
-
-                            props.setEditableIndex(undefined);
-                            props.setPortions(newPortions);
-                        }}
-                    />
-                ) : null}
             </div>
         );
     }

@@ -3,7 +3,7 @@ header('Access-Control-Allow-Origin: *');
 
 $token = $_POST["auth_token"];
 
-$sql = "SELECT 1 FROM `auth_tokens` WHERE token = '{$token}'";
+$sql = "SELECT 1 FROM `AUTH_TOKENS` WHERE token = '{$token}'";
 $result = mysqli_query($connection, $sql);
 
 if (mysqli_num_rows($result) > 0) {

@@ -6,13 +6,15 @@ interface ValidatedInputProps {
     name?: string;
     type?: string;
     value: string | number;
-    onChange: any;
+    onChange: (
+        event: React.ChangeEvent<HTMLInputElement> | React.KeyboardEvent<HTMLInputElement>
+    ) => void;
     validators: ((input: string | number) => ValidationResult)[];
-    onKeyDown?: any;
+    onKeyDown?: (event: React.KeyboardEvent<HTMLInputElement>) => void;
     placeholder?: string;
 }
 
-export const ValidatedInput: React.SFC<ValidatedInputProps> = props => {
+export const ValidatedInput: React.FC<ValidatedInputProps> = props => {
     const { validators, className, ...inputProps } = props;
 
     const errors = getValidationErrors(validators, props.value);
@@ -28,7 +30,7 @@ export const ValidatedInput: React.SFC<ValidatedInputProps> = props => {
 
 export const getValidationErrors = (
     validators: ((input: string | number) => ValidationResult)[],
-    input
+    input: string | number
 ) => {
     const errors = validators
         .map(validator => validator(input))

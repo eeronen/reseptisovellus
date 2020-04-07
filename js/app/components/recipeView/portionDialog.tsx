@@ -1,13 +1,14 @@
 import * as React from "react";
 import { Modal } from "../../commonComponents/modalDialog";
 
-export function PortionDialog(props: {
+export const PortionDialog: React.FC<{
     ingredientName: string;
     cancelFn: () => void;
     setFunction: (quantity: number) => void;
-}) {
+}> = props => {
     const getValueFromInput = () =>
         Number((document.getElementById("modal-input") as HTMLInputElement).value);
+
     return (
         <Modal>
             <div className="modal-dialog__background">
@@ -48,4 +49,4 @@ export function PortionDialog(props: {
             </div>
         </Modal>
     );
-}
+};

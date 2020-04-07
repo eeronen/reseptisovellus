@@ -9,7 +9,7 @@ export function cacheRecipe(recipe: Recipe) {
     window.localStorage.setItem(recipe.name, JSON.stringify(recipe));
 }
 
-export async function cacheRecipeByName(recipeName) {
+export async function cacheRecipeByName(recipeName: string) {
     const recipe = await getRecipe(recipeName);
     cacheRecipe(recipe);
 }

@@ -57,7 +57,7 @@ describe("ingredientListForm", () => {
     it("Should contain move and remove row buttons", () => {
         const wrapper = shallow(
             <IngredientFormRow
-                selected={true}
+                isSelected={true}
                 index={1}
                 rowSelected={() => {}}
                 moveIngredientUp={() => {}}
@@ -73,7 +73,7 @@ describe("ingredientListForm", () => {
     it("Should not contain move and remove row buttons", () => {
         const wrapper = shallow(
             <IngredientFormRow
-                selected={false}
+                isSelected={false}
                 index={1}
                 rowSelected={() => {}}
                 moveIngredientUp={() => {}}

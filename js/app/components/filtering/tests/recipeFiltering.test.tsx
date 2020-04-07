@@ -16,9 +16,9 @@ const defaultRecipeFilteringProps: RecipeFilteringProps = {
     ingredientList: INGREDIENTS,
     appliedFilters: [],
     isLoaded: true,
-    addFilter: filter => {},
-    removeFilter: filter => () => {},
-    clearFilters: filter => {},
+    addFilter: _ => {},
+    removeFilter: _ => () => {},
+    clearFilters: _ => {},
 };
 
 describe("recipeFiltering", () => {

@@ -13,7 +13,7 @@ describe("portions", () => {
 
     it("Should increase portions", () => {
         var portions = 1;
-        const updatePortions = newPortions => {
+        const updatePortions = (newPortions: number) => {
             portions = newPortions;
         };
 
@@ -26,7 +26,7 @@ describe("portions", () => {
 
     it("Should decrease portions", () => {
         var portions = 2;
-        const updatePortions = newPortions => {
+        const updatePortions = (newPortions: number) => {
             portions = newPortions;
         };
 
@@ -39,7 +39,7 @@ describe("portions", () => {
 
     it("Should round portions to one decimal", () => {
         var portions = 1.123456789;
-        const updatePortions = newPortions => {
+        const updatePortions = (newPortions: number) => {
             portions = newPortions;
         };
 
@@ -51,7 +51,7 @@ describe("portions", () => {
 
     it("Should increase float to next integer", () => {
         var portions = 1.2;
-        const updatePortions = newPortions => {
+        const updatePortions = (newPortions: number) => {
             portions = newPortions;
         };
 
@@ -64,7 +64,7 @@ describe("portions", () => {
 
     it("Should decrease float to next integer", () => {
         var portions = 1.2;
-        const updatePortions = newPortions => {
+        const updatePortions = (newPortions: number) => {
             portions = newPortions;
         };
 

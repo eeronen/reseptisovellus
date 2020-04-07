@@ -39,11 +39,11 @@ const NAVIGATION_LINKS = [
     },
 ];
 
-export const NavigationIcon: React.SFC<NavigationProps> = props => (
+export const NavigationIcon: React.FC<NavigationProps> = props => (
     <img className="navigation-bar__menu-icon" src={MenuIcon} onClick={props.toggleExpanded} />
 );
 
-export const NavigationLinks: React.SFC<NavigationProps> = props => (
+export const NavigationLinks: React.FC<NavigationProps> = props => (
     <div
         className={`navigation-bar__link-container ${props.isExpanded ? "expanded" : "collapsed"}`}
     >

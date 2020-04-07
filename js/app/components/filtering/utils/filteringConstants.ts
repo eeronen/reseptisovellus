@@ -27,7 +27,7 @@ export const STAPLES = [
     "perunajauhoja",
 ];
 
-export const SUBSTITUTES = {
+export const SUBSTITUTES = Object.freeze({
     papuja: ["papuja", "mustia papuja", "kidneypapuja", "mustapapuja"],
     sipulia: ["sipulia", "salottisipulia", "punasipulia", "isoa sipulia", "kevätsipulia"],
     etikkaa: [
@@ -59,7 +59,7 @@ export const SUBSTITUTES = {
     tärkkelystä: ["tärkkelystä", "maissijauhoa", "perunajauhoa", "maissijauhoja", "perunajauhoja"],
     paprikaa: ["paprikaa", "vihreää paprikaa", "keltaista paprikaa", "punaista paprikaa"],
     porkkanaa: ["porkkanaa", "porkkana"],
-};
+}) as Readonly<{ [key: string]: string[] }>;
 
 export const IGNORED_WORDS = [
     "hienonnettua",

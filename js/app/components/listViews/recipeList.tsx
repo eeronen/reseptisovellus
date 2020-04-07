@@ -2,7 +2,7 @@ import * as React from "react";
 import { Link } from "react-router-dom";
 import { LoadingSpinner } from "../../commonComponents/loadSpinner";
 import { ConnectedRecipeFiltering } from "../../components/filtering/recipeFiltering";
-import { selectors } from "../../state";
+import { selectors, StoreState } from "../../state";
 import { connect } from "react-redux";
 
 interface OwnProps {
@@ -18,7 +18,7 @@ interface DispatchProps {}
 
 type RecipeListProps = OwnProps & StateProps & DispatchProps;
 
-function mapStateToProps(state, ownProps: OwnProps): StateProps & OwnProps {
+function mapStateToProps(state: StoreState, ownProps: OwnProps): StateProps & OwnProps {
     const recipes = selectors.getRecipesWithCategory(state, ownProps.category);
     const isLoaded = selectors.isRecipesLoaded(state);
     return {
@@ -28,7 +28,7 @@ function mapStateToProps(state, ownProps: OwnProps): StateProps & OwnProps {
     };
 }
 
-export const RecipeList: React.SFC<RecipeListProps> = props => {
+export const RecipeList: React.FC<RecipeListProps> = props => {
     if (props.category === "Kaikki") {
         return <ConnectedRecipeFiltering />;
     } else if (!props.isLoaded) {
@@ -50,12 +50,14 @@ export const ConnectedRecipeList = connect(
     undefined
 )(RecipeList);
 
-export function RecipeListItems(props: { recipes: string[] }): any {
-    return props.recipes.map((recipe, i) => (
-        <li className="recipelist-item" key={i}>
-            <Link to={"/resepti/" + recipe} className="recipelist-item__link">
-                {recipe}
-            </Link>
-        </li>
-    ));
-}
+export const RecipeListItems: React.FC<{ recipes: string[] }> = props => (
+    <>
+        {props.recipes.map((recipe, i) => (
+            <li className="recipelist-item" key={i}>
+                <Link to={"/resepti/" + recipe} className="recipelist-item__link">
+                    {recipe}
+                </Link>
+            </li>
+        ))}
+    </>
+);

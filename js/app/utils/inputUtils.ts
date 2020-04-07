@@ -1,5 +1,5 @@
 export const handleInputChange = (
-    event,
+    event: any, // TODO: find a proper typing for this
     changeFunction: (input: string | number) => void
 ): void => {
     const target = event.target;

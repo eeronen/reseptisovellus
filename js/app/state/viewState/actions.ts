@@ -7,14 +7,14 @@ import {
     RESET_FILTERS,
 } from "./actionTypes";
 
-export const setPortionsMultiplier = multiplier => ({
+export const setPortionsMultiplier = (multiplier: number) => ({
     type: PORTIONS_MULTIPLIER_SET,
     payload: {
         multiplier: multiplier,
     },
 });
 
-export const setEditableIndex = index => ({
+export const setEditableIndex = (index: number) => ({
     type: SET_EDITABLE_INDEX,
     payload: {
         index,
@@ -26,14 +26,14 @@ export const resetEditMode = () => ({
     payload: {},
 });
 
-export const addFilter = filter => ({
+export const addFilter = (filter: string) => ({
     type: ADD_FILTER,
     payload: {
         filter,
     },
 });
 
-export const removeFilter = filter => ({
+export const removeFilter = (filter: string) => ({
     type: REMOVE_FILTER,
     payload: {
         filter,

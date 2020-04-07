@@ -1,5 +1,5 @@
 <?php
-function create_token(){
+function create_token() {
     $token_lenght = 40;
     $token = "";
     $codeAlphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
@@ -12,5 +12,14 @@ function create_token(){
    }
 
    return $token;
+}
+
+function check_token($token) {
+    require "environment.php";
+    require "connection.php";
+    $sql = "SELECT 1 FROM `AUTH_TOKENS` WHERE token = '{$token}'";
+    $result = mysqli_query($connection, $sql);
+
+    return mysqli_num_rows($result) > 0;
 }
 ?>

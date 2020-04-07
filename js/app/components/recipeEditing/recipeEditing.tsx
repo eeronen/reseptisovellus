@@ -8,12 +8,12 @@ import { ValidateName } from "./FormValidators";
 
 //@ts-ignore
 import * as arrowIcon from "../../../assets/icon-arrow.svg";
-import { store, selectors } from "../../state";
+import { store, selectors, StoreState } from "../../state";
 import { resetEditableRecipe } from "../../state/operations";
 import { getEditableRecipe } from "../../state/selectors";
 import { LoadingSpinner } from "../../commonComponents/loadSpinner";
 import { connect } from "react-redux";
-import { bindAll } from "../../utils";
+import { Dispatch } from "redux";
 
 interface OwnProps {
     recipeName: string;
@@ -29,7 +29,7 @@ interface DispatchProps {
 
 export type RecipeEditingProps = OwnProps & StateProps & DispatchProps;
 
-const mapStateToProps = (state, ownProps): OwnProps & StateProps => {
+const mapStateToProps = (state: StoreState, ownProps: OwnProps): OwnProps & StateProps => {
     const isRecipesLoaded = selectors.isRecipesLoaded(state);
     return {
         isRecipesLoaded,
@@ -37,7 +37,7 @@ const mapStateToProps = (state, ownProps): OwnProps & StateProps => {
     };
 };
 
-const mapDispatchToProps = (dispatch): DispatchProps => {
+const mapDispatchToProps = (dispatch: Dispatch): DispatchProps => {
     return {
         resetEditableRecipe: name => {
             resetEditableRecipe(dispatch, store.getState(), name);
@@ -45,148 +45,128 @@ const mapDispatchToProps = (dispatch): DispatchProps => {
     };
 };
 
-export class RecipeEditing extends React.Component<RecipeEditingProps, {}> {
-    constructor(props) {
-        super(props);
-        bindAll(this, "onSubmit", "deleteRecipe");
-    }
+export const RecipeEditing: React.FC<RecipeEditingProps> = props => {
+    React.useEffect(() => {
+        props.resetEditableRecipe(props.recipeName);
+    }, [props.isRecipesLoaded, props.recipeName]);
 
-    componentWillUpdate(nextProps: RecipeEditingProps) {
-        if (
-            nextProps.isRecipesLoaded !== this.props.isRecipesLoaded ||
-            nextProps.recipeName !== this.props.recipeName
-        ) {
-            this.props.resetEditableRecipe(nextProps.recipeName);
-        }
-    }
-
-    componentDidMount() {
-        this.props.resetEditableRecipe(this.props.recipeName);
-    }
-
-    isNewRecipe() {
-        return this.props.recipeName === "uusi";
-    }
-
-    async onSubmit() {
-        const isFormValid = await this.validateRecipe();
-
-        if (!isFormValid) {
-            showErrorDialog({
-                header: "Virhe!",
-                message: "Reseptissä on virheitä. tarkista resepti",
-            });
-        } else if (this.props.recipeName === "uusi") {
-            putRecipe(getEditableRecipe(store.getState())).then(() => {
-                showModalDialog({
-                    header: "Valmis",
-                    message: "Resepti lisätty onnistuneesti.",
-                    primaryAction: this.redirectToFrontpage,
-                });
-            });
-        } else {
-            editRecipe(getEditableRecipe(store.getState())).then(() => {
-                showModalDialog({
-                    header: "Valmis",
-                    message: "Resepti päivitetty onnistuneesti.",
-                    primaryAction: this.redirectToFrontpage,
-                });
-            });
-        }
-    }
-
-    async validateRecipe() {
-        if (document.getElementsByClassName("invalid").length !== 0) {
-            return false;
-        } else if (
-            !(await ValidateName(this.props.recipeName, getEditableRecipe(store.getState()).name))
-        ) {
-            return false;
-        }
-        return true;
-    }
-
-    deleteRecipe() {
-        const confirmation = confirm("Haluatko varmasti poistaa tämän reseptin?");
-        if (confirmation) {
-            deleteRecipe(this.props.recipeName).then(() => {
-                showModalDialog({
-                    header: "Valmis",
-                    message: "Resepti poistettu onnistuneesti.",
-                    primaryAction: this.redirectToFrontpage,
-                });
-            });
-        }
-    }
-
-    redirectToFrontpage() {
-        window.location.replace(window.location.origin);
-    }
-
-    render() {
-        if (this.props.isRecipesLoaded) {
-            return (
-                <div>
-                    <div className="recipeform-header">
-                        {this.props.recipeName === "uusi" ? "Lisää Resepti" : "Muokkaa reseptiä"}
-                    </div>
-                    <div className="recipeform">
-                        <ConnectedBasicInfoForm />
-                        <ConnectedIngredientListForm />
-                        <ConnectedInstructionListForm />
-                    </div>
-                    <button className="submitbutton submit" onClick={this.onSubmit}>
-                        {this.props.recipeName === "uusi" ? "Lisää" : "Tallenna"}
-                    </button>
-                    <button
-                        className="submitbutton reset"
-                        onClick={() => this.props.resetEditableRecipe(this.props.recipeName)}
-                    >
-                        Peru muutokset
-                    </button>
-                    {this.props.recipeName !== "uusi" && (
-                        <button className="submitbutton delete" onClick={this.deleteRecipe}>
-                            Poista Resepti
-                        </button>
-                    )}
+    if (props.isRecipesLoaded) {
+        return (
+            <div>
+                <div className="recipeform-header">
+                    {props.recipeName === "uusi" ? "Lisää Resepti" : "Muokkaa reseptiä"}
                 </div>
-            );
-        } else {
-            return <LoadingSpinner />;
-        }
+                <div className="recipeform">
+                    <ConnectedBasicInfoForm />
+                    <ConnectedIngredientListForm />
+                    <ConnectedInstructionListForm />
+                </div>
+                <button
+                    className="submitbutton submit"
+                    onClick={() => {
+                        onSubmit(props.recipeName);
+                    }}
+                >
+                    {props.recipeName === "uusi" ? "Lisää" : "Tallenna"}
+                </button>
+                <button
+                    className="submitbutton reset"
+                    onClick={() => props.resetEditableRecipe(props.recipeName)}
+                >
+                    Peru muutokset
+                </button>
+                {props.recipeName !== "uusi" && (
+                    <button
+                        className="submitbutton delete"
+                        onClick={() => onDeleteRecipe(props.recipeName)}
+                    >
+                        Poista Resepti
+                    </button>
+                )}
+            </div>
+        );
+    } else {
+        return <LoadingSpinner />;
     }
-}
+};
 
 export const ConnectedRecipeEditing = connect(
     mapStateToProps,
     mapDispatchToProps
 )(RecipeEditing);
 
-export function MoveButtons(props: {
+export const MoveButtons: React.FC<{
     index: number;
     moveUpFunction: (index: number) => void;
     moveDownFunction: (index: number) => void;
-}): JSX.Element {
-    return (
-        <div className="movebuttons-container">
-            <img
-                src={arrowIcon}
-                className="movebutton moveup"
-                onClick={() => props.moveUpFunction(props.index)}
-            />
-            <img
-                src={arrowIcon}
-                className="movebutton movedown"
-                onClick={() => props.moveDownFunction(props.index)}
-            />
-        </div>
-    );
-}
+}> = props => (
+    <div className="movebuttons-container">
+        <img
+            src={arrowIcon}
+            className="movebutton moveup"
+            onClick={() => props.moveUpFunction(props.index)}
+        />
+        <img
+            src={arrowIcon}
+            className="movebutton movedown"
+            onClick={() => props.moveDownFunction(props.index)}
+        />
+    </div>
+);
 
-export function RemoveButton(props: { removeFunction: any }) {
-    return (
-        <div className="icon-container icon-remove" onClick={props.removeFunction}>
-            X
-        </div>
-    );
-}
+export const RemoveButton: React.FC<{ removeFunction: any }> = props => (
+    <div className="icon-container icon-remove" onClick={props.removeFunction}>
+        X
+    </div>
+);
+
+const validateRecipe = async (recipeName: string) => {
+    if (document.getElementsByClassName("invalid").length !== 0) {
+        return false;
+    } else if (!(await ValidateName(recipeName, getEditableRecipe(store.getState()).name))) {
+        return false;
+    }
+    return true;
+};
+
+const onSubmit = async (recipeName: string) => {
+    const isFormValid = await validateRecipe(recipeName);
+
+    if (!isFormValid) {
+        showErrorDialog({
+            header: "Virhe!",
+            message: "Reseptissä on virheitä. tarkista resepti",
+        });
+    } else if (recipeName === "uusi") {
+        putRecipe(getEditableRecipe(store.getState())).then(() => {
+            showModalDialog({
+                header: "Valmis",
+                message: "Resepti lisätty onnistuneesti.",
+                primaryAction: redirectToFrontpage,
+            });
+        });
+    } else {
+        editRecipe(getEditableRecipe(store.getState())).then(() => {
+            showModalDialog({
+                header: "Valmis",
+                message: "Resepti päivitetty onnistuneesti.",
+                primaryAction: redirectToFrontpage,
+            });
+        });
+    }
+};
+
+const onDeleteRecipe = (recipeName: string) => {
+    const confirmation = confirm("Haluatko varmasti poistaa tämän reseptin?");
+    if (confirmation) {
+        deleteRecipe(recipeName).then(() => {
+            showModalDialog({
+                header: "Valmis",
+                message: "Resepti poistettu onnistuneesti.",
+                primaryAction: redirectToFrontpage,
+            });
+        });
+    }
+};
+
+const redirectToFrontpage = () => window.location.replace(window.location.origin);

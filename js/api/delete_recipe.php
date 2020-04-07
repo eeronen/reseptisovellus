@@ -1,7 +1,11 @@
 <?php
 require "utils/connection.php";
+require "utils/token.php";
 
-if (!isset($_GET["name"])) {
+if (!isset($_COOKIE["auth_token"]) || !check_token($_COOKIE["auth_token"])) {
+    http_response_code(401);
+    die("Authorization needed");
+} elseif (!isset($_GET["name"])) {
     http_response_code(400);
     die("name was not set");
 }

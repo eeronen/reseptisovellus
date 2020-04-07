@@ -1,9 +1,17 @@
 <?php
 require "utils/connection.php";
+require "utils/token.php";
 
 $isNewRecipe = TRUE;
 if (isset($_GET["is_new"])) {
     $isNewRecipe = filter_var($_GET["is_new"], FILTER_VALIDATE_BOOLEAN);
+}
+
+if (!$isNewRecipe) {
+    if (!isset($_COOKIE["auth_token"]) || !check_token($_COOKIE["auth_token"])) {
+        http_response_code(401);
+        die("Authorization needed for editing recipes");
+    }
 }
 
 if (!isset($_POST["json_data"])) {

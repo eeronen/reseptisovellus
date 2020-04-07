@@ -11,8 +11,8 @@ import {
 const initialState = {
     portionMultiplier: 1,
     isInEditMode: false,
-    editableIndex: undefined,
-    appliedFilters: [],
+    editableIndex: undefined as number | undefined,
+    appliedFilters: [] as string[],
 };
 
 export const viewStateReducer = makeReducer(initialState, {

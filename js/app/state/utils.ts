@@ -21,3 +21,12 @@ export function makeReducer<InitialStateType>(
         return state;
     };
 }
+
+export const makeGlobalizeFunction = <Global, Local>(
+    getLocalState: (globalState: Global) => Local
+) => <SelectorArgs, Result>(selector: (localState: Local, args?: SelectorArgs) => Result) => (
+    globalState: Global,
+    args?: SelectorArgs
+) => {
+    return selector(getLocalState(globalState), args);
+};

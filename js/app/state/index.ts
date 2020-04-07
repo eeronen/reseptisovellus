@@ -4,6 +4,7 @@ import * as stateActions from "./actions";
 import * as stateSelectors from "./selectors";
 export const actions = stateActions;
 export const selectors = stateSelectors;
+export { StoreState } from "./reducer";
 
 export const store = createStore(
     applicationState,

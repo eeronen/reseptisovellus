@@ -7,17 +7,18 @@ import {
     MOVE_INGREDIENT_UP,
     MOVE_INGREDIENT_DOWN,
 } from "./actionTypes";
+import { Ingredient } from "../../../../recipe";
 
 export type IngredientFieldType = "quantity" | "unit" | "name" | "subtitle";
 
-export const setIngredients = ingredients => ({
+export const setIngredients = (ingredients: Ingredient[]) => ({
     type: SET_INGREDIENTS,
     payload: {
         ingredients,
     },
 });
 
-export const setIngredient = (index: number, field: IngredientFieldType, value) => ({
+export const setIngredient = (index: number, field: IngredientFieldType, value: string) => ({
     type: SET_INGREDIENT,
     payload: {
         index,

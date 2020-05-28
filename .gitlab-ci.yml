@@ -4,13 +4,13 @@
 image: node:8
 
 before_script:
-- apt-get update -qq && apt-get install -y -qq sshpass
+  - apt-get update -qq && apt-get install -y -qq sshpass
 
 # This folder is cached between builds
 # http://docs.gitlab.com/ce/ci/yaml/README.html#cache
 cache:
   paths:
-  - node_modules/
+    - node_modules/
 
 stages:
   - preparation
@@ -21,45 +21,73 @@ stages:
 staging:
   stage: preparation
   script:
-  - npm install
+    - npm install
 
 integration tests:
   image: cypress/base:10
   stage: test
   script:
-  - npm rebuild node-sass
-  - npm install cypress
-  - npm run ci
+    - npm rebuild node-sass
+    - npm install cypress
+    - npm run ci
   artifacts:
     when: on_failure
     paths:
-    - cypress
+      - cypress
 
 unit tests:
   stage: test
   script:
-  - npm run test
-  
+    - npm run test
+
 build app:
   stage: build
   script:
-  - npm rebuild node-sass
-  - npm run build
-  - rm -rf public
-  - mv build public
+    - npm rebuild node-sass
+    - npm run build
+    - rm -rf public
+    - mv build public
   artifacts:
     paths:
-    - public # mandatory, other folder won't work
+      - public # mandatory, other folder won't work
+  except:
+    - resepteille-kuvat
+
+build nightly:
+  stage: build
+  script:
+    - npm rebuild node-sass
+    - npm run build-nightly
+    - rm -rf public
+    - mv build public
+  artifacts:
+    paths:
+      - public # mandatory, other folder won't work
+  only:
+    - resepteille-kuvat
 
 deploy to reseptisovellus:
   stage: deploy
   script:
-  - cd public/
-  - ls
-  - rm api/utils/environment.php
-  - echo "<?php \$servername = \"${SQL_SERVER_IP}\"; \$username = \"${SQL_USERNAME}\"; \$password = \"${SQL_PASSWORD}\"; \$database = \"${SQL_DATABASE_NAME}\"; ?>" > api/utils/environment.php
-  - sshpass -V
-  - export SSHPASS=$SSH_PASSWORD
-  - sshpass -e scp -o stricthostkeychecking=no -r . grfzhffh@hotelli01.domainhotelli.fi:/home3/grfzhffh/test-deploy
+    - cd public/
+    - ls
+    - rm api/utils/environment.php
+    - echo "<?php \$servername = \"${SQL_SERVER_IP}\"; \$username = \"${SQL_USERNAME}\"; \$password = \"${SQL_PASSWORD}\"; \$database = \"${SQL_DATABASE_NAME}\"; ?>" > api/utils/environment.php
+    - sshpass -V
+    - export SSHPASS=$SSH_PASSWORD
+    - sshpass -e scp -o stricthostkeychecking=no -r . grfzhffh@hotelli01.domainhotelli.fi:/home3/grfzhffh/reseptit.veerola.fi
   only:
-  - production
+    - production
+
+deploy to nightly:
+  stage: deploy
+  script:
+    - cd public/
+    - ls
+    - rm api/utils/environment.php
+    - echo "<?php \$servername = \"${SQL_SERVER_IP}\"; \$username = \"${SQL_USERNAME}\"; \$password = \"${SQL_PASSWORD}\"; \$database = \"${SQL_NIGHTLY_DATABASE_NAME}\"; ?>" > api/utils/environment.php
+    - sshpass -V
+    - export SSHPASS=$SSH_PASSWORD
+    - sshpass -e scp -o stricthostkeychecking=no -r . grfzhffh@hotelli01.domainhotelli.fi:/home3/grfzhffh/reseptit-nightly.veerola.fi
+  only:
+    - resepteille-kuvat

@@ -79,6 +79,7 @@ const mapDispatchToProps = (dispatch: Dispatch, ownProps: OwnProps): DispatchPro
 
 const RecipeView: React.FC<RecipeViewProps> = props => {
     React.useEffect(() => {
+        document.title = props.recipeName;
         props.resetPortions();
         addToHistory(props.recipeName);
     }, [props.recipeName]);

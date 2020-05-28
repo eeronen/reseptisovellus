@@ -48,10 +48,10 @@ describe("Recipe editing", () => {
     describe("Basic info", () => {
         it("Should display errors for empty name", () => {
             cy.visit(`${BASE_URL}#/reseptin-muokkaus/uusi`);
-            inputContainer("Reseptin nimi:").contains("Ei saa olla tyhjä");
+            inputContainer("Reseptin nimi:").contains("Kenttää ei voi jättää tyhjäksi");
             inputField("Reseptin nimi:").type(RECIPENAME);
             inputContainer("Reseptin nimi:")
-                .contains("Ei saa olla tyhjä")
+                .contains("Kenttää ei voi jättää tyhjäksi")
                 .should("not.exist");
         });
 
@@ -61,31 +61,31 @@ describe("Recipe editing", () => {
 
         it("Should not allow incorrect cooking times", () => {
             cookingTimeField().clear();
-            cookingTimeContainer().contains("Ei saa olla tyhjä");
+            cookingTimeContainer().contains("Kenttää ei voi jättää tyhjäksi");
 
             cookingTimeField().type("-1");
-            cookingTimeContainer().contains("Ei saa olla negatiivinen");
+            cookingTimeContainer().contains("Arvo ei voi olla alle 0");
 
             cookingTimeField()
                 .clear()
                 .type("1");
             cookingTimeContainer()
-                .contains("Ei saa")
+                .contains("ei voi")
                 .should("not.exist");
         });
 
         it("Should not allow incorrect portions", () => {
             portionsField().clear();
-            portionsContainer().contains("Ei saa olla tyhjä");
+            portionsContainer().contains("Kenttää ei voi jättää tyhjäksi");
 
             portionsField().type("-1");
-            portionsContainer().contains("Ei saa olla negatiivinen");
+            portionsContainer().contains("Arvo ei voi olla alle 0");
 
             portionsField()
                 .clear()
                 .type("1");
             portionsContainer()
-                .contains("Ei saa")
+                .contains("ei voi")
                 .should("not.exist");
         });
     });
@@ -219,7 +219,7 @@ describe("Recipe editing", () => {
                 response: "",
             });
             cy.visit(`${BASE_URL}#/hallitse`);
-            cy.contains("Salasana");
+            cy.contains("Anna salasana reseptien muokkaukseen");
             cy.get("input").type("wrongpassword");
             cy.contains("Kirjaudu").click();
             cy.contains("Virheellinen salasana");

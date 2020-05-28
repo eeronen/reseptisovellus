@@ -9,6 +9,7 @@ export const TEST_RECIPE: Recipe[] = [
         portions: 1,
         ingredients: [{ name: "foo" }],
         instructions: ["instruction1"],
+        picture: null,
     },
     {
         name: "recipe2",
@@ -18,6 +19,7 @@ export const TEST_RECIPE: Recipe[] = [
         portions: 1,
         ingredients: [{ name: "foo" }],
         instructions: ["instruction1"],
+        picture: null,
     },
     {
         name: "recipe3",
@@ -27,5 +29,6 @@ export const TEST_RECIPE: Recipe[] = [
         portions: 1,
         ingredients: [{ name: "bar" }],
         instructions: ["instruction1"],
+        picture: null,
     },
 ];

@@ -1,7 +1,7 @@
 import * as React from "react";
 
 export const InstructionList: React.FC<{ instructions: string[] }> = props => (
-    <ol>
+    <ol className="instructionsList__list">
         <Instructions instructions={props.instructions} />
     </ol>
 );

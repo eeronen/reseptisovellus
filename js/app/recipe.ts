@@ -11,6 +11,7 @@ export class Recipe {
     ingredients: Ingredient[];
     instructions: string[];
     description: string;
+    picture: string | null;
 
     constructor() {
         this.name = "";
@@ -20,6 +21,7 @@ export class Recipe {
         this.ingredients = [];
         this.instructions = [];
         this.description = "";
+        this.picture = null;
     }
 }
 

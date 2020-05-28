@@ -1,6 +1,10 @@
 @import './version-info';
 
 .landing-page {
+    &__container {
+        margin: 0 1em;
+    }
+
     &__title {
         &__container {
             text-decoration: none;

@@ -7,7 +7,14 @@ import { FavoriteControl } from "./favoriteControl";
 import * as Bookmark from "../../../assets/icon-bookmark.svg";
 //@ts-ignore
 import * as UncheckedBookmark from "../../../assets/icon-bookmark-unchecked.svg";
+//@ts-ignore
+import * as EditIcon from "../../../assets/icon-edit.svg";
+//@ts-ignore
+import * as PhotoIcon from "../../../assets/icon-plus.svg";
+
 import { Dispatch } from "redux";
+import { environment } from "../../../environments/environment";
+import { showErrorDialog } from "../../commonComponents/modalDialog";
 
 interface OwnProps {
     recipeName: string;
@@ -15,6 +22,8 @@ interface OwnProps {
 
 interface StateProps {
     isTabbed: boolean;
+    isLoggedIn: boolean;
+    picture: string | null;
 }
 
 interface DispatchProps {
@@ -26,8 +35,11 @@ type RecipeViewHeaderProps = OwnProps & StateProps & DispatchProps;
 
 const mapStateToProps = (state: StoreState, ownProps: OwnProps): StateProps => {
     const tabs = selectors.getTabs(state);
+    const picture = selectors.getPictureForRecipe(state, ownProps.recipeName);
     return {
         isTabbed: tabs.includes(ownProps.recipeName),
+        isLoggedIn: selectors.isLoggedIn(state),
+        picture,
     };
 };
 
@@ -45,16 +57,76 @@ const mapDispatchToProps = (dispatch: Dispatch, ownProps: OwnProps): DispatchPro
 
 const RecipeViewHeader: React.FC<RecipeViewHeaderProps> = props => (
     <div className="recipe-details__header">
-        {props.recipeName}
-        <FavoriteControl recipeName={props.recipeName} />
-        <div className="recipe-details__header__tab-control">
-            <img
-                className="search__icon"
-                src={props.isTabbed ? Bookmark : UncheckedBookmark}
-                onClick={props.isTabbed ? props.removeTab : props.addTab}
-            />
+        {props.picture && <RecipePicture source={props.picture} />}
+        <div className="recipe-details__title-block">
+            <div className="recipe-details__name">{props.recipeName}</div>
+            <div className="recipe-details__buttons">
+                <FavoriteControl recipeName={props.recipeName} />
+                <img
+                    className="recipe-details__icon"
+                    src={props.isTabbed ? Bookmark : UncheckedBookmark}
+                    onClick={props.isTabbed ? props.removeTab : props.addTab}
+                />
+                {props.isLoggedIn && <img className="recipe-details__icon" src={EditIcon} />}
+                {props.isLoggedIn && <PictureUploadIcon recipeName={props.recipeName} />}
+            </div>
         </div>
     </div>
+);
+
+const PictureUploadIcon: React.FC<{ recipeName: string }> = props => (
+    <>
+        <img
+            className="recipe-details__icon"
+            src={PhotoIcon}
+            onClick={() => {
+                const uploadInput = document.querySelector("#pictureUpload") as HTMLElement;
+                if (uploadInput !== null) {
+                    uploadInput.click();
+                }
+            }}
+        />
+        <PictureUploadInput {...props} />
+    </>
+);
+
+const PictureUploadInput: React.FC<{ recipeName: string }> = props => (
+    <input
+        className="recipe-details__picture-upload--input"
+        id="pictureUpload"
+        type="file"
+        name="recipeImage"
+        accept="image/*"
+        onChange={event => {
+            const blob = event.currentTarget.files[0];
+            const formData = new FormData();
+            formData.append("recipeImage", blob);
+
+            const xmlhttp = new XMLHttpRequest();
+            xmlhttp.onerror = () =>
+                showErrorDialog({ header: "Picture upload error", message: xmlhttp.responseText });
+            xmlhttp.onload = () => {
+                if (xmlhttp.status !== 200) {
+                    showErrorDialog({
+                        header: "Picture upload error",
+                        message: xmlhttp.responseText,
+                    });
+                } else {
+                    window.location.reload();
+                }
+            };
+            xmlhttp.open(
+                "POST",
+                environment.apiUrl + "/uploads/upload_photo.php?name=" + props.recipeName,
+                true
+            );
+            xmlhttp.send(formData);
+        }}
+    />
+);
+
+const RecipePicture: React.FC<{ source: string }> = props => (
+    <img src={`/api/uploads/${props.source}`} className="recipe-details__picture" />
 );
 
 export const ConnectedRecipeViewHeader = connect(

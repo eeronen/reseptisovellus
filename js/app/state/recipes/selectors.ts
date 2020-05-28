@@ -53,3 +53,12 @@ export const getAllIngredientNames = globalize((state): string[] => {
             );
         });
 });
+
+export const getPictureForRecipe = globalize((state, recipeName: string): string | null => {
+    const recipe = state.find(recipe => recipe.name === recipeName);
+    if (recipe !== undefined) {
+        return recipe.picture || null;
+    } else {
+        return null;
+    }
+});

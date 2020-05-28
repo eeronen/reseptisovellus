@@ -39,13 +39,13 @@ export function noSpecialChars(name: string): ValidationResult {
 }
 
 export function notEmpty(name: string): ValidationResult {
-    return makeValidationResult(String(name).length > 0, "Ei saa olla tyhjä");
+    return makeValidationResult(String(name).length > 0, "Kenttää ei voi jättää tyhjäksi");
 }
 
 export function isNumeric(input: string): ValidationResult {
-    return makeValidationResult(/^-?[\d\,\.]*$/.test(input), "Pitää olla numero");
+    return makeValidationResult(/^-?[\d\,\.]*$/.test(input), "Arvon tulee olla numero");
 }
 
 export function isPositive(input: number): ValidationResult {
-    return makeValidationResult(input >= 0, "Ei saa olla negatiivinen");
+    return makeValidationResult(input >= 0, "Arvo ei voi olla alle 0");
 }

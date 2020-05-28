@@ -3,9 +3,9 @@ import { HashRouter, Route, Link } from "react-router-dom";
 import { Menu } from "./components/menu/menu";
 import { ConnectedCategoryList } from "./components/listViews/categoryList";
 import { ConnectedRecipeList } from "./components/listViews/recipeList";
-import { RecipeEditing, ConnectedRecipeEditing } from "./components/recipeEditing/recipeEditing";
+import { ConnectedRecipeEditing } from "./components/recipeEditing/recipeEditing";
 import { ConnectedManageRecipes } from "./components/listViews/manageRecipesView";
-import { PrivateRoute } from "./utils/PrivateRoute";
+import { ConnectedPrivateRoute } from "./utils/PrivateRoute";
 import { LandingPage } from "./components/landingPage/landingPage";
 import { showErrorDialog } from "./commonComponents/modalDialog";
 import { Provider } from "react-redux";
@@ -41,7 +41,10 @@ export class App extends React.Component {
                                 path="/reseptin-muokkaus/:recipeName"
                                 component={recipeEditingComponent}
                             />
-                            <PrivateRoute path="/hallitse" component={ConnectedManageRecipes} />
+                            <ConnectedPrivateRoute
+                                path="/hallitse"
+                                component={ConnectedManageRecipes}
+                            />
                         </div>
                     </Provider>
                 </div>

@@ -1,9 +1,10 @@
 import { makeReducer } from "../utils";
-import { ADD_TAB, REMOVE_TAB, SET_SEARCH_VALUE } from "./actionTypes";
+import { ADD_TAB, REMOVE_TAB, SET_SEARCH_VALUE, SET_LOGGED_IN } from "./actionTypes";
 
 const initialAppState = {
     tabs: [] as string[],
     searchValue: "",
+    isLoggedIn: false,
 };
 
 export const appStateReducer = makeReducer(initialAppState, {
@@ -15,5 +16,8 @@ export const appStateReducer = makeReducer(initialAppState, {
     },
     [SET_SEARCH_VALUE]: (state, payload) => {
         return { ...state, searchValue: payload.value };
+    },
+    [SET_LOGGED_IN]: (state, payload) => {
+        return { ...state, isLoggedIn: payload.value };
     },
 });

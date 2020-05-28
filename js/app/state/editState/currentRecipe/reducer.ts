@@ -5,6 +5,7 @@ import {
     SET_COOKING_TIME,
     SET_DESCRIPTION,
     SET_PORTIONS,
+    SET_RECIPE_PICTURE,
 } from "./actionTypes";
 import { Recipe } from "../../../recipe";
 import { combineReducers } from "redux";
@@ -18,6 +19,15 @@ const recipeNameReducer = makeReducer("", {
     },
     [SET_RECIPE_NAME]: (state, payload) => {
         return payload.name;
+    },
+});
+
+const recipePictureReducer = makeReducer(null as string | null, {
+    [INITIALIZE_EDITABLE_RECIPE]: (state, payload: Recipe) => {
+        return payload.picture || null;
+    },
+    [SET_RECIPE_PICTURE]: (state, payload) => {
+        return payload.picture;
     },
 });
 
@@ -65,4 +75,5 @@ export const currentRecipeReducer = combineReducers<Recipe>({
     cookingTime: cookingTimeReducer,
     description: descriptionReducer,
     instructions: instructionsReducer,
+    picture: recipePictureReducer,
 });

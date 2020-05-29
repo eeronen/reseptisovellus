@@ -10,3 +10,7 @@ export const getTabs = globalize((state): string[] => {
 export const getSearchValue = globalize((state): string => {
     return state.searchValue;
 });
+
+export const isLoggedIn = globalize((state): boolean => {
+    return state.isLoggedIn;
+});

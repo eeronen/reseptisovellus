@@ -6,6 +6,7 @@
     "scripts": {
         "test": "mocha -r ts-node/register -r test/testSetup.js \"{,!(node_modules)/**}/*.test.*\"",
         "build": "webpack --config webpack.prod.js --info-verbosity verbose",
+        "build-nightly": "webpack --config webpack.nightly.js --info-verbosity verbose",
         "build-test": "webpack --config webpack.prod.js",
         "watch": "webpack --watch --progress --config webpack.dev.js",
         "integration-tests": "cypress run",

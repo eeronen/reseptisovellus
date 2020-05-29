@@ -1,108 +1,101 @@
 import * as React from "react";
 import { Route } from "react-router-dom";
-import { bindAll } from "../utils";
 import { login, checkAuthentication } from "../services/authService";
+import { store, actions, StoreState, selectors } from "../state";
+import { connect } from "react-redux";
 
-export class PrivateRoute extends React.Component<
-    any,
-    { isLoggedIn: boolean; isLoaded: boolean; isFirstTry: boolean }
-> {
-    constructor(props: any) {
-        super(props);
-        this.state = {
-            isLoaded: false,
-            isLoggedIn: false,
-            isFirstTry: true,
-        };
-
-        this.checkAuthenthication();
-
-        bindAll(this, "handleLogin", "LoginPage");
-    }
-
-    async checkAuthenthication() {
-        try {
-            const isValid = await checkAuthentication();
-            this.setState({
-                isLoaded: true,
-                isLoggedIn: isValid,
-            });
-        } catch (error) {
-            this.setState({
-                isLoaded: true,
-                isLoggedIn: false,
-            });
-        }
-    }
-
-    render() {
-        if (this.state.isLoaded) {
-            return (
-                <Route
-                    path={this.props.path}
-                    render={props =>
-                        this.state.isLoggedIn ? (
-                            <this.props.component {...props} />
-                        ) : (
-                            <this.LoginPage />
-                        )
-                    }
-                />
-            );
-        } else {
-            return null;
-        }
-    }
-
-    LoginPage() {
-        return (
-            <div className="content">
-                <div className="login-header">Salasana vaaditaan</div>
-                <div className="login-page__content">
-                    <input
-                        id="password-input"
-                        type="password"
-                        className={
-                            this.state.isFirstTry
-                                ? "password-input"
-                                : "password-input incorrect-password"
-                        }
-                        onKeyPress={event => {
-                            if (event.key === "Enter") {
-                                this.handleLogin();
-                            }
-                        }}
-                    />
-                    {this.state.isFirstTry ? null : (
-                        <div className="login-incorrect-password-text">Virheellinen salasana</div>
-                    )}
-                    <button className="submitbutton login" onClick={this.handleLogin}>
-                        Kirjaudu
-                    </button>
-                </div>
-            </div>
-        );
-    }
-
-    async handleLogin() {
-        const password = (document.getElementById("password-input") as HTMLInputElement).value;
-        this.setState({
-            isLoaded: false,
-        });
-
-        try {
-            await login(password);
-
-            this.setState({
-                isLoggedIn: true,
-                isLoaded: true,
-            });
-        } catch (error) {
-            this.setState({
-                isLoggedIn: false,
-                isLoaded: true,
-                isFirstTry: false,
-            });
-        }
-    }
+interface OwnProps {
+    path: string;
+    component: React.ElementType;
 }
+
+interface StateProps {
+    isLoggedIn: boolean;
+}
+
+type Props = OwnProps & StateProps;
+
+export const PrivateRoute: React.FC<Props> = props => {
+    const [isLoaded, setIsLoaded] = React.useState(false);
+    React.useEffect(() => {
+        updateLoginStatus().finally(() => {
+            setIsLoaded(true);
+        });
+    }, []);
+
+    if (isLoaded) {
+        return (
+            <Route
+                path={props.path}
+                render={renderProps =>
+                    props.isLoggedIn ? <props.component {...renderProps} /> : <LoginPage />
+                }
+            />
+        );
+    } else {
+        return null;
+    }
+};
+
+const updateLoginStatus = async () => {
+    try {
+        const isValid = await checkAuthentication();
+        store.dispatch(actions.setLoggedIn(isValid));
+    } catch (error) {
+        store.dispatch(actions.setLoggedIn(false));
+    }
+};
+
+const LoginPage: React.FC<{}> = props => {
+    const [isFirstTry, setIsFirstTry] = React.useState(true);
+
+    return (
+        <div className="content">
+            <div className="login-header">Anna salasana reseptien muokkaukseen</div>
+            <div className="login-page__content">
+                <input
+                    id="password-input"
+                    type="password"
+                    className={isFirstTry ? "password-input" : "password-input incorrect-password"}
+                    onKeyPress={event => {
+                        if (event.key === "Enter") {
+                            handleLogin(() => setIsFirstTry(false));
+                        }
+                    }}
+                />
+                {isFirstTry ? null : (
+                    <div className="login-incorrect-password-text">Virheellinen salasana</div>
+                )}
+                <button
+                    className="submitbutton login"
+                    onClick={() => handleLogin(() => setIsFirstTry(false))}
+                >
+                    Kirjaudu
+                </button>
+            </div>
+        </div>
+    );
+};
+
+const handleLogin = async (onFail: () => void) => {
+    const password = (document.getElementById("password-input") as HTMLInputElement).value;
+    try {
+        await login(password);
+        store.dispatch(actions.setLoggedIn(true));
+    } catch (error) {
+        store.dispatch(actions.setLoggedIn(false));
+        onFail();
+    }
+};
+
+const mapStateToProps = (state: StoreState, ownProps: OwnProps): StateProps => {
+    const isLoggedIn = selectors.isLoggedIn(state);
+    return {
+        isLoggedIn,
+    };
+};
+
+export const ConnectedPrivateRoute = connect(
+    mapStateToProps,
+    undefined
+)(PrivateRoute);

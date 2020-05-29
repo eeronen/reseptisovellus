@@ -16,9 +16,11 @@ $result = mysqli_query($connection, $sql);
 if (mysqli_num_rows($result) > 0) {
     $resultarray = array();
     while($row = mysqli_fetch_assoc($result)) {
-        $resultarray[] = utf8_encode($row["json_data"]);
+        $result_row = json_decode(utf8_encode($row["json_data"]));
+        $result_row->picture = $row["kuva"];
+        $resultarray[] = $result_row;
     }
-    echo "[" . join(",", $resultarray) . "]";
+    echo json_encode($resultarray);
 } else {
     echo "[]";
 }

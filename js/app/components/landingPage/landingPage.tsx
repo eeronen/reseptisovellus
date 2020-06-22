@@ -13,9 +13,34 @@ export const LandingPage: React.FC<{}> = () => {
             <VersionInfo />
             <FavoriteList favorites={getFavorites()} />
             <HistoryList history={getHistory()} />
+            <UseNewAPISwitcher />
         </div>
     );
 };
+
+export const UseNewAPISwitcher: React.FC<{}> = () => (
+    <div className="use-new-api">
+        <label className="use-new-api__container">
+            <input
+                type="checkbox"
+                className="use-new-api__input"
+                checked={localStorage.getItem("useNewAPI") === "true"}
+                onChange={event => {
+                    event.target.checked = !event.target.checked;
+                    const useNewAPI = localStorage.getItem("useNewAPI");
+                    if (useNewAPI !== null) {
+                        localStorage.setItem("useNewAPI", useNewAPI === "true" ? "false" : "true");
+                    } else {
+                        localStorage.setItem("useNewAPI", "true");
+                    }
+                    window.location.reload();
+                }}
+            />
+            <span className="use-new-api__slider" />
+        </label>
+        Käytä uutta reseptiserveriä
+    </div>
+);
 
 export const LandingPageTitle: React.FC<{}> = () => (
     <a className="landing-page__title__container" href="#/reseptit">

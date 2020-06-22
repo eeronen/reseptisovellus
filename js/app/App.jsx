@@ -13,6 +13,7 @@ import { store } from "./state";
 import { getRecipes } from "./services/recipeservice";
 import { setAllRecipes } from "./state/actions";
 import { ConnectedRecipeView } from "./components/recipeView/reduxRecipeView";
+import { ConnectedManageIngredients } from "./components/AdminTools/ManageIngredients";
 
 export class App extends React.Component {
     constructor(props) {
@@ -41,6 +42,7 @@ export class App extends React.Component {
                                 path="/reseptin-muokkaus/:recipeName"
                                 component={recipeEditingComponent}
                             />
+                            <Route path="/ainekset" component={ConnectedManageIngredients} />
                             <ConnectedPrivateRoute
                                 path="/hallitse"
                                 component={ConnectedManageRecipes}

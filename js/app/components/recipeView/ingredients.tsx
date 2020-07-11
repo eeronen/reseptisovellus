@@ -31,6 +31,9 @@ export const IngredientList: React.FC<IngredientListProps> = props => {
         return (
             <ul className="ingredientList">
                 {props.ingredients.map((ingredient, index) => {
+                    const wholeName = [ingredient.prefix, ingredient.name, ingredient.postfix]
+                        .filter(str => str !== undefined)
+                        .join(" ");
                     if (ingredient.subtitle) {
                         return (
                             <div className="ingredientList__ingredient-subtitle" key={index}>
@@ -67,9 +70,7 @@ export const IngredientList: React.FC<IngredientListProps> = props => {
                                         ingredient.quantity * props.portionMultiplier
                                     )}
                                 />
-                                <div className="ingredientList__ingredient-name">
-                                    {ingredient.name}
-                                </div>
+                                <div className="ingredientList__ingredient-name">{wholeName}</div>
                             </li>
                         );
                     } else {
@@ -85,9 +86,7 @@ export const IngredientList: React.FC<IngredientListProps> = props => {
                                         )}{" "}
                                     {ingredient.unit}
                                 </div>
-                                <div className="ingredientList__ingredient-name">
-                                    {ingredient.name}
-                                </div>
+                                <div className="ingredientList__ingredient-name">{wholeName}</div>
                             </li>
                         );
                     }

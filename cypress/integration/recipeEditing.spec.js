@@ -196,7 +196,7 @@ describe("Recipe editing", () => {
         });
 
         it("Should add new recipe", () => {
-            cy.route("POST", "/api/post_recipe.php?is_new=true", "OK");
+            cy.route("POST", "/api/post_recipe.php", "OK");
 
             cy.get(".submitbutton.submit").click();
             cy.contains("Resepti lisätty");

@@ -13,12 +13,35 @@ export function getRecipes(): Promise<Recipe[]> {
     return new Promise((resolve, reject) => {
         const xmlhttp = new XMLHttpRequest();
         xmlhttp.onload = () => {
-            resolve(JSON.parse(xmlhttp.responseText) as Recipe[]);
+            resolve(parseRecipeResponse(xmlhttp.responseText));
         };
         xmlhttp.onerror = () => reject(xmlhttp.statusText);
-        xmlhttp.open("GET", environment.apiUrl + "/get_recipes.php", true);
+        const getAPI =
+            localStorage.getItem("useNewAPI") === "true" || environment.testing
+                ? "/get_recipes.php"
+                : "/deprecated/get_recipes.php";
+        xmlhttp.open("GET", environment.apiUrl + getAPI, true);
         xmlhttp.send();
     }) as Promise<Recipe[]>;
+}
+
+export function parseRecipeResponse(data: string): Recipe[] {
+    const rawResponse = JSON.parse(data);
+    if (rawResponse.length > 0) {
+        return rawResponse.map(
+            (rawRecipe: any): Recipe => ({
+                ...rawRecipe,
+                portions: Number(rawRecipe.portions),
+                cookingTime: Number(rawRecipe.cookingTime),
+                ingredients: rawRecipe.ingredients.map((rawIngredient: any) => ({
+                    ...rawIngredient,
+                    quantity: Number(rawIngredient.quantity),
+                })),
+            })
+        );
+    } else {
+        throw new Error("Could not parse recipes");
+    }
 }
 
 export function putRecipe(data: Recipe): any {
@@ -32,9 +55,9 @@ export function putRecipe(data: Recipe): any {
             }
         };
         xmlhttp.onerror = () => reject(xmlhttp.statusText);
-        xmlhttp.open("POST", environment.apiUrl + "/post_recipe.php?is_new=true", true);
+        xmlhttp.open("POST", environment.apiUrl + "/post_recipe.php", true);
         xmlhttp.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
-        xmlhttp.send(`name=${data.name}&json_data=${JSON.stringify(data)}`);
+        xmlhttp.send(`json_data=${encodeURIComponent(JSON.stringify(data))}`);
     });
 }
 
@@ -49,9 +72,13 @@ export function editRecipe(data: Recipe) {
             }
         };
         xmlhttp.onerror = () => reject(xmlhttp.statusText);
-        xmlhttp.open("POST", environment.apiUrl + "/post_recipe.php?is_new=false", true);
+        xmlhttp.open("POST", environment.apiUrl + "/update_recipe.php", true);
         xmlhttp.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
-        xmlhttp.send(`name=${data.name}&json_data=${JSON.stringify(data)}`);
+        xmlhttp.send(
+            `name=${encodeURIComponent(data.name)}&json_data=${encodeURIComponent(
+                JSON.stringify(data)
+            )}`
+        );
     });
 }
 
@@ -146,3 +173,35 @@ function handleError(error: any): Promise<any> {
     showErrorDialog(error);
     return Promise.reject(error.message || error);
 }
+
+export const changeIngredientData = (data: {
+    originalName: string;
+    prefix?: string;
+    newName: string;
+    postfix?: string;
+}): Promise<boolean> => {
+    return new Promise((resolve, reject) => {
+        const xmlhttp = new XMLHttpRequest();
+        xmlhttp.onload = () => {
+            if (xmlhttp.status === 200) {
+                resolve(true);
+            } else {
+                reject(false);
+            }
+        };
+        xmlhttp.onerror = () => reject(xmlhttp.statusText);
+        xmlhttp.open("POST", environment.apiUrl + "/change_ingredient_data.php", true);
+        xmlhttp.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
+        let postData = `originalName=${encodeURIComponent(
+            data.originalName
+        )}&newName=${encodeURIComponent(data.newName)}`;
+        if (data.prefix) {
+            postData += `&prefix=${encodeURIComponent(data.prefix)}`;
+        }
+        if (data.postfix) {
+            postData += `&postfix=${encodeURIComponent(data.postfix)}`;
+        }
+
+        xmlhttp.send(postData);
+    });
+};

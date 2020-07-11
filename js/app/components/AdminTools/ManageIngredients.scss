@@ -1,0 +1,13 @@
+@import "common";
+
+.ingredient-list {
+    &__ingredient, &__manage-ingredient {
+        padding: 1em;
+        margin: 0.5em;
+        background-color: $monocromatic-light;
+        &--changed {
+            background-color: green;
+        }
+    }
+    
+}

@@ -30,6 +30,8 @@ export class Ingredient {
     quantity?: number;
     unit?: string;
     subtitle?: string;
+    prefix?: string;
+    postfix?: string;
 
     constructor(isIngredient: Boolean) {
         if (!isIngredient) {

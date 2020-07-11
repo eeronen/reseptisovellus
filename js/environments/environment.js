@@ -11,9 +11,7 @@ if (process.env.NODE_ENV === "production") {
     (production = true), (apiUrl = "https://reseptit.veerola.fi/api");
 } else if (process.env.NODE_ENV === "nightly") {
     (production = true), (apiUrl = "https://reseptit-nightly.veerola.fi/api");
-}
-
-if (process.env.TEST_ENV) {
+} else if (process.env.NODE_ENV === "testing") {
     testing = true;
 }
 

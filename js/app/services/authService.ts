@@ -6,15 +6,6 @@
 import { environment } from "../../environments/environment";
 
 export function login(password: string) {
-    if (environment.testing) {
-        return new Promise((resolve, reject) => {
-            if (password === "testpassword") {
-                resolve();
-            } else {
-                reject();
-            }
-        });
-    }
     return new Promise((resolve, reject) => {
         const xmlhttp = new XMLHttpRequest();
         xmlhttp.onload = () => {

@@ -2,48 +2,62 @@
 require "utils/connection.php";
 require "utils/token.php";
 
-$isNewRecipe = TRUE;
-if (isset($_GET["is_new"])) {
-    $isNewRecipe = filter_var($_GET["is_new"], FILTER_VALIDATE_BOOLEAN);
-}
-
-if (!$isNewRecipe) {
-    if (!isset($_COOKIE["auth_token"]) || !check_token($_COOKIE["auth_token"])) {
-        http_response_code(401);
-        die("Authorization needed for editing recipes");
-    }
-}
 
 if (!isset($_POST["json_data"])) {
     http_response_code(400);
     die("json_data was not set");
-} elseif (!isset($_POST["name"])) {
+}
+
+$recipeData = mb_convert_encoding($_POST["json_data"], "UTF-8");
+$recipe = json_decode(urldecode($recipeData));
+
+if (!isset($recipe->name)) {
     http_response_code(400);
-    die("name was not set");
+    die("Recipe does not have a name");
 }
 
-$recipeJsonData = mb_convert_encoding($_POST["json_data"], "ISO-8859-1");
-$recipeName = mb_convert_encoding($_POST["name"], "ISO-8859-1");
-
-$sql;
-if ($isNewRecipe) {
-    $sql = "INSERT INTO RESEPTIT_SIMPLE (nimi, json_data) VALUES ('{$recipeName}', '{$recipeJsonData}')";
-} else {
-    $sql = "UPDATE RESEPTIT_SIMPLE SET nimi='{$recipeName}', json_data='{$recipeJsonData}' WHERE `nimi`='{$recipeName}'";
-}
+$sql = "INSERT INTO recipes (name, portions, cookingTime, category, picture)
+    VALUES ('{$recipe->name}', '{$recipe->portions}', '{$recipe->cookingTime}', '{$recipe->category}', '{$recipe->picture}')";
 
 if (mysqli_query($connection, $sql)) {
-    if ($isNewRecipe) {
-        echo "recipe added successfully";
-    } else {
-        echo "recipe updated successfully";
+    $recipeId = mysqli_insert_id($connection);
+    foreach($recipe->ingredients as $index=>$ingredient) {
+        if (isset($ingredient->subtitle)) {
+            mysqli_query(
+                $connection,
+                "INSERT INTO subtitles (recipeId, subtitle, arrayIndex)
+                VALUES ({$recipeId}, '{$ingredient->subtitle}', {$index})"
+            );
+        } else {
+            $ingredientResult = mysqli_query(
+                $connection,
+                "SELECT id FROM ingredients WHERE name='{$ingredient->name}'"
+            );
+            if (mysqli_num_rows($ingredientResult) > 0) {
+                $ingredientId = mysqli_fetch_assoc($ingredientResult)["id"];
+                mysqli_query(
+                    $connection,
+                    "INSERT INTO quantities (recipeId, ingredientId, quantity, unit, arrayIndex)
+                    VALUES ('{$recipeId}', '{$ingredientId}', '{$ingredient->quantity}', '{$ingredient->unit}', {$index})"
+                );
+            } else {
+                mysqli_query($connection, "INSERT INTO ingredients (name) VALUES ('{$ingredient->name}')");
+                $ingredientId = mysqli_insert_id($connection);
+                mysqli_query(
+                    $connection,
+                    "INSERT INTO quantities (recipeId, ingredientId, quantity, unit, arrayIndex)
+                    VALUES ('{$recipeId}', '{$ingredientId}', '{$ingredient->quantity}', '{$ingredient->unit}', {$index})"
+                );
+            }
+        }
     }
-} else {
-    http_response_code(500);
-    if ($isNewRecipe) {
-        echo "could not add to database";
-    } else {
-        echo "could not update recipe";
+
+    foreach($recipe->instructions as $index=>$instruction) {
+        mysqli_query(
+            $connection,
+            "INSERT INTO instructions (recipeId, instruction, arrayIndex)
+            VALUES ({$recipeId}, '$instruction', {$index})"
+        );
     }
 }
 ?>

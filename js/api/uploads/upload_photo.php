@@ -12,9 +12,9 @@ if (!isset($_COOKIE["auth_token"]) || !check_token($_COOKIE["auth_token"])) {
     die("You must set recipe name as url parameter");
 }
 
-$name = mb_convert_encoding($_GET["name"], "ISO-8859-1");
+$name = mb_convert_encoding($_GET["name"], "UTF-8");
 
-$recipeName = mb_convert_encoding($name, "ISO-8859-1");
+$recipeName = mb_convert_encoding($name, "UTF-8");
 
 $img = $_FILES["recipeImage"];
 $imageFileType = strtolower(pathinfo($img["name"],PATHINFO_EXTENSION));
@@ -33,11 +33,11 @@ if (move_uploaded_file($img["tmp_name"], $target_file)) {
 } else {
     echo "Sorry, there was an error uploading your file.";
 }
-$sql_for_old_photo = "SELECT kuva FROM RESEPTIT_SIMPLE WHERE nimi = '{$name}'";
+$sql_for_old_photo = "SELECT picture FROM recipes WHERE name = '{$name}'";
 $old_photo_query = mysqli_query($connection, $sql_for_old_photo);
 $old_photo_name = mysqli_fetch_assoc($old_photo_query)["kuva"];
 
-$sql = "UPDATE RESEPTIT_SIMPLE SET kuva='{$image_file_name}' WHERE `nimi`='{$recipeName}'";
+$sql = "UPDATE recipes SET picture='{$image_file_name}' WHERE `name`='{$recipeName}'";
 
 
 if (mysqli_query($connection, $sql)) {

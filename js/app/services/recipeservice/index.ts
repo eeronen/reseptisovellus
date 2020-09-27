@@ -16,11 +16,7 @@ export function getRecipes(): Promise<Recipe[]> {
             resolve(parseRecipeResponse(xmlhttp.responseText));
         };
         xmlhttp.onerror = () => reject(xmlhttp.statusText);
-        const getAPI =
-            localStorage.getItem("useNewAPI") === "true" || environment.testing
-                ? "/get_recipes.php"
-                : "/deprecated/get_recipes.php";
-        xmlhttp.open("GET", environment.apiUrl + getAPI, true);
+        xmlhttp.open("GET", environment.apiUrl + "/get_recipes.php", true);
         xmlhttp.send();
     }) as Promise<Recipe[]>;
 }

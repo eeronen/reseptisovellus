@@ -64,6 +64,38 @@ ul {
     }
 }
 
+.unit-changer {
+    &__list {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        left: 5em;
+        padding: 0.5em;
+        background-color: $grey-1;
+        z-index: 1;
+        border-radius: 0.25em;
+
+        &::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            right: 100%;
+            margin-top: -5px;
+            border: 5px solid transparent;
+            border-right-color: $grey-1;
+        }
+    }
+    &__list-item {
+        padding: 0.5em;
+        border-radius: 0.1em;
+        background-color: $monocromatic-light;
+        margin: 0.25em 0;
+        &--selected {
+            background-color: $monocromatic-base;
+        }
+    }
+}
+
 .portion-control{
     &__container {
         display: flex;
@@ -137,6 +169,11 @@ ul {
     
     &__ingredient-name {
         align-self: center;
+    }
+    &__ingredient-input {
+        display: flex;
+        align-items: center;
+        position: relative;
     }
 }
 

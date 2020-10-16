@@ -18,3 +18,5 @@ export const getPortionsMultiplier = globalize((state): number => {
 export const getAppliedFilters = globalize((state): string[] => {
     return state.appliedFilters;
 });
+
+export const getSelectedUnits = globalize(state => state.selectedUnits);

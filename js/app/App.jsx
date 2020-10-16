@@ -12,7 +12,7 @@ import { Provider } from "react-redux";
 import { store } from "./state";
 import { getRecipes } from "./services/recipeservice";
 import { setAllRecipes } from "./state/actions";
-import { ConnectedRecipeView } from "./components/recipeView/reduxRecipeView";
+import { ConnectedRecipeView } from "./components/recipeView/RecipeView";
 import { ConnectedManageIngredients } from "./components/AdminTools/ManageIngredients";
 
 export class App extends React.Component {

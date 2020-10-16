@@ -17,18 +17,18 @@ export const FilterInput: React.FC<FilterInputProps> = props => {
             <input
                 type="text"
                 name="Filter"
-                className="filter-input"
+                className="filter-input__input"
                 placeholder="Syötä raaka-aine"
                 value={inputValue}
                 onChange={event => setInputValue(event.target.value)}
             />
             {inputValue.length !== 0 && (
-                <div className="filter-input__list__container">
+                <div className="filter-input__list-container">
                     <ul className="filter-input__list">
                         {getSuggestions(props.ingredients, inputValue).map(suggestion => (
                             <li
                                 key={suggestion}
-                                className="filter-input__suggestion-list__item"
+                                className="filter-input__list-item"
                                 onClick={() => {
                                     props.filterAdded(suggestion);
                                     setInputValue("");

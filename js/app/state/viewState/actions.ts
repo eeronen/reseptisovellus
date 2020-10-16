@@ -1,3 +1,4 @@
+import { UnitName } from "../../utils/unitChanger";
 import {
     PORTIONS_MULTIPLIER_SET,
     SET_EDITABLE_INDEX,
@@ -5,6 +6,8 @@ import {
     ADD_FILTER,
     REMOVE_FILTER,
     RESET_FILTERS,
+    SET_UNIT,
+    RESET_UNITS,
 } from "./actionTypes";
 
 export const setPortionsMultiplier = (multiplier: number) => ({
@@ -43,4 +46,19 @@ export const removeFilter = (filter: string) => ({
 export const resetFilters = () => ({
     type: RESET_FILTERS,
     payload: {},
+});
+
+export const setUnit = (index: number, unit: UnitName) => ({
+    type: SET_UNIT,
+    payload: {
+        index,
+        unit,
+    },
+});
+
+export const resetUnits = (ingredientNumber: number) => ({
+    type: RESET_UNITS,
+    payload: {
+        ingredientNumber,
+    },
 });

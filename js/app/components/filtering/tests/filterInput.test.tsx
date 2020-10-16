@@ -42,7 +42,7 @@ describe("filterInput", () => {
         expect(setState.lastCall.calledWith("foo"));
 
         wrapper
-            .find(".filter-input__suggestion-list__item")
+            .find(".filter-input__list-item")
             .first()
             .simulate("click");
         expect(setState.lastCall.calledWith(""));

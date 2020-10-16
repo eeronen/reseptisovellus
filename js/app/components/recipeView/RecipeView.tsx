@@ -1,5 +1,5 @@
 import * as React from "react";
-import { Recipe } from "../../recipe";
+import { Ingredient, Recipe } from "../../recipe";
 import { ConnectedIngredientList } from "./ingredients";
 import { InstructionList } from "./instructions";
 import { PortionControl } from "./portions";
@@ -30,6 +30,7 @@ interface DispatchProps {
     setPortions: (portions: number) => void;
     resetEditMode: () => void;
     resetPortions: () => void;
+    resetUnits: (ingredients: Ingredient[]) => void;
 }
 
 type RecipeViewProps = OwnProps & StateProps & DispatchProps;
@@ -74,6 +75,9 @@ const mapDispatchToProps = (dispatch: Dispatch, ownProps: OwnProps): DispatchPro
         resetPortions: () => {
             dispatch(actions.setPortionsMultiplier(1));
         },
+        resetUnits: ingredients => {
+            dispatch(actions.resetUnits(ingredients.length));
+        },
     };
 };
 
@@ -82,7 +86,8 @@ const RecipeView: React.FC<RecipeViewProps> = props => {
         document.title = props.recipeName;
         props.resetPortions();
         addToHistory(props.recipeName);
-    }, [props.recipeName]);
+        props.resetUnits(props.recipe.ingredients);
+    }, [props.recipeName, props.recipe]);
 
     if (!props.recipesLoaded) {
         return <LoadingSpinner />;

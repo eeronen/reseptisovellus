@@ -1,28 +1,34 @@
-.landing-page__version-info {
+.version-info {
     border: 1px solid $grey-4;
     border-radius: 0.5em;
     margin-top: 1em;
     background-color: $grey-0;
     overflow: hidden;
+
     &__header {
         border-bottom: 1px solid $grey-4;
         padding: 0.5em;
         background-color: $monocromatic-light;
         font-weight: bold;
     }
+
+    &__text {
+        color: $monocromatic-dark;
+    }
+
+    &__feature-list {
+        list-style-type: disc;
+        margin: 0.5em 0 0 1em;
+    }
+
+    &__feature-list-item {
+        padding: 0.5em 0;
+    }
+
     &__body {
         padding: 0.5em;
-        &__text {
-            color: $monocromatic-dark;
-        }
-        &__feature-list {
-            list-style-type: disc;
-            margin: 0.5em 0 0 1em;
-            &__item {
-                padding: 0.5em 0;
-            }
-        }
-    }   
+    } 
+  
     &__ok-button {
         background-color: $monocromatic-base;
         border: none;

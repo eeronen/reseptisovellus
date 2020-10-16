@@ -1,3 +1,4 @@
+import { UnitName } from "../../utils/unitChanger";
 import { makeReducer } from "../utils";
 import {
     PORTIONS_MULTIPLIER_SET,
@@ -6,6 +7,8 @@ import {
     ADD_FILTER,
     RESET_FILTERS,
     REMOVE_FILTER,
+    SET_UNIT,
+    RESET_UNITS,
 } from "./actionTypes";
 
 const initialState = {
@@ -13,6 +16,7 @@ const initialState = {
     isInEditMode: false,
     editableIndex: undefined as number | undefined,
     appliedFilters: [] as string[],
+    selectedUnits: [] as UnitName[],
 };
 
 export const viewStateReducer = makeReducer(initialState, {
@@ -38,5 +42,21 @@ export const viewStateReducer = makeReducer(initialState, {
         const filters = [...state.appliedFilters];
         filters.splice(removeIndex, 1);
         return { ...state, appliedFilters: filters };
+    },
+    [SET_UNIT]: (state, payload) => {
+        const { index, unit } = payload;
+        const currentUnits = [...state.selectedUnits];
+        if (index < currentUnits.length) {
+            currentUnits[index] = unit;
+        }
+        return { ...state, selectedUnits: currentUnits };
+    },
+    [RESET_UNITS]: (state, payload) => {
+        const { ingredientNumber } = payload;
+        const units = [];
+        for (let i = 0; i < ingredientNumber; i++) {
+            units[i] = null;
+        }
+        return { ...state, selectedUnits: units };
     },
 });

@@ -11,6 +11,17 @@ $recipe-instruction-color:          black;
 ul {
     padding: 0;
 }
+
+.recipe-favorite-control {
+    float: right;
+    margin-right: 12px;
+    font-size: 1.25em;
+    color: #999999;
+    &--is-favorite {
+        color: $favourite-yellow;
+    }
+}
+
 .recipe-details {
     &__title-block {
         display: flex;
@@ -44,16 +55,6 @@ ul {
         font-weight: bold;
 
         font-family: $header-font;
-
-        &__favorite {
-            float: right;
-            margin-right: 12px;
-            font-size: 1.25em;
-            color: #999999;
-            &.favorite {
-                color: $favourite-yellow;
-            }
-        }
     }
 
     &__icon {
@@ -61,6 +62,38 @@ ul {
         height: 24px;
         width: 24px;
         margin-right: 12px;
+    }
+}
+
+.unit-changer {
+    &__list {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        left: 5em;
+        padding: 0.5em;
+        background-color: $grey-1;
+        z-index: 1;
+        border-radius: 0.25em;
+
+        &::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            right: 100%;
+            margin-top: -5px;
+            border: 5px solid transparent;
+            border-right-color: $grey-1;
+        }
+    }
+    &__list-item {
+        padding: 0.5em;
+        border-radius: 0.1em;
+        background-color: $monocromatic-light;
+        margin: 0.25em 0;
+        &--selected {
+            background-color: $monocromatic-base;
+        }
     }
 }
 
@@ -97,12 +130,12 @@ ul {
     }
 }
 
-.ingredientList{
+.ingredient-list{
     margin-top: 30px;
     list-style-type:none;
     margin-left: 1em;
 
-    &__ingredient-subtitle {
+    &__subtitle {
         color: $ingredient-subtitle-color;
         font-weight: bold;
         margin-top: 2em;
@@ -138,9 +171,14 @@ ul {
     &__ingredient-name {
         align-self: center;
     }
+    &__ingredient-input {
+        display: flex;
+        align-items: center;
+        position: relative;
+    }
 }
 
-.instructionsList {
+.instructions-list {
     &__list {
         margin-left: 1em;
     }

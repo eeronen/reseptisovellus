@@ -76,17 +76,14 @@ export function FilteredRecipes(props: { recipes: Recipe[]; filters: string[] })
         <ul className="filtered-recipes__list">
             {filteredRecipes.length !== 0 ? (
                 filteredRecipes.map(recipeName => (
-                    <li className="filtered-recipes__list__item" key={recipeName}>
-                        <Link
-                            to={"/resepti/" + recipeName}
-                            className="filtered-recipes__list__item__link"
-                        >
+                    <li className="filtered-recipes__list-item" key={recipeName}>
+                        <Link to={"/resepti/" + recipeName} className="filtered-recipes__link">
                             {recipeName}
                         </Link>
                     </li>
                 ))
             ) : (
-                <div className="filtered-recipes__list__no-results">Ei reseptejä</div>
+                <div className="filtered-recipes__list--no-results">Ei reseptejä</div>
             )}
         </ul>
     );

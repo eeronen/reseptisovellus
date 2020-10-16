@@ -10,7 +10,7 @@ export const FilterList: React.FC<{
                 <div className="filter-list__item" key={filter}>
                     {filter}
                     <div className="filter-list__remove" onClick={removeFilter(filter)}>
-                        <div className="filter-list__remove__icon">x</div>
+                        <div className="filter-list__remove-icon">x</div>
                     </div>
                 </div>
             ))}

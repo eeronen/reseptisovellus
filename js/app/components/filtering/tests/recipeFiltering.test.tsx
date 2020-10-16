@@ -54,6 +54,6 @@ describe("filteredRecipes", () => {
             <FilteredRecipes recipes={TEST_RECIPE} filters={["nonexistent"]} />
         );
         expect(wrapper.find(Link)).to.have.lengthOf(0);
-        expect(wrapper.find(".filtered-recipes__list__no-results")).to.have.lengthOf(1);
+        expect(wrapper.find(".filtered-recipes__list--no-results")).to.have.lengthOf(1);
     });
 });

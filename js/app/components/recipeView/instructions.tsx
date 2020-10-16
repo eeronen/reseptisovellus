@@ -12,7 +12,7 @@ const Instructions: React.FC<{ instructions: string[] }> = props => {
             <>
                 {props.instructions.map((instruction, i) => {
                     return (
-                        <li className="instructionsList__instruction" key={i}>
+                        <li className="instructions-list__instruction" key={i}>
                             {instruction}
                         </li>
                     );

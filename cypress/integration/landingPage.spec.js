@@ -1,7 +1,7 @@
 import { BASE_URL } from "../support";
 
-const logo = () => cy.get(".landing-page__title__logo");
-const versionInfo = () => cy.get(".landing-page__version-info");
+const logo = () => cy.get(".landing-page-title__logo");
+const versionInfo = () => cy.get(".version-info");
 
 describe("Landing page", () => {
     it("Should display all items", () => {

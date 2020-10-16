@@ -1,9 +1,9 @@
 import { BASE_URL } from "../support";
 
 const portionNumber = () => cy.get(".portion-control__portion-number");
-const quantityInput = () => cy.get(".ingredientList__ingredient-quantity--input");
-const favoriteButton = () => cy.get(".recipe-details__header__favorite");
-const frontpageFavorites = () => cy.get(".landing-page__favorites__container");
+const quantityInput = () => cy.get(".ingredient-list__ingredient-quantity--input");
+const favoriteButton = () => cy.get(".recipe-favorite-control");
+const frontpageFavorites = () => cy.get(".landing-page-favorites__container");
 
 describe("Recipe view", () => {
     it("Should display all items", () => {

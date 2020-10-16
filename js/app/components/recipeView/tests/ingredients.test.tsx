@@ -45,7 +45,7 @@ describe("ingredients", () => {
     });
 
     it("Should render subtitle", () => {
-        expect(wrapper.find(".ingredientList__ingredient-subtitle")).to.have.lengthOf(1);
+        expect(wrapper.find(".ingredient-list__subtitle")).to.have.lengthOf(1);
     });
 
     it("Should round to 2 decimals", () => {
@@ -63,7 +63,7 @@ describe("ingredients", () => {
                 selectUnit={(_, __) => {}}
             />
         );
-        expect(roundedWrapper.find(".ingredientList__ingredient-quantity").text()).to.equal(
+        expect(roundedWrapper.find(".ingredient-list__ingredient-quantity").text()).to.equal(
             "1.23 "
         );
     });
@@ -83,6 +83,6 @@ describe("ingredients", () => {
                 selectUnit={(_, __) => {}}
             />
         );
-        expect(omittedWrapper.find(".ingredientList__ingredient-quantity").text()).to.equal(" ");
+        expect(omittedWrapper.find(".ingredient-list__ingredient-quantity").text()).to.equal(" ");
     });
 });

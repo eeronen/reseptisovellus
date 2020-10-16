@@ -1,6 +1,6 @@
 import { BASE_URL } from "../support";
 
-const filterInput = () => cy.get(".filter-input");
+const filterInput = () => cy.get(".filter-input__input");
 const filterItem = () => cy.get(".filter-list__item");
 
 describe("Recipe list", () => {
@@ -32,7 +32,7 @@ describe("Recipe list", () => {
 
         it("Should clear filters", () => {
             filterItem()
-                .get(".filter-list__remove__icon")
+                .get(".filter-list__remove-icon")
                 .click();
             filterItem().should("not.exist");
             cy.contains("recipe1");

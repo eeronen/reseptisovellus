@@ -33,7 +33,7 @@ type IngredientListProps = OwnProps & StateProps & DispatchProps;
 export const IngredientList: React.FC<IngredientListProps> = props => {
     if (props.ingredients.length !== 0) {
         return (
-            <ul className="ingredientList">
+            <ul className="ingredient-list">
                 {props.ingredients.map((ingredient, index) => (
                     <IngredientListItem
                         key={index}
@@ -65,7 +65,7 @@ const IngredientListItem: React.FC<{
     const [blurTimeout, setBlurTimeout] = React.useState(null as null | number);
 
     if (ingredient.subtitle) {
-        return <div className="ingredientList__ingredient-subtitle">{ingredient.subtitle}</div>;
+        return <div className="ingredient-list__subtitle">{ingredient.subtitle}</div>;
     }
 
     const wholeName = [ingredient.prefix, ingredient.name, ingredient.postfix]
@@ -78,7 +78,7 @@ const IngredientListItem: React.FC<{
     if (isInEditMode) {
         return (
             <li
-                className="ingredientList__ingredient-container"
+                className="ingredient-list__ingredient-container"
                 onBlur={() =>
                     setBlurTimeout(
                         setTimeout(() => {
@@ -88,9 +88,9 @@ const IngredientListItem: React.FC<{
                 }
                 onFocus={() => clearTimeout(blurTimeout)}
             >
-                <div className="ingredientList__ingredient-input">
+                <div className="ingredient-list__ingredient-input">
                     <input
-                        className="ingredientList__ingredient-quantity ingredientList__ingredient-quantity--input"
+                        className="ingredient-list__ingredient-quantity ingredient-list__ingredient-quantity--input"
                         type="number"
                         min={0}
                         step="any"
@@ -136,21 +136,21 @@ const IngredientListItem: React.FC<{
                         }}
                     />
                 </div>
-                <div className="ingredientList__ingredient-name">{wholeName}</div>
+                <div className="ingredient-list__ingredient-name">{wholeName}</div>
             </li>
         );
     } else {
         return (
-            <li className="ingredientList__ingredient-container">
+            <li className="ingredient-list__ingredient-container">
                 <div
-                    className="ingredientList__ingredient-quantity"
+                    className="ingredient-list__ingredient-quantity"
                     onClick={() => setEditMode(true)}
                 >
                     {ingredient.quantity !== 0 &&
                         RoundTo2Decimals(displayQuantity * portionMultiplier)}{" "}
                     {displayUnit}
                 </div>
-                <div className="ingredientList__ingredient-name">{wholeName}</div>
+                <div className="ingredient-list__ingredient-name">{wholeName}</div>
             </li>
         );
     }

@@ -11,11 +11,11 @@ export const VersionInfo: React.FC<{}> = () => {
 
     if (!isLatestSeen) {
         return (
-            <div className="landing-page__version-info">
+            <div className="version-info">
                 <VersionInfoHeader />
                 <VersionInfoBody />
                 <button
-                    className="landing-page__version-info__ok-button"
+                    className="version-info__ok-button"
                     onClick={() => {
                         markLatestVersionAsSeen();
                         setLatestSeen(true);
@@ -31,20 +31,17 @@ export const VersionInfo: React.FC<{}> = () => {
 };
 
 const VersionInfoHeader: React.FC<{}> = () => (
-    <div className="landing-page__version-info__header">Reseptisovellusta on päivitetty</div>
+    <div className="version-info__header">Reseptisovellusta on päivitetty</div>
 );
 
 const VersionInfoBody: React.FC<{}> = () => {
     const features = getNewFeaturesSince(getLastSeenVersion());
     return (
-        <div className="landing-page__version-info__body">
-            <div className="landing-page__version-info__body__text">Uutta tässä versiossa:</div>
-            <ul className="landing-page__version-info__body__feature-list">
+        <div className="version-info__body">
+            <div className="version-info__text">Uutta tässä versiossa:</div>
+            <ul className="version-info__feature-list">
                 {features.map((feature, index) => (
-                    <li
-                        key={index}
-                        className="landing-page__version-info__body__feature-list__item"
-                    >
+                    <li key={index} className="version-info__feature-list-item">
                         {feature}
                     </li>
                 ))}

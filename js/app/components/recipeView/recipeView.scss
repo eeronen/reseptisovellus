@@ -11,6 +11,17 @@ $recipe-instruction-color:          black;
 ul {
     padding: 0;
 }
+
+.recipe-favorite-control {
+    float: right;
+    margin-right: 12px;
+    font-size: 1.25em;
+    color: #999999;
+    &--is-favorite {
+        color: $favourite-yellow;
+    }
+}
+
 .recipe-details {
     &__title-block {
         display: flex;
@@ -44,16 +55,6 @@ ul {
         font-weight: bold;
 
         font-family: $header-font;
-
-        &__favorite {
-            float: right;
-            margin-right: 12px;
-            font-size: 1.25em;
-            color: #999999;
-            &.favorite {
-                color: $favourite-yellow;
-            }
-        }
     }
 
     &__icon {
@@ -129,12 +130,12 @@ ul {
     }
 }
 
-.ingredientList{
+.ingredient-list{
     margin-top: 30px;
     list-style-type:none;
     margin-left: 1em;
 
-    &__ingredient-subtitle {
+    &__subtitle {
         color: $ingredient-subtitle-color;
         font-weight: bold;
         margin-top: 2em;
@@ -177,7 +178,7 @@ ul {
     }
 }
 
-.instructionsList {
+.instructions-list {
     &__list {
         margin-left: 1em;
     }

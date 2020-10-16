@@ -12,26 +12,30 @@ $recipelist-hover-color:            $monocromatic-light;
 }
 
 .filter-input {
-    margin-top: 1em;
-    height: 2em;
-    border-radius: 0.5em;
-    border: 1px solid $monocromatic-medium;
-    padding-left: 1em;
+    &__input {
+        margin-top: 1em;
+        height: 2em;
+        border-radius: 0.5em;
+        border: 1px solid $monocromatic-medium;
+        padding-left: 1em;
+    }
+
     &__list {
         list-style-type: none;
         margin: 0;
-        &__container {
-            position: absolute;
-            z-index: 1000;
-            background-color: $grey-0;
-            width: 100%;
-            border: 1px solid $monocromatic-base;
-            max-width: 20em;
-            margin-right: 2em;
-        }
     }
 
-    &__suggestion-list__item {
+    &__list-container {
+        position: absolute;
+        z-index: 1000;
+        background-color: $grey-0;
+        width: 100%;
+        border: 1px solid $monocromatic-base;
+        max-width: 20em;
+        margin-right: 2em;
+    }
+    
+    &__list-item {
         padding: 0.5em 0.8em;
         text-overflow: ellipsis;
         &:nth-child(odd) {
@@ -51,10 +55,12 @@ $recipelist-hover-color:            $monocromatic-light;
         font-size: 0.8em;
         line-height: 0.8em
     }
+
     &__container {
         display: flex;
         flex-wrap: wrap;
     }
+
     &__remove {
         background-color: $grey-2;
         display: flex;
@@ -65,9 +71,10 @@ $recipelist-hover-color:            $monocromatic-light;
         justify-content: center;
         margin-left: 0.5em;
         border-radius: 50%;
-        &__icon {
-            color: $grey-5;
-        }
+    }
+
+    &__remove-icon {
+        color: $grey-5;
     }
 }
 
@@ -93,35 +100,36 @@ $recipelist-hover-color:            $monocromatic-light;
         padding: 0;
         width: 100%;
         max-width: 20em;
+    }
 
-        &__item {
-            cursor: pointer;
-            position: relative;
-            left: 0;
-            background-color: $grey-light;
+    &__list-item {
+        cursor: pointer;
+        position: relative;
+        left: 0;
+        background-color: $grey-light;
+        color: $recipelist-text-color;
+        margin-top: .5em;
+        margin-bottom: .5em;
+        border-radius: 0.2em;
+        &:hover {
             color: $recipelist-text-color;
-            margin-top: .5em;
-            margin-bottom: .5em;
-            border-radius: 0.2em;
-            &__link {
-                display: block;
-                height: 100%;
-                text-decoration: none;
-                padding: 0.7em 0.5em;
-        
-                &:visited, &:link{
-                    color: inherit;
-                }
-            }
-            &:hover {
-                color: $recipelist-text-color;
-                background-color: $recipelist-hover-color;
-                left: .1em;
-            }
-        
-            &:active {
-                background-color: $recipelist-active-color
-            }
+            background-color: $recipelist-hover-color;
+            left: .1em;
+        }
+    
+        &:active {
+            background-color: $recipelist-active-color
+        }
+    }
+
+    &__link {
+        display: block;
+        height: 100%;
+        text-decoration: none;
+        padding: 0.7em 0.5em;
+
+        &:visited, &:link{
+            color: inherit;
         }
     }
 }

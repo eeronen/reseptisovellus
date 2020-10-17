@@ -78,7 +78,10 @@ const ModalDialog: React.FC<{
     );
 };
 
-export const Modal: React.FC<{}> = props => {
+export const Modal: React.FC<{
+    header?: string;
+    primaryButton?: { action: () => void; text: string };
+}> = props => {
     const modalRoot = document.getElementById("modal-root");
     const el = document.createElement("div");
     modalRoot.appendChild(el);
@@ -89,5 +92,34 @@ export const Modal: React.FC<{}> = props => {
         };
     }, []);
 
-    return ReactDOM.createPortal(props.children, el);
+    if (props.header) {
+        return ReactDOM.createPortal(
+            <div className="modal-dialog__background">
+                <div className="modal-dialog">
+                    <div className="modal-dialog__header">{props.header}</div>
+                    <div className="modal-dialog__message">{props.children}</div>
+                    {props.primaryButton && (
+                        <div className="modal-dialog__footer">
+                            <div className="modal-dialog__footer__buttons">
+                                <button
+                                    className="modal-dialog__primary-button"
+                                    onClick={props.primaryButton.action}
+                                >
+                                    {props.primaryButton.text}
+                                </button>
+                            </div>
+                        </div>
+                    )}
+                </div>
+            </div>,
+            el
+        );
+    } else {
+        return ReactDOM.createPortal(
+            <div className="modal-dialog__background">
+                <div className="modal-dialog">{props.children}</div>
+            </div>,
+            el
+        );
+    }
 };

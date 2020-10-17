@@ -15,6 +15,7 @@ import * as PhotoIcon from "../../../assets/icon-plus.svg";
 import { Dispatch } from "redux";
 import { environment } from "../../../environments/environment";
 import { Modal, showErrorDialog } from "../../commonComponents/modalDialog";
+import { Link } from "react-router-dom";
 
 interface OwnProps {
     recipeName: string;
@@ -67,12 +68,20 @@ const RecipeViewHeader: React.FC<RecipeViewHeaderProps> = props => (
                     src={props.isTabbed ? Bookmark : UncheckedBookmark}
                     onClick={props.isTabbed ? props.removeTab : props.addTab}
                 />
-                {props.isLoggedIn && <img className="recipe-details__icon" src={EditIcon} />}
+                {props.isLoggedIn && <EditRecipeIcon recipeName={props.recipeName} />}
                 {props.isLoggedIn && <PictureUploadIcon recipeName={props.recipeName} />}
             </div>
         </div>
     </div>
 );
+
+const EditRecipeIcon: React.FC<{ recipeName: string }> = props => {
+    return (
+        <Link to={"/reseptin-muokkaus/" + props.recipeName}>
+            <img className="recipe-details__icon" src={EditIcon} />
+        </Link>
+    );
+};
 
 const PictureUploadIcon: React.FC<{ recipeName: string }> = props => (
     <>

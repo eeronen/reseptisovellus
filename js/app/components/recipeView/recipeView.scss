@@ -178,6 +178,21 @@ ul {
     }
 }
 
+.upload-dialog {
+    &__progress-bar {
+        height: 2em;
+        border: solid 1px $grey-2;
+        background-color: $grey-0;
+        border-radius: 0.25em;
+        &--filler {
+            background-color: $monocromatic-base;
+            height: 100%;
+            transition-property: width;
+            transition-duration: 0.5s;
+        }
+    }
+}
+
 .instructions-list {
     &__list {
         margin-left: 1em;

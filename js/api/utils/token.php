@@ -17,7 +17,7 @@ function create_token() {
 function check_token($token) {
     require "environment.php";
     require "connection.php";
-    $sql = "SELECT 1 FROM `AUTH_TOKENS` WHERE token = '{$token}'";
+    $sql = "SELECT 1 FROM `auth_tokens` WHERE token = '{$token}'";
     $result = mysqli_query($connection, $sql);
 
     return mysqli_num_rows($result) > 0;

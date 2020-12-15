@@ -1,10 +1,10 @@
 @import 'common';
 @import '../../styles/color-theme.scss';
 
-$navbar-hover-color:        $primary-medium;
-$navbar-background-color:   #c3dde5;
-$navbar-item-background:    #e5f9ff;
-$dark-text-color: $secondary-darkest;
+$navbar-hover-color:        $primary-dark;
+$navbar-background-color:   $primary-light;
+$navbar-item-background:    $primary-lighter;
+$dark-text-color: $black;
 
 @keyframes dropMenuExpand {
     from {
@@ -89,7 +89,7 @@ $dark-text-color: $secondary-darkest;
         float: inherit;
         background: transparent;
         border: none;
-        border-bottom: solid 1px $secondary-medium;
+        border-bottom: solid 1px $secondary-darker;
         font-size: 1.5em;
         animation: search-in 1s ease;
         width: 10em;
@@ -128,7 +128,7 @@ $dark-text-color: $secondary-darkest;
 
     }
     &__tab {
-        background-color: $primary-medium;
+        background-color: $primary-dark;
         align-items: center;
         border-radius: 0.5em;
         width: 5em;

@@ -1,10 +1,10 @@
 @import 'common';
 
 
-$categorylist-background-color:       #e5f9ff;
+$categorylist-background-color:       $primary-lighter;
 $categorylist-text-color:             $primary-dark;
-$categorylist-active-color:           $primary-base;
-$categorylist-hover-color:            $primary-base;
+$categorylist-active-color:           $primary-light;
+$categorylist-hover-color:            $primary-light;
 
 h4 {
     position: relative;

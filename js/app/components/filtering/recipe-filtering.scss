@@ -16,7 +16,7 @@ $recipelist-hover-color:            $primary-light;
         margin-top: 1em;
         height: 2em;
         border-radius: 0.5em;
-        border: 1px solid $primary-medium;
+        border: 1px solid $primary-dark;
         padding-left: 1em;
     }
 
@@ -28,9 +28,9 @@ $recipelist-hover-color:            $primary-light;
     &__list-container {
         position: absolute;
         z-index: 1000;
-        background-color: $secondary-lighter;
+        background-color: $primary-lighter;
         width: 100%;
-        border: 1px solid $primary-base;
+        border: 1px solid $primary-light;
         max-width: 20em;
         margin-right: 2em;
     }
@@ -62,7 +62,7 @@ $recipelist-hover-color:            $primary-light;
     }
 
     &__remove {
-        background-color: $secondary-medium;
+        background-color: $primary-light;
         display: flex;
         padding: 0.2em;
         width: 1em;
@@ -74,7 +74,7 @@ $recipelist-hover-color:            $primary-light;
     }
 
     &__remove-icon {
-        color: $secondary-darkest;
+        color: $black;
     }
 }
 
@@ -106,7 +106,7 @@ $recipelist-hover-color:            $primary-light;
         cursor: pointer;
         position: relative;
         left: 0;
-        background-color: $secondary-lightest;
+        background-color: $primary-lighter;
         color: $recipelist-text-color;
         margin-top: .5em;
         margin-bottom: .5em;

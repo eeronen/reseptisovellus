@@ -1,28 +1,28 @@
 
 $edit-input-focus-border:                   $primary-dark;
-$edit-input-focus-shadow:                   $primary-medium;
+$edit-input-focus-shadow:                   $primary-dark;
 $modal-header-background-color: $primary-light;
 $modal-header-text-color:       $primary-dark;
 
 $modal-text-background-color:   white;
 $modal-text-text-color:         black;
 
-$modal-footer-background-color: $primary-base;
+$modal-footer-background-color: $primary-light;
 $modal-footer-text-color:       $primary-dark;
 
-$modal-primary-button-bg-color:     $primary-base;
-$modal-secondary-button-bg-color:   $secondary-medium;
+$modal-primary-button-bg-color:     $primary-light;
+$modal-secondary-button-bg-color:   $primary-lighter;
 
-$error-header-background-color: $secondary-light;
+$error-header-background-color: $primary-lighter;
 $error-header-text-color:       $error-red;
 
 $error-text-background-color:   white;
 $error-text-text-color:         $error-red;
 
-$error-footer-text-color:       $secondary-darkest;
-$error-footer-background-color: $secondary-light;
+$error-footer-text-color:       $black;
+$error-footer-background-color: $primary-lighter;
 
-$error-primary-button-bg-color: $secondary-dark;
+$error-primary-button-bg-color: $secondary-darker;
 
 @mixin dialog-buttons() {
     margin-left: 0.5em;
@@ -44,7 +44,7 @@ $error-primary-button-bg-color: $secondary-dark;
         position: fixed;
         top: 0;
         left: 0;
-        background-color: rgba($color: #000000, $alpha: 0.4);
+        background-color: rgba($color: $black, $alpha: 0.4);
     }
 
     &__header {
@@ -69,8 +69,8 @@ $error-primary-button-bg-color: $secondary-dark;
         border-radius: 0.3em;
         border-style: solid;
         border-width: 1px;
-        border-color: #ccc;
-        background-color: white;
+        border-color: $primary-lighter;
+        background-color: $white;
         box-sizing: border-box;
         margin-top: 1em;
         &:focus{
@@ -116,7 +116,7 @@ $error-primary-button-bg-color: $secondary-dark;
         position: absolute;
         top: 0;
         left: 0;
-        background-color: rgba($color: #000000, $alpha: 0.4);
+        background-color: rgba($color: $black, $alpha: 0.4);
     }
 
     &__header {

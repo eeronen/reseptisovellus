@@ -3,8 +3,8 @@
 $recipe-view-header-color:          $primary-dark;
 $portionchanger-background-color:   $primary-light;
 $portionchanger-text-color:         $secondary-darker;
-$ingredient-subtitle-color:         $primary-medium;
-$ingredient-quantity-color:         $secondary-dark;
+$ingredient-subtitle-color:         $primary-dark;
+$ingredient-quantity-color:         $secondary-darker;
 $description-background-color:      $primary-light;
 $recipe-instruction-color:          black;
 
@@ -72,7 +72,7 @@ ul {
         position: absolute;
         left: 5em;
         padding: 0.5em;
-        background-color: $secondary-light;
+        background-color: $primary-lighter;
         z-index: 1;
         border-radius: 0.25em;
 
@@ -83,7 +83,7 @@ ul {
             right: 100%;
             margin-top: -5px;
             border: 5px solid transparent;
-            border-right-color: $secondary-light;
+            border-right-color: $primary-lighter;
         }
     }
     &__list-item {
@@ -92,7 +92,7 @@ ul {
         background-color: $primary-light;
         margin: 0.25em 0;
         &--selected {
-            background-color: $primary-base;
+            background-color: $primary-light;
         }
     }
 }
@@ -154,7 +154,7 @@ ul {
         font-weight: bold;
         cursor: pointer;
         &--input {
-            border: 1px solid $primary-medium;
+            border: 1px solid $primary-dark;
             border-radius: 4px;
             width: 60px;
             min-width: 60px;
@@ -181,11 +181,11 @@ ul {
 .upload-dialog {
     &__progress-bar {
         height: 2em;
-        border: solid 1px $secondary-medium;
-        background-color: $secondary-lighter;
+        border: solid 1px $secondary-darker;
+        background-color: $primary-lighter;
         border-radius: 0.25em;
         &--filler {
-            background-color: $primary-base;
+            background-color: $primary-light;
             height: 100%;
             transition-property: width;
             transition-duration: 0.5s;

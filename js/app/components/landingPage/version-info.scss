@@ -1,19 +1,19 @@
 .version-info {
-    border: 1px solid $grey-4;
+    border: 1px solid $secondary-darker;
     border-radius: 0.5em;
     margin-top: 1em;
-    background-color: $grey-0;
+    background-color: $secondary-lighter;
     overflow: hidden;
 
     &__header {
-        border-bottom: 1px solid $grey-4;
+        border-bottom: 1px solid $secondary-darker;
         padding: 0.5em;
-        background-color: $monocromatic-light;
+        background-color: $primary-light;
         font-weight: bold;
     }
 
     &__text {
-        color: $monocromatic-dark;
+        color: $primary-dark;
     }
 
     &__feature-list {
@@ -30,7 +30,7 @@
     } 
   
     &__ok-button {
-        background-color: $monocromatic-base;
+        background-color: $primary-base;
         border: none;
         border-radius: 6px;
         text-align: center;

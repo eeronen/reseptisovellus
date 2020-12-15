@@ -1,28 +1,28 @@
 
-$edit-input-focus-border:                   $monocromatic-dark;
-$edit-input-focus-shadow:                   $monocromatic-medium;
-$modal-header-background-color: $monocromatic-light;
-$modal-header-text-color:       $monocromatic-dark;
+$edit-input-focus-border:                   $primary-dark;
+$edit-input-focus-shadow:                   $primary-medium;
+$modal-header-background-color: $primary-light;
+$modal-header-text-color:       $primary-dark;
 
 $modal-text-background-color:   white;
 $modal-text-text-color:         black;
 
-$modal-footer-background-color: $monocromatic-base;
-$modal-footer-text-color:       $monocromatic-dark;
+$modal-footer-background-color: $primary-base;
+$modal-footer-text-color:       $primary-dark;
 
-$modal-primary-button-bg-color:     $monocromatic-base;
-$modal-secondary-button-bg-color:   $grey-2;
+$modal-primary-button-bg-color:     $primary-base;
+$modal-secondary-button-bg-color:   $secondary-medium;
 
-$error-header-background-color: $grey-1;
+$error-header-background-color: $secondary-light;
 $error-header-text-color:       $error-red;
 
 $error-text-background-color:   white;
 $error-text-text-color:         $error-red;
 
-$error-footer-text-color:       $grey-5;
-$error-footer-background-color: $grey-1;
+$error-footer-text-color:       $secondary-darkest;
+$error-footer-background-color: $secondary-light;
 
-$error-primary-button-bg-color: $grey-3;
+$error-primary-button-bg-color: $secondary-dark;
 
 @mixin dialog-buttons() {
     margin-left: 0.5em;

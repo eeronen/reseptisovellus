@@ -1,9 +1,5 @@
 @import 'common';
 
-
-$recipelist-text-color:             $secondary-darker;
-$recipelist-active-color:           $primary-light;
-$recipelist-hover-color:            $primary-light;
 .filter-content {
     margin-top: 1em;
     margin-left: 2em;
@@ -16,7 +12,7 @@ $recipelist-hover-color:            $primary-light;
         margin-top: 1em;
         height: 2em;
         border-radius: 0.5em;
-        border: 1px solid $primary-dark;
+        border: 1px solid var(--primary-3);
         padding-left: 1em;
     }
 
@@ -28,9 +24,9 @@ $recipelist-hover-color:            $primary-light;
     &__list-container {
         position: absolute;
         z-index: 1000;
-        background-color: $primary-lighter;
+        background-color: var(--primary-1);
         width: 100%;
-        border: 1px solid $primary-light;
+        border: 1px solid var(--primary-2);
         max-width: 20em;
         margin-right: 2em;
     }
@@ -39,7 +35,7 @@ $recipelist-hover-color:            $primary-light;
         padding: 0.5em 0.8em;
         text-overflow: ellipsis;
         &:nth-child(odd) {
-            background-color: $primary-light;
+            background-color: var(--primary-2);
         }
     }
 }
@@ -50,7 +46,7 @@ $recipelist-hover-color:            $primary-light;
         align-items: center;
         display: flex;
         border-radius: 0.6em;
-        background-color: $primary-light;
+        background-color: var(--primary-2);
         margin: 0.2em;
         font-size: 0.8em;
         line-height: 0.8em
@@ -62,7 +58,7 @@ $recipelist-hover-color:            $primary-light;
     }
 
     &__remove {
-        background-color: $primary-light;
+        background-color: var(--primary-2);
         display: flex;
         padding: 0.2em;
         width: 1em;
@@ -74,7 +70,7 @@ $recipelist-hover-color:            $primary-light;
     }
 
     &__remove-icon {
-        color: $black;
+        color: var(--black);
     }
 }
 
@@ -106,19 +102,19 @@ $recipelist-hover-color:            $primary-light;
         cursor: pointer;
         position: relative;
         left: 0;
-        background-color: $primary-lighter;
-        color: $recipelist-text-color;
+        background-color: var(--primary-1);
+        color: var(--primary-4);
         margin-top: .5em;
         margin-bottom: .5em;
         border-radius: 0.2em;
         &:hover {
-            color: $recipelist-text-color;
-            background-color: $recipelist-hover-color;
+            color: var(--primary-4);
+            background-color: var(--primary-2);
             left: .1em;
         }
     
         &:active {
-            background-color: $recipelist-active-color
+            background-color: var(--primary-2)
         }
     }
 

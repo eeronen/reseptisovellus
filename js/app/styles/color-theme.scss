@@ -1,11 +1,26 @@
 $favourite-yellow: #FFB208;
 $error-red: #FF5C4B;
 
-$primary-lighter: #eefbff;
-$primary-light: #B8EEFF;
-$primary-dark: #366E80;
-$secondary-darker: #495f66;
-$secondary-darkest: #242f33;
+$primary-hue: 213;
 
-$white: #fefefe;
-$black: #161616;
+:root {
+    --primary-1: hsl(#{$primary-hue},80%,90%);
+    --primary-2: hsl(#{$primary-hue},80%,75%);
+    --primary-3: hsl(#{$primary-hue},80%,50%);
+    --primary-4: hsl(#{$primary-hue},80%,25%);
+    --primary-5: hsl(#{$primary-hue},80%,10%);
+    --white: #fefefe;
+    --black: #161616;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --primary-1: hsl(#{$primary-hue},80%,20%);
+        --primary-2: hsl(#{$primary-hue},80%,35%);
+        --primary-3: hsl(#{$primary-hue},80%,50%);
+        --primary-4: hsl(#{$primary-hue},80%,65%);
+        --primary-5: hsl(#{$primary-hue},80%,80%);
+        --white: #333333;
+        --black: #cecece;
+    }
+}

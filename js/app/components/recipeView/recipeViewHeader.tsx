@@ -4,13 +4,13 @@ import { selectors, actions, StoreState } from "../../state";
 import { connect } from "react-redux";
 import { FavoriteControl } from "./favoriteControl";
 //@ts-ignore
-import * as Bookmark from "../../../assets/icon-bookmark.svg";
+import * as Bookmark from "../../../assets/icon-bookmark.inline.svg";
 //@ts-ignore
-import * as UncheckedBookmark from "../../../assets/icon-bookmark-unchecked.svg";
+import * as UncheckedBookmark from "../../../assets/icon-bookmark-unchecked.inline.svg";
 //@ts-ignore
-import * as EditIcon from "../../../assets/icon-edit.svg";
+import * as EditIcon from "../../../assets/icon-edit.inline.svg";
 //@ts-ignore
-import * as PhotoIcon from "../../../assets/icon-plus.svg";
+import * as PhotoIcon from "../../../assets/icon-plus.inline.svg";
 
 import { Dispatch } from "redux";
 import { environment } from "../../../environments/environment";
@@ -63,11 +63,12 @@ const RecipeViewHeader: React.FC<RecipeViewHeaderProps> = props => (
             <div className="recipe-details__name">{props.recipeName}</div>
             <div className="recipe-details__buttons">
                 <FavoriteControl recipeName={props.recipeName} />
-                <img
-                    className="recipe-details__icon"
-                    src={props.isTabbed ? Bookmark : UncheckedBookmark}
+                <div
+                    className="icon recipe-details__icon"
                     onClick={props.isTabbed ? props.removeTab : props.addTab}
-                />
+                >
+                    {props.isTabbed ? <Bookmark /> : <UncheckedBookmark />}
+                </div>
                 {props.isLoggedIn && <EditRecipeIcon recipeName={props.recipeName} />}
                 {props.isLoggedIn && <PictureUploadIcon recipeName={props.recipeName} />}
             </div>
@@ -78,23 +79,26 @@ const RecipeViewHeader: React.FC<RecipeViewHeaderProps> = props => (
 const EditRecipeIcon: React.FC<{ recipeName: string }> = props => {
     return (
         <Link to={"/reseptin-muokkaus/" + props.recipeName}>
-            <img className="recipe-details__icon" src={EditIcon} />
+            <div className="icon recipe-details__icon">
+                <EditIcon />
+            </div>
         </Link>
     );
 };
 
 const PictureUploadIcon: React.FC<{ recipeName: string }> = props => (
     <>
-        <img
-            className="recipe-details__icon"
-            src={PhotoIcon}
+        <div
+            className="icon recipe-details__icon"
             onClick={() => {
                 const uploadInput = document.querySelector("#pictureUpload") as HTMLElement;
                 if (uploadInput !== null) {
                     uploadInput.click();
                 }
             }}
-        />
+        >
+            <PhotoIcon />
+        </div>
         <PictureUploadInput {...props} />
     </>
 );

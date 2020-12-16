@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg id="SVGRoot" version="1.1" viewBox="0 0 32 32" height="100%" width="100%">
+     <g id="layer1">
+          <g id="icon-search">
+               <circle style="opacity:1;fill:none;fill-opacity:1;fill-rule:nonzero;stroke-width:2;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;paint-order:normal" id="path1429" cx="-20.680717" cy="11.3125" r="10" transform="scale(-1,1)" />
+               <rect style="opacity:1;fill-opacity:1;fill-rule:nonzero;stroke:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;paint-order:normal" id="rect1431" width="6" height="15" x="-25.650768" y="3.5901086" transform="matrix(-0.70710678,-0.70710678,-0.70710678,0.70710678,0,0)" />
+          </g>
+     </g>
+</svg>

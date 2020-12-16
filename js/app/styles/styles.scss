@@ -11,7 +11,7 @@
 @import "../components/AdminTools/ManageIngredients";
 
 body {
-    background-color: $primary-lighter;
+    background-color: var(--primary-1);
     margin: 0;
     font-family: 'Courier New', Courier, monospace;
 }
@@ -19,7 +19,18 @@ body {
 .main-content {
     max-width: 750px;
     margin: auto;
-    background-color: $white;
+    background-color: var(--white);
+    color: var(--black);
     min-height: 98vh;
     padding-bottom: 2vh;
+}
+
+.icon {
+    color: var(--black);
+    fill: var(--black);
+    stroke: var(--black);
+}
+
+svg {
+    overflow: visible;
 }

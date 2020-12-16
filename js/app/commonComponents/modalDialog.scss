@@ -1,28 +1,28 @@
 
-$edit-input-focus-border:                   $primary-dark;
-$edit-input-focus-shadow:                   $primary-dark;
-$modal-header-background-color: $primary-light;
-$modal-header-text-color:       $primary-dark;
+$edit-input-focus-border:                   var(--primary-3);
+$edit-input-focus-shadow:                   var(--primary-3);
+$modal-header-background-color: var(--primary-2);
+$modal-header-text-color:       var(--primary-3);
 
 $modal-text-background-color:   white;
 $modal-text-text-color:         black;
 
-$modal-footer-background-color: $primary-light;
-$modal-footer-text-color:       $primary-dark;
+$modal-footer-background-color: var(--primary-2);
+$modal-footer-text-color:       var(--primary-3);
 
-$modal-primary-button-bg-color:     $primary-light;
-$modal-secondary-button-bg-color:   $primary-lighter;
+$modal-primary-button-bg-color:     var(--primary-2);
+$modal-secondary-button-bg-color:   var(--primary-1);
 
-$error-header-background-color: $primary-lighter;
+$error-header-background-color: var(--primary-1);
 $error-header-text-color:       $error-red;
 
 $error-text-background-color:   white;
 $error-text-text-color:         $error-red;
 
-$error-footer-text-color:       $black;
-$error-footer-background-color: $primary-lighter;
+$error-footer-text-color:       var(--black);
+$error-footer-background-color: var(--primary-1);
 
-$error-primary-button-bg-color: $secondary-darker;
+$error-primary-button-bg-color: var(--primary-4);
 
 @mixin dialog-buttons() {
     margin-left: 0.5em;
@@ -44,7 +44,7 @@ $error-primary-button-bg-color: $secondary-darker;
         position: fixed;
         top: 0;
         left: 0;
-        background-color: rgba($color: $black, $alpha: 0.4);
+        background-color: rgba($color: var(--black), $alpha: 0.4);
     }
 
     &__header {
@@ -69,8 +69,8 @@ $error-primary-button-bg-color: $secondary-darker;
         border-radius: 0.3em;
         border-style: solid;
         border-width: 1px;
-        border-color: $primary-lighter;
-        background-color: $white;
+        border-color: var(--primary-1);
+        background-color: var(--white);
         box-sizing: border-box;
         margin-top: 1em;
         &:focus{
@@ -116,7 +116,7 @@ $error-primary-button-bg-color: $secondary-darker;
         position: absolute;
         top: 0;
         left: 0;
-        background-color: rgba($color: $black, $alpha: 0.4);
+        background-color: rgba($color: var(--black), $alpha: 0.4);
     }
 
     &__header {

@@ -1,7 +1,7 @@
 import * as React from "react";
 
 // @ts-ignore
-import * as SearchIcon from "../../../assets/icon-search.svg";
+import * as SearchIcon from "../../../assets/icon-search.inline.svg";
 import { connect } from "react-redux";
 import { selectors, store, actions, StoreState } from "../../state";
 
@@ -64,7 +64,9 @@ export const Search: React.FC<SearchProps & StateProps & DispachProps> = props =
     } else {
         return (
             <div className="search">
-                <img className="search__icon" src={SearchIcon} onClick={props.toggleExpanded} />
+                <div className="icon search__icon" onClick={props.toggleExpanded}>
+                    <SearchIcon />
+                </div>
             </div>
         );
     }

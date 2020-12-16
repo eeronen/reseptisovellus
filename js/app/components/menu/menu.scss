@@ -1,11 +1,6 @@
 @import 'common';
 @import '../../styles/color-theme.scss';
 
-$navbar-hover-color:        $primary-dark;
-$navbar-background-color:   $primary-light;
-$navbar-item-background:    $primary-lighter;
-$dark-text-color: $black;
-
 @keyframes dropMenuExpand {
     from {
         max-height: 0;
@@ -20,21 +15,21 @@ $dark-text-color: $black;
     align-items: center;
     display: flex;
     flex: none;
-    background-color: $navbar-item-background;
-    color: $dark-text-color;
+    background-color: var(--primary-1);
+    color: var(--black);
     border-radius: 4px;
     margin: 0.4em;
     a:visited, a:link {
-        color: $dark-text-color;
+        color: var(--black);
     }
     a:hover {
-        color: $dark-text-color;
-        background-color: $navbar-hover-color;
+        color: var(--black);
+        background-color: var(--primary-3);
     }
 }
 
 .navigation-bar{
-    background-color: $navbar-background-color;
+    background-color: var(--primary-2);
     padding: 0.7em;
     overflow: hidden;
     display: flex;
@@ -49,7 +44,7 @@ $dark-text-color: $black;
         display: flex;
         flex-direction: column;
         padding: 1em;
-        background-color: $navbar-background-color;
+        background-color: var(--primary-2);
         animation-name: dropMenuExpand;
         animation-duration: 0.5s;
         animation-timing-function: ease-out;
@@ -59,10 +54,13 @@ $dark-text-color: $black;
         height: 2em;
         width: 2em;
         margin-left: 0.3em;
+        color: var(--black);
+        fill: var(--black);
     }
 
     &__icon {
         height: 1.5em;
+        width: 1.5em;
         padding-right: 1em;
     }
 }
@@ -82,14 +80,19 @@ $dark-text-color: $black;
     margin-left: auto;
 
     &__icon {
+        height: 2em;
+        width: 2em;
         float: right;
+        color: var(--black);
+        fill: var(--black);
+        stroke: var(--black);
     }
 
     &__input {
         float: inherit;
         background: transparent;
         border: none;
-        border-bottom: solid 1px $secondary-darker;
+        border-bottom: solid 1px var(--primary-4);
         font-size: 1.5em;
         animation: search-in 1s ease;
         width: 10em;
@@ -103,7 +106,7 @@ $dark-text-color: $black;
         list-style-type: none;
         padding: 1em;
         margin: 0;
-        background-color: $navbar-background-color;
+        background-color: var(--primary-2);
         &.no-results {
             display: none;
         }
@@ -116,7 +119,7 @@ $dark-text-color: $black;
             background-color: initial;
         }
         a:visited, a:link {
-            color: $dark-text-color;
+            color: var(--black);
         }
     }
 }
@@ -128,7 +131,7 @@ $dark-text-color: $black;
 
     }
     &__tab {
-        background-color: $primary-dark;
+        background-color: var(--primary-3);
         align-items: center;
         border-radius: 0.5em;
         width: 5em;
@@ -140,7 +143,7 @@ $dark-text-color: $black;
         padding: 0.5em;
         display: inline-block;
         &:visited, &:link {
-            color: $dark-text-color;
+            color: var(--black);
         }
     }
 }

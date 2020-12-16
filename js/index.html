@@ -16,10 +16,10 @@
     .startup-spinner {
       height: 8em;
       width: 8em;
-      border-color: #DCF5FA;
+      border-color: var(--white);
       border-radius: 50%;
-      border-top: #0888A0;
-      border-right: #0888A0;
+      border-top: var(--primary-3);
+      border-right: var(--primary-3);
       border-width: 1em;
       border-style: solid;
       animation: spin 2s linear infinite;
@@ -48,6 +48,22 @@
         window.onerror = function(message) {
             document.getElementById("modal-root").innerHTML = message;
         };
+
+        const selectedHue = window.localStorage.getItem("selectedHue") || "213";
+        const preference = window.localStorage.getItem("useDarkMode");
+        let isDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+        if (preference !== null) {
+            isDark = preference === "true";
+        }
+
+        document.querySelector(":root").style.setProperty("--selected-hue", selectedHue);
+        if (isDark) {
+            document.querySelector(":root").classList.toggle("dark", true);
+            document.querySelector(":root").classList.toggle("light", false);
+        } else {
+            document.querySelector(":root").classList.toggle("dark", false);
+            document.querySelector(":root").classList.toggle("light", true);
+        }
     </script>
     
   </div>

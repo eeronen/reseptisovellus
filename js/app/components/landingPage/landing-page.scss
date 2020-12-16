@@ -14,7 +14,7 @@
     &__title {
         margin-top: 0.5em;
         font-size: 1.4em;
-        color: var(--primary-3);
+        color: var(--primary-4);
     }
 }
 
@@ -28,7 +28,7 @@
         font-size: 1.2em;
         font-weight: bold;
         margin-bottom: 0.5em;
-        color: var(--primary-3);
+        color: var(--primary-4);
         border-bottom: 1px solid var(--primary-2);
         &:after {
             content: "★";
@@ -45,7 +45,7 @@
 
     &__link {
         text-decoration: none;
-        color: var(--primary-3);
+        color: var(--primary-4);
     }
 
     &__list {
@@ -70,13 +70,13 @@
         font-size: 1.2em;
         font-weight: bold;
         margin-bottom: 0.5em;
-        color: var(--primary-3);
+        color: var(--primary-4);
         border-bottom: 1px solid var(--primary-2);
     }
 
     &__link {
         text-decoration: none;
-        color: var(--primary-3);
+        color: var(--primary-4);
     }
 
     &__item {

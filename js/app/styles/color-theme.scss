@@ -1,26 +1,24 @@
 $favourite-yellow: #FFB208;
 $error-red: #FF5C4B;
 
-$primary-hue: 213;
-
 :root {
-    --primary-1: hsl(#{$primary-hue},80%,90%);
-    --primary-2: hsl(#{$primary-hue},80%,75%);
-    --primary-3: hsl(#{$primary-hue},80%,50%);
-    --primary-4: hsl(#{$primary-hue},80%,25%);
-    --primary-5: hsl(#{$primary-hue},80%,10%);
+    --selected-hue: 213;
+    --primary-1: hsl(var(--selected-hue),80%,90%);
+    --primary-2: hsl(var(--selected-hue),80%,75%);
+    --primary-3: hsl(var(--selected-hue),80%,50%);
+    --primary-4: hsl(var(--selected-hue),80%,25%);
+    --primary-5: hsl(var(--selected-hue),80%,10%);
     --white: #fefefe;
     --black: #161616;
 }
 
-@media (prefers-color-scheme: dark) {
-    :root {
-        --primary-1: hsl(#{$primary-hue},80%,20%);
-        --primary-2: hsl(#{$primary-hue},80%,35%);
-        --primary-3: hsl(#{$primary-hue},80%,50%);
-        --primary-4: hsl(#{$primary-hue},80%,65%);
-        --primary-5: hsl(#{$primary-hue},80%,80%);
-        --white: #333333;
-        --black: #cecece;
-    }
+:root.dark {
+    --selected-hue: 213;
+    --primary-1: hsl(var(--selected-hue),80%,20%);
+    --primary-2: hsl(var(--selected-hue),80%,35%);
+    --primary-3: hsl(var(--selected-hue),80%,50%);
+    --primary-4: hsl(var(--selected-hue),80%,65%);
+    --primary-5: hsl(var(--selected-hue),80%,80%);
+    --white: #333333;
+    --black: #cecece;
 }

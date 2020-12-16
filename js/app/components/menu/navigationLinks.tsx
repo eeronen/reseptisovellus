@@ -10,6 +10,7 @@ import * as RecipesIcon from "../../../assets/icon-cutlery.inline.svg";
 import * as AddRecipeIcon from "../../../assets/icon-plus.inline.svg";
 //@ts-ignore
 import * as EditRecipesIcon from "../../../assets/icon-edit.inline.svg";
+import { ColorThemePicker } from "./colorThemePicker";
 
 interface NavigationProps {
     isExpanded: boolean;
@@ -62,5 +63,6 @@ export const NavigationLinks: React.FC<NavigationProps> = props => (
                 {link.name}
             </a>
         ))}
+        <ColorThemePicker />
     </div>
 );

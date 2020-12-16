@@ -1,15 +1,16 @@
 import * as React from "react";
 
 //@ts-ignore
-import * as MenuIcon from "../../../assets/icon-menu.svg";
+import * as MenuIcon from "../../../assets/icon-menu.inline.svg";
 //@ts-ignore
-import * as Logo from "../../../assets/icon-main.svg";
+import * as Logo from "../../../assets/icon-main.inline.svg";
 //@ts-ignore
-import * as RecipesIcon from "../../../assets/icon-cutlery.svg";
+import * as RecipesIcon from "../../../assets/icon-cutlery.inline.svg";
 //@ts-ignore
-import * as AddRecipeIcon from "../../../assets/icon-plus.svg";
+import * as AddRecipeIcon from "../../../assets/icon-plus.inline.svg";
 //@ts-ignore
-import * as EditRecipesIcon from "../../../assets/icon-edit.svg";
+import * as EditRecipesIcon from "../../../assets/icon-edit.inline.svg";
+import { ColorThemePicker } from "./colorThemePicker";
 
 interface NavigationProps {
     isExpanded: boolean;
@@ -40,7 +41,9 @@ const NAVIGATION_LINKS = [
 ];
 
 export const NavigationIcon: React.FC<NavigationProps> = props => (
-    <img className="navigation-bar__menu-icon" src={MenuIcon} onClick={props.toggleExpanded} />
+    <div className="icon navigation-bar__menu-icon" onClick={props.toggleExpanded}>
+        <MenuIcon />
+    </div>
 );
 
 export const NavigationLinks: React.FC<NavigationProps> = props => (
@@ -54,9 +57,12 @@ export const NavigationLinks: React.FC<NavigationProps> = props => (
                 href={link.url}
                 key={link.name}
             >
-                <img className="navigation-bar__icon" src={link.icon} />
+                <div className="icon navigation-bar__icon">
+                    <link.icon />
+                </div>
                 {link.name}
             </a>
         ))}
+        <ColorThemePicker />
     </div>
 );

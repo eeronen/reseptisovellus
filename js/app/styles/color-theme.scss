@@ -1,16 +1,24 @@
 $favourite-yellow: #FFB208;
 $error-red: #FF5C4B;
 
-$monocromatic-base: #6BDCFF;
-$monocromatic-light: #B8EEFF;
-$monocromatic-medium: #56B0CC;
-$monocromatic-dark: #366E80;
-$monocromatic-gray: #6C8187;
+:root {
+    --selected-hue: 213;
+    --primary-1: hsl(var(--selected-hue),80%,90%);
+    --primary-2: hsl(var(--selected-hue),80%,75%);
+    --primary-3: hsl(var(--selected-hue),80%,50%);
+    --primary-4: hsl(var(--selected-hue),80%,25%);
+    --primary-5: hsl(var(--selected-hue),80%,10%);
+    --white: #fefefe;
+    --black: #161616;
+}
 
-$grey-light: #f2f2f2;
-$grey-0: #eeeeee;
-$grey-1: #c2c2c2;
-$grey-2: #a5a5a5;
-$grey-3: #808080;
-$grey-4: #505050;
-$grey-5: #303030;
+:root.dark {
+    --selected-hue: 213;
+    --primary-1: hsl(var(--selected-hue),80%,20%);
+    --primary-2: hsl(var(--selected-hue),80%,35%);
+    --primary-3: hsl(var(--selected-hue),80%,50%);
+    --primary-4: hsl(var(--selected-hue),80%,65%);
+    --primary-5: hsl(var(--selected-hue),80%,80%);
+    --white: #333333;
+    --black: #cecece;
+}

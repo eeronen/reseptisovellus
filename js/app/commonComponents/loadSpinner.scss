@@ -1,10 +1,10 @@
 .loading-spinner {
     height: 1.5em;
     width: 1.5em;
-    border-color: #DCF5FA;
+    border-color: var(--primary-1);
     border-radius: 50%;
-    border-top: #0888A0;
-    border-right: #0888A0;
+    border-top: var(--primary-3);
+    border-right: var(--primary-3);
     border-width: 0.4em;
     border-style: solid;
     animation: spin 1s linear infinite;

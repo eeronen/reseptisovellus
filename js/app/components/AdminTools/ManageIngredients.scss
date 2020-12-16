@@ -4,7 +4,7 @@
     &__ingredient, &__manage-ingredient {
         padding: 1em;
         margin: 0.5em;
-        background-color: $monocromatic-light;
+        background-color: var(--primary-2);
         &--changed {
             background-color: green;
         }

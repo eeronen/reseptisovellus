@@ -14,6 +14,9 @@ import { getRecipes } from "./services/recipeservice";
 import { setAllRecipes } from "./state/actions";
 import { ConnectedRecipeView } from "./components/recipeView/RecipeView";
 import { ConnectedManageIngredients } from "./components/AdminTools/ManageIngredients";
+import { initializeColorTheme } from "./utils/colorThemeUtils";
+
+initializeColorTheme();
 
 export class App extends React.Component {
     constructor(props) {

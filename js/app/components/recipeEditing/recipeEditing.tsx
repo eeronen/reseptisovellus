@@ -7,7 +7,7 @@ import { showModalDialog, showErrorDialog } from "../../commonComponents/modalDi
 import { ValidateName } from "./FormValidators";
 
 //@ts-ignore
-import * as arrowIcon from "../../../assets/icon-arrow.svg";
+import * as ArrowIcon from "../../../assets/icon-arrow.inline.svg";
 import { store, selectors, StoreState } from "../../state";
 import { resetEditableRecipe } from "../../state/operations";
 import { getEditableRecipe } from "../../state/selectors";
@@ -101,16 +101,15 @@ export const MoveButtons: React.FC<{
     moveDownFunction: (index: number) => void;
 }> = props => (
     <div className="movebuttons-container">
-        <img
-            src={arrowIcon}
-            className="movebutton moveup"
-            onClick={() => props.moveUpFunction(props.index)}
-        />
-        <img
-            src={arrowIcon}
-            className="movebutton movedown"
+        <div className="icon movebutton moveup" onClick={() => props.moveUpFunction(props.index)}>
+            <ArrowIcon />
+        </div>
+        <div
+            className="icon movebutton movedown"
             onClick={() => props.moveDownFunction(props.index)}
-        />
+        >
+            <ArrowIcon />
+        </div>
     </div>
 );
 

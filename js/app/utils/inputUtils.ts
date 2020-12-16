@@ -1,9 +1,12 @@
 export const handleInputChange = (
-    event: any, // TODO: find a proper typing for this
-    changeFunction: (input: string | number) => void
+    event: any,
+    changeFunction: (input: string | number | boolean) => void
 ): void => {
     const target = event.target;
-    const value = target.type === "checkbox" ? target.checked : target.value;
-    const parsedValue = parseFloat(value) || value;
-    changeFunction(parsedValue);
+    let value: string | number | boolean =
+        target.type === "checkbox" ? target.checked : target.value;
+    if (typeof value === "string") {
+        value = parseFloat(value) || value;
+    }
+    changeFunction(value);
 };

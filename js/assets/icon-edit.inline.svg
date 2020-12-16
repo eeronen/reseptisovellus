@@ -1,0 +1,25 @@
+<svg height="100%" width="100%" viewBox="0 0 9 9"
+     xmlns="http://www.w3.org/2000/svg">
+     <g>
+          <title>Layer 1</title>
+          <g id="layer1">
+               <rect rx="1.05833" y="0.52917" x="0.26458" height="7.67291" width="6.35" id="rect1398" stroke-miterlimit="4" stroke-linecap="square" stroke-width="0.39687" fill="none" fill-rule="nonzero"/>
+               <rect rx="0.13229" y="0" x="1.32292" height="1.05834" width="0.26458" id="rect1400" stroke-miterlimit="4" stroke-linecap="square" stroke-width="0.14032" fill-rule="nonzero"/>
+               <rect rx="0.13229" y="0" x="2.11667" height="1.05834" width="0.26458" id="rect1400-3" stroke-miterlimit="4" stroke-linecap="square" stroke-width="0.14032" fill-rule="nonzero"/>
+               <rect rx="0.13229" y="0" x="5.29167" height="1.05834" width="0.26458" id="rect1400-6" stroke-miterlimit="4" stroke-linecap="square" stroke-width="0.14032" fill-rule="nonzero"/>
+               <rect rx="0.13229" y="0" x="2.91042" height="1.05834" width="0.26458" id="rect1400-7" stroke-miterlimit="4" stroke-linecap="square" stroke-width="0.14032" fill-rule="nonzero"/>
+               <rect rx="0.13229" y="0" x="3.70417" height="1.05834" width="0.26458" id="rect1400-5" stroke-miterlimit="4" stroke-linecap="square" stroke-width="0.14032" fill-rule="nonzero"/>
+               <rect rx="0.13229" y="0" x="4.49792" height="1.05834" width="0.26458" id="rect1400-35" stroke-miterlimit="4" stroke-linecap="square" stroke-width="0.14032" fill-rule="nonzero"/>
+               <rect rx="0.26458" y="1.85208" x="1.32292" height="0.52917" width="4.23333" id="rect2911" stroke-opacity="0.9955" stroke-miterlimit="4" stroke-linejoin="round" stroke-linecap="round" stroke-width="0.39687" fill-rule="nonzero"/>
+               <rect rx="0.26458" y="3.17498" x="1.32292" height="0.52917" width="4.23333" id="rect2911-6" stroke-opacity="0.9955" stroke-miterlimit="4" stroke-linejoin="round" stroke-linecap="round" stroke-width="0.39687" fill-rule="nonzero"/>
+               <rect rx="0.26458" y="4.49792" x="1.32292" height="0.52917" width="4.23333" id="rect2911-2" stroke-opacity="0.9955" stroke-miterlimit="4" stroke-linejoin="round" stroke-linecap="round" stroke-width="0.39687" fill-rule="nonzero"/>
+               <rect rx="0.26458" y="5.82083" x="1.32292" height="0.52917" width="1.5875" id="rect2911-9" stroke-opacity="0.9955" stroke-miterlimit="4" stroke-linejoin="round" stroke-linecap="round" stroke-width="0.24304" fill-rule="nonzero"/>
+               <g id="g3283">
+                    <g id="g3270">
+                         <path transform="rotate(45, 5.56462, 3.74321)" id="path1459" d="m4.64898,0.60877l0,4.61892c0,0 0.61039,1.64962 0.91559,1.6496c0.30519,-0.00002 0.91559,-1.64962 0.91559,-1.64962l0,-4.61889l-1.83118,0z" stroke-opacity="0.9955" stroke-miterlimit="4" stroke-width="0"/>
+                         <path transform="rotate(45, 3.63867, 5.6875)" id="path2942" d="m3.63722,6.08437l0.52917,-0.79375l-1.05834,0l0.52917,0.79375z" stroke-width="0"/>
+                    </g>
+               </g>
+          </g>
+     </g>
+</svg>

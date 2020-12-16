@@ -1,11 +1,5 @@
 @import 'common';
 
-
-$categorylist-background-color:       #e5f9ff;
-$categorylist-text-color:             $monocromatic-dark;
-$categorylist-active-color:           $monocromatic-base;
-$categorylist-hover-color:            $monocromatic-base;
-
 h4 {
     position: relative;
 }
@@ -21,7 +15,7 @@ h4 {
         margin-top: 1em;
         font-size: 1.5em;
         font-weight: bold;
-        color: $categorylist-text-color;
+        color: var(--primary-4);
     }
 }
 
@@ -29,8 +23,8 @@ h4 {
     cursor: pointer;
     position: relative;
     left: 0;
-    background-color: $categorylist-background-color;
-    color: $categorylist-text-color;
+    background-color: var(--primary-1);
+    color: var(--primary-5);
     margin-top: .5em;
     margin-bottom: .5em;
     border-radius: 0.2em;
@@ -47,13 +41,13 @@ h4 {
     }
 
     &:hover {
-        color: $categorylist-text-color;
-        background-color: $categorylist-hover-color;
+        color: var(--primary-4);
+        background-color: var(--primary-2);
         left: .1em;
     }
 
     &:active {
-        background-color: $categorylist-active-color
+        background-color: var(--primary-2)
     }
 
     .text {

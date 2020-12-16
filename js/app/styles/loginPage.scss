@@ -1,7 +1,7 @@
 $login-header-color:            $error-red;
-$login-submit-bg-color:         $monocromatic-base;
-$login-submit-text-color:       $grey-4;
-$login-input-focus-border:      $monocromatic-dark;
+$login-submit-bg-color:         var(--primary-2);
+$login-submit-text-color:       var(--primary-4);
+$login-input-focus-border:      var(--primary-3);
 $login-input-incorrect-border:  $error-red;
 
 .login-header {
@@ -20,8 +20,8 @@ $login-input-incorrect-border:  $error-red;
     border-radius: 0.3em;
     border-style: solid;
     border-width: 1px;
-    border-color: #ccc;
-    background-color: white;
+    border-color: var(--primary-1);
+    background-color: var(--white);
     box-sizing: border-box;
     &:focus{
         outline: 0;

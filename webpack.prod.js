@@ -1,13 +1,14 @@
 const path = require("path");
-const merge = require("webpack-merge");
-const webpack = require("webpack");
+const { merge } = require("webpack-merge");
+const { DefinePlugin } = require("webpack");
 const common = require("./webpack.config.js");
 const { CleanWebpackPlugin } = require("clean-webpack-plugin");
 const HTMLWebpackPlugin = require("html-webpack-plugin");
 
 module.exports = merge(common, {
+    mode: "production",
     plugins: [
-        new webpack.DefinePlugin({
+        new DefinePlugin({
             "process.env.NODE_ENV": JSON.stringify("production"),
         }),
         new CleanWebpackPlugin(),

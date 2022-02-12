@@ -1,7 +1,7 @@
 # This file is a template, and might need editing before it works on your project.
 # Official framework image. Look for the different tagged releases at:
 # https://hub.docker.com/r/library/node/tags/
-image: node:8
+image: node:14
 
 before_script:
   - apt-get update -qq && apt-get install -y -qq sshpass
@@ -24,7 +24,9 @@ staging:
     - npm install
 
 integration tests:
-  image: cypress/base:10
+  # TODO: this does not work in gitlab for some reason
+  when: manual
+  image: cypress/base:14
   stage: test
   script:
     - npm rebuild node-sass

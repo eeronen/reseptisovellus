@@ -6,7 +6,7 @@
 import { environment } from "../../environments/environment";
 
 export function login(password: string) {
-    return new Promise((resolve, reject) => {
+    return new Promise<void>((resolve, reject) => {
         const xmlhttp = new XMLHttpRequest();
         xmlhttp.onload = () => {
             if (xmlhttp.status === 200) {

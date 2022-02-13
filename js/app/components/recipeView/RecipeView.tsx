@@ -1,7 +1,7 @@
 import * as React from "react";
 import { Ingredient, Recipe } from "../../recipe";
 import { ConnectedIngredientList } from "./ingredients";
-import { InstructionList } from "./instructions";
+import { ConnectedInstructionList } from "./instructions";
 import { PortionControl } from "./portions";
 
 import { store, selectors, actions, StoreState } from "../../state";
@@ -97,7 +97,7 @@ const RecipeView: React.FC<RecipeViewProps> = (props) => {
                 <ConnectedRecipeViewHeader recipeName={props.recipeName} />
                 <PortionControl portions={props.portions} updatePortions={props.setPortions} />
                 <ConnectedIngredientList recipeName={props.recipeName} />
-                <InstructionList instructions={props.recipe.instructions} />
+                <ConnectedInstructionList recipeName={props.recipeName} />
             </div>
         );
     }

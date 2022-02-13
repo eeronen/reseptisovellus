@@ -1,10 +1,15 @@
-const exec = require("child_process").exec;
-const spawn = require("child_process").spawn;
-const colors = require("colors");
+const { exec } = require("child_process");
+const { spawn } = require("child_process");
+require("colors");
 
 const buildTest = () => {
-    return new Promise(resolve => {
-        const buildProcess = exec("npm run build-test", () => resolve());
+    return new Promise((resolve, reject) => {
+        const buildProcess = exec("npm run build-test", (error) => {
+            if (error) {
+                reject(error);
+            }
+            resolve();
+        });
         buildProcess.stdout.pipe(process.stdout);
         buildProcess.stderr.pipe(process.stderr);
     });

@@ -30,7 +30,7 @@ interface DispatchProps {
 
 type IngredientListProps = OwnProps & StateProps & DispatchProps;
 
-export const IngredientList: React.FC<IngredientListProps> = props => {
+export const IngredientList: React.FC<IngredientListProps> = (props) => {
     if (props.ingredients.length !== 0) {
         return (
             <ul className="ingredient-list">
@@ -41,7 +41,7 @@ export const IngredientList: React.FC<IngredientListProps> = props => {
                         originalPortions={props.originalPortions}
                         setPortions={props.setPortions}
                         portionMultiplier={props.portionMultiplier}
-                        setUnit={unit => props.selectUnit(index, unit)}
+                        setUnit={(unit) => props.selectUnit(index, unit)}
                         selectedUnit={props.selectedUnits[index]}
                     />
                 ))}
@@ -62,14 +62,13 @@ const IngredientListItem: React.FC<{
 }> = ({ ingredient, originalPortions, setPortions, portionMultiplier, setUnit, selectedUnit }) => {
     const inputRef = React.useRef();
     const [isInEditMode, setEditMode] = React.useState(false);
-    const [blurTimeout, setBlurTimeout] = React.useState(null as null | number);
 
     if (ingredient.subtitle) {
         return <div className="ingredient-list__subtitle">{ingredient.subtitle}</div>;
     }
 
     const wholeName = [ingredient.prefix, ingredient.name, ingredient.postfix]
-        .filter(str => str !== undefined)
+        .filter((str) => str !== undefined)
         .join(" ");
 
     const displayUnit = selectedUnit || ingredient.unit;
@@ -77,17 +76,7 @@ const IngredientListItem: React.FC<{
 
     if (isInEditMode) {
         return (
-            <li
-                className="ingredient-list__ingredient-container"
-                onBlur={() =>
-                    setBlurTimeout(
-                        setTimeout(() => {
-                            setEditMode(false);
-                        })
-                    )
-                }
-                onFocus={() => clearTimeout(blurTimeout)}
-            >
+            <li className="ingredient-list__ingredient-container" onBlur={() => setEditMode(false)}>
                 <div className="ingredient-list__ingredient-input">
                     <input
                         className="ingredient-list__ingredient-quantity ingredient-list__ingredient-quantity--input"
@@ -95,8 +84,8 @@ const IngredientListItem: React.FC<{
                         min={0}
                         step="any"
                         autoFocus={true}
-                        onFocus={e => e.target.select()}
-                        onChange={event => {
+                        onFocus={(e) => e.target.select()}
+                        onChange={(event) => {
                             const newQuantity = getAsOtherUnit(
                                 displayUnit,
                                 Number(event.target.value),
@@ -109,7 +98,7 @@ const IngredientListItem: React.FC<{
                             const newPortions = (newQuantity / originalQuantity) * portionsOnRecipe;
                             setPortions(newPortions);
                         }}
-                        onKeyPress={event => {
+                        onKeyPress={(event) => {
                             if (event.key === "Enter") {
                                 setEditMode(false);
                             }
@@ -119,7 +108,7 @@ const IngredientListItem: React.FC<{
                     />
                     <UnitChanger
                         currentUnit={displayUnit}
-                        selectUnit={newUnit => {
+                        selectUnit={(newUnit) => {
                             if (inputRef.current !== undefined) {
                                 (inputRef.current as any).value =
                                     newUnit === null
@@ -159,12 +148,12 @@ const IngredientListItem: React.FC<{
 const UnitChanger: React.FC<{
     currentUnit: string;
     selectUnit: (unit: UnitName) => void;
-}> = props => {
+}> = (props) => {
     const availableUnits = getPossibleUnits(props.currentUnit);
     if (availableUnits.length > 0) {
         return (
             <div className="unit-changer__list">
-                {availableUnits.map(unitName => {
+                {availableUnits.map((unitName) => {
                     const classes = classNames({
                         "unit-changer__list-item": true,
                         "unit-changer__list-item--selected": unitName === props.currentUnit,
@@ -173,7 +162,7 @@ const UnitChanger: React.FC<{
                         <div
                             className={classes}
                             key={unitName}
-                            onClick={() => props.selectUnit(unitName)}
+                            onMouseDown={() => props.selectUnit(unitName)}
                         >
                             {unitName}
                         </div>
@@ -205,10 +194,10 @@ const mapStateToProps = (state: StoreState, ownProps: OwnProps): StateProps => {
 };
 
 const mapDispatchToProps = (dispatch: Dispatch, ownProps: OwnProps): DispatchProps => ({
-    setEditableIndex: index => {
+    setEditableIndex: (index) => {
         dispatch(actions.setEditableIndex(index));
     },
-    setPortions: portions => {
+    setPortions: (portions) => {
         setPortionsMultiplierWithPortionsNumber(
             dispatch,
             store.getState(),
@@ -221,7 +210,4 @@ const mapDispatchToProps = (dispatch: Dispatch, ownProps: OwnProps): DispatchPro
     },
 });
 
-export const ConnectedIngredientList = connect(
-    mapStateToProps,
-    mapDispatchToProps
-)(IngredientList);
+export const ConnectedIngredientList = connect(mapStateToProps, mapDispatchToProps)(IngredientList);

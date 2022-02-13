@@ -4,13 +4,13 @@ const jsdom = new JSDOM("<!doctype html><html><body></body></html>");
 const { window } = jsdom;
 
 import * as Enzyme from "enzyme";
-import * as Adapter from "enzyme-adapter-react-16";
+import * as Adapter from "@wojtekmaj/enzyme-adapter-react-17";
 
 Enzyme.configure({ adapter: new Adapter() });
 
 function copyProps(src, target) {
     const props = Object.getOwnPropertyNames(src)
-        .filter(prop => typeof target[prop] === "undefined")
+        .filter((prop) => typeof target[prop] === "undefined")
         .reduce(
             (result, prop) => ({
                 ...result,

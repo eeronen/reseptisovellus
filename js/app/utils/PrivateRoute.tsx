@@ -1,12 +1,10 @@
 import * as React from "react";
-import { Route } from "react-router-dom";
 import { login, checkAuthentication } from "../services/authService";
 import { store, actions, StoreState, selectors } from "../state";
 import { connect } from "react-redux";
 
 interface OwnProps {
-    path: string;
-    component: React.ElementType;
+    element: React.ReactElement;
 }
 
 interface StateProps {
@@ -15,7 +13,7 @@ interface StateProps {
 
 type Props = OwnProps & StateProps;
 
-export const PrivateRoute: React.FC<Props> = props => {
+export const PrivateRoute: React.FC<Props> = (props) => {
     const [isLoaded, setIsLoaded] = React.useState(false);
     React.useEffect(() => {
         updateLoginStatus().finally(() => {
@@ -24,14 +22,11 @@ export const PrivateRoute: React.FC<Props> = props => {
     }, []);
 
     if (isLoaded) {
-        return (
-            <Route
-                path={props.path}
-                render={renderProps =>
-                    props.isLoggedIn ? <props.component {...renderProps} /> : <LoginPage />
-                }
-            />
-        );
+        if (props.isLoggedIn) {
+            return props.element;
+        } else {
+            return <LoginPage />;
+        }
     } else {
         return null;
     }
@@ -46,7 +41,7 @@ const updateLoginStatus = async () => {
     }
 };
 
-const LoginPage: React.FC<{}> = props => {
+const LoginPage: React.FC<{}> = (props) => {
     const [isFirstTry, setIsFirstTry] = React.useState(true);
 
     return (
@@ -57,7 +52,7 @@ const LoginPage: React.FC<{}> = props => {
                     id="password-input"
                     type="password"
                     className={isFirstTry ? "password-input" : "password-input incorrect-password"}
-                    onKeyPress={event => {
+                    onKeyPress={(event) => {
                         if (event.key === "Enter") {
                             handleLogin(() => setIsFirstTry(false));
                         }
@@ -95,7 +90,4 @@ const mapStateToProps = (state: StoreState, ownProps: OwnProps): StateProps => {
     };
 };
 
-export const ConnectedPrivateRoute = connect(
-    mapStateToProps,
-    undefined
-)(PrivateRoute);
+export const ConnectedPrivateRoute = connect(mapStateToProps, undefined)(PrivateRoute);

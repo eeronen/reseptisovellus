@@ -58,13 +58,13 @@ const mapStateToProps = (state: StoreState, ownProps: OwnProps) => {
 const mapDispatchToProps = (dispatch: Dispatch, ownProps: OwnProps): DispatchProps => {
     const recipeName = ownProps.recipeName;
     return {
-        setEditableIndex: index => {
+        setEditableIndex: (index) => {
             dispatch(actions.setEditableIndex(index));
         },
         resetEditMode: () => {
             dispatch(actions.resetEditMode());
         },
-        setPortions: newPortions => {
+        setPortions: (newPortions) => {
             setPortionsMultiplierWithPortionsNumber(
                 dispatch,
                 store.getState(),
@@ -75,19 +75,19 @@ const mapDispatchToProps = (dispatch: Dispatch, ownProps: OwnProps): DispatchPro
         resetPortions: () => {
             dispatch(actions.setPortionsMultiplier(1));
         },
-        resetUnits: ingredients => {
+        resetUnits: (ingredients) => {
             dispatch(actions.resetUnits(ingredients.length));
         },
     };
 };
 
-const RecipeView: React.FC<RecipeViewProps> = props => {
+const RecipeView: React.FC<RecipeViewProps> = (props) => {
     React.useEffect(() => {
         document.title = props.recipeName;
         props.resetPortions();
         addToHistory(props.recipeName);
         props.resetUnits(props.recipe.ingredients);
-    }, [props.recipeName, props.recipe]);
+    }, [props.recipeName]);
 
     if (!props.recipesLoaded) {
         return <LoadingSpinner />;
@@ -103,7 +103,4 @@ const RecipeView: React.FC<RecipeViewProps> = props => {
     }
 };
 
-export const ConnectedRecipeView = connect(
-    mapStateToProps,
-    mapDispatchToProps
-)(RecipeView);
+export const ConnectedRecipeView = connect(mapStateToProps, mapDispatchToProps)(RecipeView);

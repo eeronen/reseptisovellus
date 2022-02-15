@@ -3,6 +3,8 @@ const MiniCssExtractPlugin = require("mini-css-extract-plugin");
 const CopyWebpackPlugin = require("copy-webpack-plugin");
 
 module.exports = {
+    mode: "development",
+    devtool: "source-map",
     entry: path.join(__dirname, "js", "index.js"),
     output: {
         filename: "[hash].bundle.js",
@@ -12,7 +14,7 @@ module.exports = {
         rules: [
             {
                 test: /\.(tsx?|jsx?)$/,
-                loaders: ["ts-loader"],
+                loader: "ts-loader",
                 exclude: /node_modules/,
             },
             {
@@ -46,18 +48,20 @@ module.exports = {
     },
     plugins: [
         new MiniCssExtractPlugin({ filename: "[hash].styles.css" }),
-        new CopyWebpackPlugin([
-            path.join("js", "manifest.json"),
-            "favicon.png",
-            {
-                from: path.join("js", "assets", "PWA-icon.png"),
-                to: "assets",
-            },
-            {
-                from: path.join("js", "api"),
-                to: "api",
-            },
-        ]),
+        new CopyWebpackPlugin({
+            patterns: [
+                path.join("js", "manifest.json"),
+                "favicon.png",
+                {
+                    from: path.join("js", "assets", "PWA-icon.png"),
+                    to: "assets",
+                },
+                {
+                    from: path.join("js", "api"),
+                    to: "api",
+                },
+            ],
+        }),
     ],
     resolve: {
         extensions: [".js", ".jsx", ".ts", ".tsx", ".scss"],

@@ -1,6 +1,6 @@
 const path = require("path");
-const merge = require("webpack-merge");
-const webpack = require("webpack");
+const { merge } = require("webpack-merge");
+const { DefinePlugin } = require("webpack");
 const common = require("./webpack.config.js");
 const HTMLWebpackPlugin = require("html-webpack-plugin");
 const MiniCssExtractPlugin = require("mini-css-extract-plugin");
@@ -13,7 +13,7 @@ module.exports = merge(common, {
     },
     plugins: [
         new MiniCssExtractPlugin({ filename: "styles.css" }),
-        new webpack.DefinePlugin({
+        new DefinePlugin({
             "process.env.NODE_ENV": JSON.stringify("development"),
         }),
         new HTMLWebpackPlugin({

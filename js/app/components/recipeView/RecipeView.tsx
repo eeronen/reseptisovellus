@@ -1,7 +1,7 @@
 import * as React from "react";
 import { Ingredient, Recipe } from "../../recipe";
 import { ConnectedIngredientList } from "./ingredients";
-import { InstructionList } from "./instructions";
+import { ConnectedInstructionList } from "./instructions";
 import { PortionControl } from "./portions";
 
 import { store, selectors, actions, StoreState } from "../../state";
@@ -58,13 +58,13 @@ const mapStateToProps = (state: StoreState, ownProps: OwnProps) => {
 const mapDispatchToProps = (dispatch: Dispatch, ownProps: OwnProps): DispatchProps => {
     const recipeName = ownProps.recipeName;
     return {
-        setEditableIndex: index => {
+        setEditableIndex: (index) => {
             dispatch(actions.setEditableIndex(index));
         },
         resetEditMode: () => {
             dispatch(actions.resetEditMode());
         },
-        setPortions: newPortions => {
+        setPortions: (newPortions) => {
             setPortionsMultiplierWithPortionsNumber(
                 dispatch,
                 store.getState(),
@@ -75,19 +75,19 @@ const mapDispatchToProps = (dispatch: Dispatch, ownProps: OwnProps): DispatchPro
         resetPortions: () => {
             dispatch(actions.setPortionsMultiplier(1));
         },
-        resetUnits: ingredients => {
+        resetUnits: (ingredients) => {
             dispatch(actions.resetUnits(ingredients.length));
         },
     };
 };
 
-const RecipeView: React.FC<RecipeViewProps> = props => {
+const RecipeView: React.FC<RecipeViewProps> = (props) => {
     React.useEffect(() => {
         document.title = props.recipeName;
         props.resetPortions();
         addToHistory(props.recipeName);
         props.resetUnits(props.recipe.ingredients);
-    }, [props.recipeName, props.recipe]);
+    }, [props.recipeName]);
 
     if (!props.recipesLoaded) {
         return <LoadingSpinner />;
@@ -97,13 +97,10 @@ const RecipeView: React.FC<RecipeViewProps> = props => {
                 <ConnectedRecipeViewHeader recipeName={props.recipeName} />
                 <PortionControl portions={props.portions} updatePortions={props.setPortions} />
                 <ConnectedIngredientList recipeName={props.recipeName} />
-                <InstructionList instructions={props.recipe.instructions} />
+                <ConnectedInstructionList recipeName={props.recipeName} />
             </div>
         );
     }
 };
 
-export const ConnectedRecipeView = connect(
-    mapStateToProps,
-    mapDispatchToProps
-)(RecipeView);
+export const ConnectedRecipeView = connect(mapStateToProps, mapDispatchToProps)(RecipeView);

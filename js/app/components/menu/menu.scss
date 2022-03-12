@@ -14,6 +14,10 @@
         display: none;
         padding: 10px 10px;
         flex-wrap: wrap;
+
+        @include when-screen-smaller-than(650px) {
+            display: flex;
+        }
     }
     
     &__color {
@@ -91,7 +95,7 @@ header {
         }
         &:hover {
             color: var(--black);
-            background-color: var(--primary-4);
+            background-color: var(--primary-2);
         }
     }
     

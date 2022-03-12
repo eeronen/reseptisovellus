@@ -15,7 +15,7 @@ h4 {
         margin-top: 1em;
         font-size: 1.5em;
         font-weight: bold;
-        color: var(--primary-4);
+        color: var(--primary-5);
     }
 }
 
@@ -23,8 +23,8 @@ h4 {
     cursor: pointer;
     position: relative;
     left: 0;
-    background-color: var(--primary-1);
-    color: var(--primary-5);
+    background-color: var(--primary-3);
+    color: var(--black);
     margin-top: .5em;
     margin-bottom: .5em;
     border-radius: 0.2em;
@@ -41,13 +41,13 @@ h4 {
     }
 
     &:hover {
-        color: var(--primary-4);
-        background-color: var(--primary-2);
+        color: var(--black);
+        background-color: var(--primary-4);
         left: .1em;
     }
 
     &:active {
-        background-color: var(--primary-2)
+        background-color: var(--primary-5)
     }
 
     .text {

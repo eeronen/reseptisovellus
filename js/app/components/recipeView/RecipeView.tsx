@@ -96,8 +96,10 @@ const RecipeView: React.FC<RecipeViewProps> = (props) => {
             <div className="recipe-details__content">
                 <ConnectedRecipeViewHeader recipeName={props.recipeName} />
                 <PortionControl portions={props.portions} updatePortions={props.setPortions} />
-                <ConnectedIngredientList recipeName={props.recipeName} />
-                <ConnectedInstructionList recipeName={props.recipeName} />
+                <div className="recipe-details__instructions">
+                    <ConnectedIngredientList recipeName={props.recipeName} />
+                    <ConnectedInstructionList recipeName={props.recipeName} />
+                </div>
             </div>
         );
     }

@@ -4,16 +4,16 @@ import { getFavorites } from "../../utils/favoriteUtils";
 import { getHistory } from "../../utils/historyUtils";
 //@ts-ignore
 import * as Logo from "../../../assets/icon-main.inline.svg";
-import { VersionInfo } from "./versionInfo";
 
 export const LandingPage: React.FC<{}> = () => {
     return (
-        <div className="landing-page__container">
+        <>
             <LandingPageTitle />
-            <VersionInfo />
-            <FavoriteList favorites={getFavorites()} />
-            <HistoryList history={getHistory()} />
-        </div>
+            <div className="landing-page__container">
+                <FavoriteList favorites={getFavorites()} />
+                <HistoryList history={getHistory()} />
+            </div>
+        </>
     );
 };
 
@@ -22,16 +22,15 @@ export const LandingPageTitle: React.FC<{}> = () => (
         <div className="landing-page-title__logo">
             <Logo />
         </div>
-        <div className="landing-page-title__title">Reseptivihko</div>
     </Link>
 );
 
 export const FavoriteList: React.FC<{ favorites: string[] }> = (props) => (
     <div className="landing-page-favorites__container">
+        <h1 className="landing-page-favorites__title">Omat suosikit</h1>
         <ul className="landing-page-favorites__list">
-            <div className="landing-page-favorites__title">Omat suosikit</div>
             {props.favorites.length === 0 && (
-                <div className="landing-page-favorites__list--no-favorites">Ei suosikkeja</div>
+                <div className="landing-page-favorites__list--no-content">Ei suosikkeja</div>
             )}
             {props.favorites.map((recipe) => (
                 <li key={recipe} className="landing-page-favorites__item">
@@ -46,10 +45,10 @@ export const FavoriteList: React.FC<{ favorites: string[] }> = (props) => (
 
 export const HistoryList: React.FC<{ history: string[] }> = (props) => (
     <div className="landing-page-history__container">
+        <h1 className="landing-page-history__title">Viimeksi katsotut</h1>
         <ul className="landing-page-history__list">
-            <div className="landing-page-history__title">Viimeksi katsotut</div>
             {props.history.length === 0 && (
-                <div className="landing-page-history__list--no-history">
+                <div className="landing-page-history__list--no-content">
                     Ei viimeksi katsottuja reseptejä
                 </div>
             )}

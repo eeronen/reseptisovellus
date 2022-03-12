@@ -1,5 +1,11 @@
 $header-font: "verdana";
 
+@mixin when-screen-smaller-than($max) { 
+    @media (max-width: $max) { 
+        @content 
+    } 
+};
+
 .back-button{
     cursor: pointer;
     height: 50px;
@@ -8,4 +14,9 @@ $header-font: "verdana";
     margin-left: 2em;
     margin-right: 2em;
     max-width: 700px;
+}
+
+.content-container {
+    max-width: 1200px;
+    margin: auto;
 }

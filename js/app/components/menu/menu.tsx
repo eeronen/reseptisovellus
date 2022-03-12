@@ -1,7 +1,7 @@
 import * as React from "react";
 // @ts-ignore
 import * as SearchIcon from "../../../assets/icon-search.inline.svg";
-import { NavigationLinks } from "./navigationLinks";
+import { ConnectedNavigationIcon, ConnectedNavigationLinks } from "./navigationLinks";
 import { ConnectedTabs } from "./tabs";
 import { store, actions, selectors, StoreState } from "../../state";
 import { connect } from "react-redux";
@@ -20,11 +20,8 @@ export const Menu: React.FC<MenuProps> = (props) => {
     return (
         <header className="">
             <nav className="navigation-bar">
-                {/*<NavigationIcon
-                isExpanded={isNavigationExpanded}
-                toggleExpanded={toggleNavigationLinkExpanded}
-            />*/}
-                <NavigationLinks />
+                <ConnectedNavigationIcon />
+                <ConnectedNavigationLinks />
                 <ConnectedTabs />
                 <div className="icon search__icon" onClick={props.expandSearch}>
                     <SearchIcon />

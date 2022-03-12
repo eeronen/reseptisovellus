@@ -18,3 +18,7 @@ export const isLoggedIn = globalize((state): boolean => {
 export const isSearchExpanded = globalize((state): boolean => {
     return state.isSearchExpanded;
 });
+
+export const isMenuExpanded = globalize((state): boolean => {
+    return state.isMenuExpanded;
+});

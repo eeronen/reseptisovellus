@@ -25,6 +25,9 @@ ul {
         display: flex;
         margin-top: 1rem;
         gap: 5%;
+        @include when-screen-smaller-than(750px) {
+            flex-direction: column;
+        }
     }
 
     &__title-block {
@@ -139,6 +142,10 @@ ul {
     list-style-type:none;
     margin: 0;
 
+    @include when-screen-smaller-than(750px) {
+        margin-bottom: 2rem;
+    }
+
     &__subtitle {
         color: var(--black);
         font-weight: bold;
@@ -177,6 +184,7 @@ ul {
     
     &__ingredient-name {
         align-self: center;
+        font-weight: bold;
     }
     &__ingredient-input {
         display: flex;

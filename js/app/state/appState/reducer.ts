@@ -5,6 +5,7 @@ import {
     SET_SEARCH_VALUE,
     SET_LOGGED_IN,
     SET_SEARCH_EXPANDED,
+    SET_MENU_EXPANDED,
 } from "./actionTypes";
 
 const initialAppState = {
@@ -12,6 +13,7 @@ const initialAppState = {
     searchValue: "",
     isLoggedIn: false,
     isSearchExpanded: false,
+    isMenuExpanded: false,
 };
 
 export const appStateReducer = makeReducer(initialAppState, {
@@ -29,5 +31,8 @@ export const appStateReducer = makeReducer(initialAppState, {
     },
     [SET_SEARCH_EXPANDED]: (state, payload) => {
         return { ...state, isSearchExpanded: payload.value };
+    },
+    [SET_MENU_EXPANDED]: (state, payload) => {
+        return { ...state, isMenuExpanded: payload.value };
     },
 });

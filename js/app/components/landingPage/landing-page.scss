@@ -24,6 +24,10 @@
         display: flex;
         width: 100%;
         flex-direction: column;
+
+        @include when-screen-smaller-than(650px) {
+            margin-top: 2rem;
+        }
     }
 
     &__title {
@@ -53,44 +57,15 @@
     }
 }
 
-.landing-page-history {
-    &__container {
-        display: flex;
-        width: 100%;
-        flex-direction: column;
-    }
-
-    &__title {
-        font-size: 1.2em;
-        font-weight: bold;
-        margin: 0 0 0.5em 0;
-        color: var(--primary-5);
-        border-bottom: 1px solid var(--primary-4);
-    }
-
-    &__link {
-        text-decoration: none;
-        color: var(--black);
-    }
-
-    &__item {
-        margin-top: 0.5rem;
-    }
-
-    &__list {
-        width: 100%;
-        list-style-type: none;
-        margin: 0;
-        &--no-history {
-            color: var(--black);
-        }
-    }
-}
-
 .landing-page__container {
     display: flex;
     gap: 5%;
     margin: auto;
     margin-top: 2rem;
     padding: 0 1rem;
+
+    @include when-screen-smaller-than(650px) {
+        flex-direction: column;
+        margin-top: 0;
+    }
 }

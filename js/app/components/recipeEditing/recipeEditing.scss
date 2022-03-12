@@ -32,7 +32,6 @@
 }
 
 .icon-container.icon-remove {
-    color: var(--primary-4);
     cursor: pointer;
     margin: 0.4em;
     padding: 0.4em;
@@ -42,6 +41,8 @@
     font-size: 0.8em;
     line-height: 0.8em;
     text-align: center;
+    color: var(--black);
+    font-weight: bold;
 }
 
 .submitbutton{
@@ -49,24 +50,26 @@
     margin-bottom: 1em;
     margin-right: 0.5em;
 
-    background-color: var(--primary-3);
+    background-color: var(--primary-4);
     border: none;
     border-radius: 6px;
     text-align: center;
     padding: 1em;
     font-weight: bold;
     &.reset{
-        background-color: var(--primary-1);
+        background-color: var(--white);
+        color: var(--black);
     }
     &.delete{
-        background-color: initial;
+        background-color: var(--white);
+        color: var(--black);
     }
 }
 .movebutton{
     height: 1em;
     padding: 0.2em;
     cursor: pointer;
-    background-color: var(--primary-2);
+    background-color: var(--primary-3);
     border-radius: 0.6em;
     margin: 0.1em;
 
@@ -100,7 +103,7 @@ label.recipeform-block{
 
 .recipeform-header {
     font-size: 1.5em;
-    color: var(--primary-3);
+    color: var(--black);
     margin-top: 0.5em;
     margin-bottom: 1em;
     font-weight: bold;
@@ -165,13 +168,16 @@ label.recipeform-block{
     }
 }
 .recipeform-add-button{
-    background-color: var(--primary-2);
+    background-color: var(--primary-4);
     border: none;
     border-radius: 6px;
     text-align: center;
     padding: 0.5em;
     font-weight: bold;
     margin: 0.2em;
+    &.add-instruction {
+        margin-left: 2.2em;
+    }
 }
 .description{
     height: 5em;

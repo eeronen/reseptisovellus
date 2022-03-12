@@ -14,3 +14,7 @@ export const getSearchValue = globalize((state): string => {
 export const isLoggedIn = globalize((state): boolean => {
     return state.isLoggedIn;
 });
+
+export const isSearchExpanded = globalize((state): boolean => {
+    return state.isSearchExpanded;
+});

@@ -38,14 +38,14 @@ const mapDispatchToProps = (): DispatchProps => {
     return {
         setInstruction: (index: number, value: string) =>
             store.dispatch(actions.setInstruction(index, value)),
-        removeInstruction: index => store.dispatch(actions.removeInstruction(index)),
-        moveInstructionUp: index => {
+        removeInstruction: (index) => store.dispatch(actions.removeInstruction(index)),
+        moveInstructionUp: (index) => {
             store.dispatch(actions.moveInstructionUp(index));
             store.dispatch(
                 actions.setEditableField(Math.max(0, index - 1), FIELD_TYPES.INSTRUCTIONS)
             );
         },
-        moveInstructionDown: index => {
+        moveInstructionDown: (index) => {
             store.dispatch(actions.moveInstructionDown(index));
             const instructionsLenght = selectors.getEditableRecipe(store.getState()).instructions
                 .length;
@@ -56,13 +56,13 @@ const mapDispatchToProps = (): DispatchProps => {
                 )
             );
         },
-        setSelectedInstruction: index =>
+        setSelectedInstruction: (index) =>
             store.dispatch(actions.setEditableField(index, FIELD_TYPES.INSTRUCTIONS)),
         addInstruction: () => store.dispatch(actions.addInstruction()),
     };
 };
 
-export const InstructionListForm: React.FC<InstructionListFormProps> = props => {
+export const InstructionListForm: React.FC<InstructionListFormProps> = (props) => {
     return (
         <div className="recipeform-group ingredientlist">
             <div className="recipeform-group__header">Työvaiheet:</div>
@@ -80,7 +80,11 @@ export const InstructionListForm: React.FC<InstructionListFormProps> = props => 
                     key={index}
                 />
             ))}
-            <button className="recipeform-add-button" type="button" onClick={props.addInstruction}>
+            <button
+                className="recipeform-add-button add-instruction"
+                type="button"
+                onClick={props.addInstruction}
+            >
                 Lisää työvaihe
             </button>
         </div>
@@ -104,7 +108,7 @@ type InstructionListProps = {
     selectedInstruction: number | undefined;
 };
 
-const InstructionListItem: React.FC<InstructionListProps> = props => {
+const InstructionListItem: React.FC<InstructionListProps> = (props) => {
     const isSelected = props.selectedInstruction === props.index;
     const instructionClasses = classNames({
         "instruction-block": true,
@@ -126,14 +130,14 @@ const InstructionListItem: React.FC<InstructionListProps> = props => {
             <div className="recipeform-instruction-group">
                 <ValidatedInput
                     className="recipeform__input instruction-field"
-                    onChange={event =>
+                    onChange={(event) =>
                         props.valueChangeHandler(
                             props.index,
                             (event.target as HTMLInputElement).value
                         )
                     }
                     value={props.instruction}
-                    onKeyDown={event => {
+                    onKeyDown={(event) => {
                         if (event.key === "Enter") {
                             props.addInstruction();
                         }

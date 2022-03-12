@@ -15,14 +15,22 @@ ul {
 }
 
 .recipe-details {
+    &__content {
+        margin: auto;
+        padding: 1rem;
+        max-width: 1200px;
+    }
+
+    &__instructions {
+        display: flex;
+        margin-top: 1rem;
+        gap: 5%;
+    }
+
     &__title-block {
         display: flex;
         align-items: center;
         justify-content: space-between;
-    }
-
-    &__name {
-        margin-left: 12px;
     }
 
     &__picture {
@@ -42,10 +50,9 @@ ul {
 
     &__header {
         font-size: 1.5em;
-        color: var(--primary-3);
+        color: var(--primary-5);
         margin-bottom: 1em;
         font-weight: bold;
-
         font-family: $header-font;
     }
 
@@ -64,7 +71,7 @@ ul {
         position: absolute;
         left: 5em;
         padding: 0.5em;
-        background-color: var(--primary-1);
+        background-color: var(--white);
         z-index: 1;
         border-radius: 0.25em;
 
@@ -75,16 +82,22 @@ ul {
             right: 100%;
             margin-top: -5px;
             border: 5px solid transparent;
-            border-right-color: var(--primary-1);
+            border-right-color: var(--white);
         }
     }
     &__list-item {
         padding: 0.5em;
         border-radius: 0.1em;
-        background-color: var(--primary-2);
+        background-color: var(--primary-1);
         margin: 0.25em 0;
-        &--selected {
+        cursor: pointer;
+
+        &:hover {
             background-color: var(--primary-2);
+        }
+
+        &--selected {
+            background-color: var(--primary-3);
         }
     }
 }
@@ -93,12 +106,11 @@ ul {
     &__container {
         display: flex;
         align-items: center;
-        margin-left: 12px;
     }
 
     &__portions-label {
         width: 80px;
-        color: var(--primary-4);
+        color: var(--black);
         font-size: 16px;
         font-weight: normal;
         display: inline-block;
@@ -106,13 +118,14 @@ ul {
 
     &__change-portions {
         font-size: 20px;
-        background-color: var(--primary-2);
-        height: 1.5em;
-        width: 1.5em;
-        border-radius: 0.5em;
+        background-color: var(--white);
+        height: 30px;
+        width: 30px;
+        border-radius: 10px;
         text-align: center;
-        margin: 5px;
+        margin: 3px;
         cursor: pointer;
+        line-height: 30px;
     }
 
     &__portion-number{
@@ -123,17 +136,19 @@ ul {
 }
 
 .ingredient-list{
-    margin-top: 30px;
     list-style-type:none;
-    margin-left: 1em;
+    margin: 0;
 
     &__subtitle {
-        color: var(--primary-3);
+        color: var(--black);
         font-weight: bold;
         margin-top: 2em;
         margin-bottom: 0.5em;
         font-size: 1.2em;
         font-family: $header-font;
+        &:first-child {
+            margin-top: 0;
+        }
     }
 
     &__ingredient-quantity {
@@ -142,7 +157,7 @@ ul {
         min-width: 90px;
         height: 20px;
         margin: .5em 0;
-        color: var(--primary-4);
+        color: var(--primary-5);
         font-weight: bold;
         cursor: pointer;
         &--input {
@@ -187,7 +202,7 @@ ul {
 
 .instructions-list {
     &__list {
-        margin-left: 1em;
+        margin: 0;
     }
 
     &__instruction {

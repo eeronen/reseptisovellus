@@ -64,7 +64,7 @@ const IngredientListItem: React.FC<{
     const [isInEditMode, setEditMode] = React.useState(false);
 
     if (ingredient.subtitle) {
-        return <div className="ingredient-list__subtitle">{ingredient.subtitle}</div>;
+        return <h1 className="ingredient-list__subtitle">{ingredient.subtitle}</h1>;
     }
 
     const wholeName = [ingredient.prefix, ingredient.name, ingredient.postfix]

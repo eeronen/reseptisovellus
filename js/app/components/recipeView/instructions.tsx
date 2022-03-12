@@ -16,7 +16,7 @@ type InstructionListProps = OwnProps & StateProps;
 export const InstructionList: React.FC<InstructionListProps> = (props) => {
     if (props.instructions) {
         return (
-            <ol className="instructionsList__list">
+            <ol className="instructions-list__list">
                 {props.instructions.map((instruction, i) => {
                     return (
                         <li className="instructions-list__instruction" key={i}>

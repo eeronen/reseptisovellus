@@ -12,11 +12,6 @@ import * as AddRecipeIcon from "../../../assets/icon-plus.inline.svg";
 import * as EditRecipesIcon from "../../../assets/icon-edit.inline.svg";
 import { ColorThemePicker } from "./colorThemePicker";
 
-interface NavigationProps {
-    isExpanded: boolean;
-    toggleExpanded: () => void;
-}
-
 const NAVIGATION_LINKS = [
     {
         name: "Etusivu",
@@ -40,29 +35,24 @@ const NAVIGATION_LINKS = [
     },
 ];
 
-export const NavigationIcon: React.FC<NavigationProps> = props => (
-    <div className="icon navigation-bar__menu-icon" onClick={props.toggleExpanded}>
+export const NavigationIcon: React.FC<{}> = () => (
+    <div className="icon navigation-bar__menu-icon">
         <MenuIcon />
     </div>
 );
 
-export const NavigationLinks: React.FC<NavigationProps> = props => (
-    <div
-        className={`navigation-bar__link-container ${props.isExpanded ? "expanded" : "collapsed"}`}
-    >
-        {NAVIGATION_LINKS.map(link => (
-            <a
-                className="navigation-bar__link"
-                onClick={props.toggleExpanded}
-                href={link.url}
-                key={link.name}
-            >
-                <div className="icon navigation-bar__icon">
-                    <link.icon />
-                </div>
-                {link.name}
-            </a>
+export const NavigationLinks: React.FC<{}> = () => (
+    <ul className={`navigation-bar__link-container`}>
+        {NAVIGATION_LINKS.map((link) => (
+            <li>
+                <a className="navigation-bar__link" href={link.url} key={link.name}>
+                    {/*<div className="icon navigation-bar__icon">
+                        <link.icon />
+        </div>*/}
+                    {link.name}
+                </a>
+            </li>
         ))}
         <ColorThemePicker />
-    </div>
+    </ul>
 );

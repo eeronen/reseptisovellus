@@ -1,6 +1,6 @@
 import * as React from "react";
 import { HashRouter, Route, Routes, useParams } from "react-router-dom";
-import { Menu } from "./components/menu/menu";
+import { ConnectedMenu } from "./components/menu/menu";
 import { ConnectedCategoryList } from "./components/listViews/categoryList";
 import { ConnectedRecipeList } from "./components/listViews/recipeList";
 import { ConnectedRecipeEditing } from "./components/recipeEditing/recipeEditing";
@@ -15,6 +15,7 @@ import { setAllRecipes } from "./state/actions";
 import { ConnectedRecipeView } from "./components/recipeView/RecipeView";
 import { ConnectedManageIngredients } from "./components/AdminTools/ManageIngredients";
 import { initializeColorTheme } from "./utils/colorThemeUtils";
+import { ConnectedSearch } from "./components/menu/search";
 
 initializeColorTheme();
 
@@ -30,7 +31,8 @@ export const App: React.FC<{}> = () => (
     <HashRouter>
         <div className="main-content">
             <Provider store={store}>
-                <Menu />
+                <ConnectedMenu />
+                <ConnectedSearch />
                 <div className="content-container">
                     <Routes>
                         <Route path="/" element={<LandingPage />} />

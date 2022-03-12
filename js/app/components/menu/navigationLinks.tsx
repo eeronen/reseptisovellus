@@ -1,6 +1,8 @@
 import * as React from "react";
 
 //@ts-ignore
+import * as CloseIcon from "../../../assets/icon-close.inline.svg";
+//@ts-ignore
 import * as MenuIcon from "../../../assets/icon-menu.inline.svg";
 //@ts-ignore
 import * as Logo from "../../../assets/icon-main.inline.svg";
@@ -11,11 +13,8 @@ import * as AddRecipeIcon from "../../../assets/icon-plus.inline.svg";
 //@ts-ignore
 import * as EditRecipesIcon from "../../../assets/icon-edit.inline.svg";
 import { ColorThemePicker } from "./colorThemePicker";
-
-interface NavigationProps {
-    isExpanded: boolean;
-    toggleExpanded: () => void;
-}
+import { actions, selectors, store, StoreState } from "../../state";
+import { connect } from "react-redux";
 
 const NAVIGATION_LINKS = [
     {
@@ -40,29 +39,56 @@ const NAVIGATION_LINKS = [
     },
 ];
 
-export const NavigationIcon: React.FC<NavigationProps> = props => (
-    <div className="icon navigation-bar__menu-icon" onClick={props.toggleExpanded}>
+interface StateProps {
+    isExpanded: boolean;
+}
+
+interface OwnProps {}
+
+interface DispachProps {
+    expandMenu: () => void;
+    collapseMenu: () => void;
+}
+
+type MenuProps = StateProps & OwnProps & DispachProps;
+
+const mapStateToProps = (state: StoreState): StateProps => {
+    const isExpanded = selectors.isMenuExpanded(state);
+    return {
+        isExpanded,
+    };
+};
+
+const mapDispatchToProps = (): DispachProps => ({
+    collapseMenu: () => store.dispatch(actions.collapseMenu()),
+    expandMenu: () => store.dispatch(actions.expandMenu()),
+});
+
+export const NavigationIcon: React.FC<MenuProps> = (props) => (
+    <div className="icon navigation-bar__menu-icon" onClick={props.expandMenu}>
         <MenuIcon />
     </div>
 );
 
-export const NavigationLinks: React.FC<NavigationProps> = props => (
-    <div
-        className={`navigation-bar__link-container ${props.isExpanded ? "expanded" : "collapsed"}`}
-    >
-        {NAVIGATION_LINKS.map(link => (
-            <a
-                className="navigation-bar__link"
-                onClick={props.toggleExpanded}
-                href={link.url}
-                key={link.name}
-            >
-                <div className="icon navigation-bar__icon">
-                    <link.icon />
-                </div>
-                {link.name}
-            </a>
+export const ConnectedNavigationIcon = connect(mapStateToProps, mapDispatchToProps)(NavigationIcon);
+
+export const NavigationLinks: React.FC<MenuProps> = (props) => (
+    <ul className={`navigation-bar__link-container ${props.isExpanded ? "expanded" : ""}`}>
+        <li className="navigation-bar__close-icon" onClick={props.collapseMenu}>
+            <CloseIcon />
+        </li>
+        {NAVIGATION_LINKS.map((link) => (
+            <li onClick={props.collapseMenu} key={link.name}>
+                <a className="navigation-bar__link" href={link.url} key={link.name}>
+                    {link.name}
+                </a>
+            </li>
         ))}
         <ColorThemePicker />
-    </div>
+    </ul>
 );
+
+export const ConnectedNavigationLinks = connect(
+    mapStateToProps,
+    mapDispatchToProps
+)(NavigationLinks);

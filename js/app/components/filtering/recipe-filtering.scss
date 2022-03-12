@@ -46,7 +46,8 @@
         align-items: center;
         display: flex;
         border-radius: 0.6em;
-        background-color: var(--primary-2);
+        background-color: var(--primary-5);
+        color: var(--white);
         margin: 0.2em;
         font-size: 0.8em;
         line-height: 0.8em
@@ -67,6 +68,7 @@
         justify-content: center;
         margin-left: 0.5em;
         border-radius: 50%;
+        cursor: pointer;
     }
 
     &__remove-icon {
@@ -102,19 +104,19 @@
         cursor: pointer;
         position: relative;
         left: 0;
-        background-color: var(--primary-1);
-        color: var(--primary-5);
+        background-color: var(--primary-3);
+        color: var(--black);
         margin-top: .5em;
         margin-bottom: .5em;
         border-radius: 0.2em;
         &:hover {
             color: var(--primary-4);
-            background-color: var(--primary-2);
+            background-color: var(--black);
             left: .1em;
         }
     
         &:active {
-            background-color: var(--primary-2)
+            background-color: var(--primary-5)
         }
     }
 

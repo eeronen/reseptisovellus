@@ -1,5 +1,5 @@
 /**
- * Lsita aineista joita voi
+ * Lista aineista joita voi
  * 1. uudelleennimetä
  *  * kun nimi vaihtuu, tarkistetaan onko nimeä jo olemassa ja vaihdetaan quatities siihen
  * 2. Jakaa osiin
@@ -7,28 +7,24 @@
  */
 
 import * as React from "react";
-import { selectors, StoreState } from "../../state";
-import { connect } from "react-redux";
+import { selectors, useAppSelector } from "../../state";
 import { changeIngredientData } from "../../services/recipeservice";
 import { classNames } from "../../utils";
 
-interface StateProps {
-    ingredients: string[];
-}
-
-export const IngredientList: React.FC<StateProps> = props => {
+export const IngredientList: React.FC<{}> = () => {
+    const ingredients = useAppSelector((state) => selectors.getAllIngredientNames(state).sort());
     const [selectedIngredient, setSelectedIngredient] = React.useState("");
     const [changedIngredients, setChangedIngredients] = React.useState([] as string[]);
     return (
         <div className="ingredient-list">
             <button
                 onClick={() => {
-                    processIngredients(props.ingredients).then(window.location.reload);
+                    processIngredients(ingredients).then(window.location.reload);
                 }}
             >
                 Prosessoi kaikki
             </button>
-            {props.ingredients.map((ingredientName, index) =>
+            {ingredients.map((ingredientName, index) =>
                 ingredientName === selectedIngredient ? (
                     <ManageIngredientView
                         ingredientName={ingredientName}
@@ -53,7 +49,7 @@ export const IngredientList: React.FC<StateProps> = props => {
 
 const processIngredients = (ingredients: string[]) => {
     return Promise.all(
-        ingredients.map(async ingredient => {
+        ingredients.map(async (ingredient) => {
             const ingredientParts = ingredient.split(" ");
             if (
                 ingredientParts.length === 1 &&
@@ -64,7 +60,7 @@ const processIngredients = (ingredients: string[]) => {
                     newName: ingredientParts[0].toLowerCase(),
                 });
             } else if (ingredientParts.length > 1) {
-                const existingIngredient = ingredientParts.findIndex(part =>
+                const existingIngredient = ingredientParts.findIndex((part) =>
                     ingredients.includes(part)
                 );
                 if (existingIngredient === -1) {
@@ -95,7 +91,7 @@ export const IngredientEntry: React.FC<{
     ingredientName: string;
     onClick: () => void;
     isChanged: boolean;
-}> = props => {
+}> = (props) => {
     const classes = classNames({
         "ingredient-list__ingredient": true,
         "ingredient-list__ingredient--changed": props.isChanged,
@@ -110,7 +106,7 @@ export const IngredientEntry: React.FC<{
 export const ManageIngredientView: React.FC<{
     ingredientName: string;
     onSubmit: () => void;
-}> = props => {
+}> = (props) => {
     const [prefix, setPrefix] = React.useState("");
     const [newName, setNewName] = React.useState(props.ingredientName);
     const [postfix, setPostfix] = React.useState("");
@@ -121,21 +117,21 @@ export const ManageIngredientView: React.FC<{
             <input
                 className="ingredient-manager__input"
                 value={prefix}
-                onChange={event => {
+                onChange={(event) => {
                     setPrefix(event.target.value.toLowerCase());
                 }}
             />
             <input
                 className="ingredient-manager__input"
                 value={newName}
-                onChange={event => {
+                onChange={(event) => {
                     setNewName(event.target.value.toLowerCase());
                 }}
             />
             <input
                 className="ingredient-manager__input"
                 value={postfix}
-                onChange={event => {
+                onChange={(event) => {
                     setPostfix(event.target.value.toLowerCase());
                 }}
             />
@@ -156,12 +152,3 @@ export const ManageIngredientView: React.FC<{
         </div>
     );
 };
-
-const mapStateToProps = (state: StoreState): StateProps => {
-    const ingredients = selectors.getAllIngredientNames(state).sort();
-    return {
-        ingredients,
-    };
-};
-
-export const ConnectedManageIngredients = connect(mapStateToProps)(IngredientList);

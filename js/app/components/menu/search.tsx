@@ -2,74 +2,48 @@ import * as React from "react";
 
 // @ts-ignore
 import * as SearchIcon from "../../../assets/icon-search.inline.svg";
-import { connect } from "react-redux";
-import { selectors, store, actions, StoreState } from "../../state";
+import { selectors, useAppDispatch, useAppSelector } from "../../state";
 import { SearchResults } from "./searchResults";
+import { appActions } from "../../state/appState";
 
-interface StateProps {
-    recipeNames: string[];
-    searchValue: string;
-    isExpanded: boolean;
-}
-
-interface OwnProps {}
-
-interface DispachProps {
-    setSearchValue: (value: string) => void;
-    collapseSearch: () => void;
-}
-
-type SearchProps = StateProps & OwnProps;
-
-const mapStateToProps = (state: StoreState, ownProps: OwnProps): SearchProps => {
-    const recipeNames = selectors.getAllRecipeNames(state);
-    const searchValue = selectors.getSearchValue(state);
-    const isExpanded = selectors.isSearchExpanded(state);
-    return {
-        isExpanded,
-        recipeNames,
-        searchValue,
-        ...ownProps,
-    };
-};
-
-const mapDispatchToProps = (): DispachProps => ({
-    setSearchValue: (value) => {
-        store.dispatch(actions.setSearchValue(value));
-    },
-    collapseSearch: () => store.dispatch(actions.collapseSearch()),
-});
-
-export const Search: React.FC<SearchProps & StateProps & DispachProps> = (props) => {
+export const Search: React.FC<{}> = () => {
+    const dispatch = useAppDispatch();
     const searchInput = React.createRef<HTMLInputElement>();
 
+    const searchValue = useAppSelector((state) => selectors.getSearchValue(state));
+    const isExpanded = useAppSelector((state) => selectors.isSearchExpanded(state));
+
+    const onSearchChange = React.useCallback(
+        (event: React.ChangeEvent<HTMLInputElement>) => {
+            dispatch(appActions.setSearchValue(event.target.value));
+        },
+        [dispatch]
+    );
+    const collapseSearch = React.useCallback(
+        () => dispatch(appActions.setSearchExpanded(false)),
+        [dispatch]
+    );
     React.useEffect(() => {
-        if (props.isExpanded) {
+        if (isExpanded && searchInput.current !== null) {
             searchInput.current.focus();
         }
-    }, [props.isExpanded]);
+    }, [isExpanded]);
 
     return (
-        <div className={`search search--${props.isExpanded ? "expanded" : "collapsed"}`}>
+        <div className={`search search--${isExpanded ? "expanded" : "collapsed"}`}>
             <div className="search__header">
                 <input
                     className="search__input"
-                    value={props.searchValue}
-                    onChange={(event) => props.setSearchValue(event.target.value)}
+                    value={searchValue}
+                    onChange={onSearchChange}
                     placeholder="Hae reseptejä..."
                     ref={searchInput}
                 />
-                <button className="search__close-button" onClick={props.collapseSearch}>
+                <button className="search__close-button" onClick={collapseSearch}>
                     Sulje
                 </button>
             </div>
-            <SearchResults
-                recipeNames={props.recipeNames}
-                searchValue={props.searchValue}
-                toggleExpanded={props.collapseSearch}
-            />
+            <SearchResults toggleExpanded={collapseSearch} />
         </div>
     );
 };
-
-export const ConnectedSearch = connect(mapStateToProps, mapDispatchToProps)(Search);

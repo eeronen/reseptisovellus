@@ -2,47 +2,44 @@ import * as React from "react";
 import { RoundTo2Decimals } from "../../utils/maths";
 import { Ingredient } from "../../recipe";
 import { LoadingSpinner } from "../../commonComponents/loadSpinner";
-import { StoreState, selectors, actions, store } from "../../state";
-import { Dispatch } from "redux";
-import { connect } from "react-redux";
+import { selectors, useAppDispatch, useAppSelector } from "../../state";
 import { setPortionsMultiplierWithPortionsNumber } from "../../state/operations";
 import { getAsOtherUnit, getPossibleUnits, UnitName } from "../../utils/unitChanger";
 import { classNames } from "../../utils";
+import { viewStateAction } from "../../state/viewState";
 
-interface OwnProps {
-    recipeName: string;
-}
+export const IngredientList: React.FC<{ recipeName: string }> = ({ recipeName }) => {
+    const dispatch = useAppDispatch();
 
-interface StateProps {
-    ingredients: Ingredient[];
-    portionMultiplier: number;
-    isInEditMode: boolean;
-    editableIndex: number;
-    originalPortions: number;
-    selectedUnits: UnitName[];
-}
+    const setPortions = React.useCallback(
+        (portions) => {
+            dispatch(setPortionsMultiplierWithPortionsNumber(recipeName, portions));
+        },
+        [dispatch, recipeName]
+    );
+    const selectUnit = React.useCallback(
+        (index, unit) => {
+            dispatch(viewStateAction.setUnit({ index, unit }));
+        },
+        [dispatch]
+    );
 
-interface DispatchProps {
-    setEditableIndex: (index: number) => void;
-    setPortions: (portions: number) => void;
-    selectUnit: (index: number, unit: UnitName) => void;
-}
+    const portionMultiplier = useAppSelector((state) => selectors.getPortionsMultiplier(state));
+    const recipe = useAppSelector((state) => selectors.getRecipeByName(state, recipeName));
+    const selectedUnits = useAppSelector((state) => selectors.getSelectedUnits(state));
 
-type IngredientListProps = OwnProps & StateProps & DispatchProps;
-
-export const IngredientList: React.FC<IngredientListProps> = (props) => {
-    if (props.ingredients.length !== 0) {
+    if (recipe !== undefined && recipe.ingredients.length !== 0) {
         return (
             <ul className="ingredient-list">
-                {props.ingredients.map((ingredient, index) => (
+                {recipe.ingredients.map((ingredient, index) => (
                     <IngredientListItem
                         key={index}
                         ingredient={ingredient}
-                        originalPortions={props.originalPortions}
-                        setPortions={props.setPortions}
-                        portionMultiplier={props.portionMultiplier}
-                        setUnit={(unit) => props.selectUnit(index, unit)}
-                        selectedUnit={props.selectedUnits[index]}
+                        originalPortions={recipe.portions}
+                        setPortions={setPortions}
+                        portionMultiplier={portionMultiplier}
+                        setUnit={(unit) => selectUnit(index, unit)}
+                        selectedUnit={selectedUnits[index]}
                     />
                 ))}
             </ul>
@@ -58,9 +55,9 @@ const IngredientListItem: React.FC<{
     setPortions: (newPortions: number) => void;
     portionMultiplier: number;
     setUnit: (unit: UnitName) => void;
-    selectedUnit: UnitName;
+    selectedUnit: UnitName | null;
 }> = ({ ingredient, originalPortions, setPortions, portionMultiplier, setUnit, selectedUnit }) => {
-    const inputRef = React.useRef();
+    const inputRef = React.useRef<HTMLInputElement>(null);
     const [isInEditMode, setEditMode] = React.useState(false);
 
     if (ingredient.subtitle) {
@@ -92,7 +89,7 @@ const IngredientListItem: React.FC<{
                                 ingredient.unit
                             );
 
-                            const originalQuantity = ingredient.quantity;
+                            const originalQuantity = ingredient.quantity ?? 1;
                             const portionsOnRecipe = originalPortions || 1;
 
                             const newPortions = (newQuantity / originalQuantity) * portionsOnRecipe;
@@ -146,7 +143,7 @@ const IngredientListItem: React.FC<{
 };
 
 const UnitChanger: React.FC<{
-    currentUnit: string;
+    currentUnit?: string;
     selectUnit: (unit: UnitName) => void;
 }> = (props) => {
     const availableUnits = getPossibleUnits(props.currentUnit);
@@ -174,40 +171,3 @@ const UnitChanger: React.FC<{
         return null;
     }
 };
-
-const mapStateToProps = (state: StoreState, ownProps: OwnProps): StateProps => {
-    const portionMultiplier = selectors.getPortionsMultiplier(state);
-    const recipe = selectors.getRecipeByName(state, ownProps.recipeName);
-    const isInEditMode = selectors.getEditMode(state);
-    const editableIndex = selectors.getEditableIndex(state);
-    const originalPortions = recipe.portions;
-    const ingredients = recipe.ingredients;
-    const selectedUnits = selectors.getSelectedUnits(state);
-    return {
-        ingredients,
-        isInEditMode,
-        editableIndex,
-        portionMultiplier,
-        originalPortions,
-        selectedUnits,
-    };
-};
-
-const mapDispatchToProps = (dispatch: Dispatch, ownProps: OwnProps): DispatchProps => ({
-    setEditableIndex: (index) => {
-        dispatch(actions.setEditableIndex(index));
-    },
-    setPortions: (portions) => {
-        setPortionsMultiplierWithPortionsNumber(
-            dispatch,
-            store.getState(),
-            ownProps.recipeName,
-            portions
-        );
-    },
-    selectUnit: (index, unit) => {
-        dispatch(actions.setUnit(index, unit));
-    },
-});
-
-export const ConnectedIngredientList = connect(mapStateToProps, mapDispatchToProps)(IngredientList);

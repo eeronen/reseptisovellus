@@ -1,84 +1,62 @@
 import * as React from "react";
 import { putRecipe, editRecipe, deleteRecipe } from "../../services/recipeservice";
-import { ConnectedBasicInfoForm } from "./BasicInfoForm";
-import { ConnectedIngredientListForm } from "./IngredientListForm";
-import { ConnectedInstructionListForm } from "./InstructionsListForm";
+import { BasicInfoForm } from "./BasicInfoForm";
+import { IngredientListForm } from "./IngredientListForm";
+import { InstructionListForm } from "./InstructionsListForm";
 import { showModalDialog, showErrorDialog } from "../../commonComponents/modalDialog";
 import { ValidateName } from "./FormValidators";
 
 //@ts-ignore
 import * as ArrowIcon from "../../../assets/icon-arrow.inline.svg";
-import { store, selectors, StoreState } from "../../state";
-import { resetEditableRecipe } from "../../state/operations";
+import { store, selectors, useAppDispatch, useAppSelector } from "../../state";
+import { resetEditableRecipe as resetEditableRecipeOperation } from "../../state/operations";
 import { getEditableRecipe } from "../../state/selectors";
 import { LoadingSpinner } from "../../commonComponents/loadSpinner";
-import { connect } from "react-redux";
-import { Dispatch } from "redux";
 
-interface OwnProps {
-    recipeName: string;
-}
-
-interface StateProps {
-    isRecipesLoaded: boolean;
-}
-
-interface DispatchProps {
-    resetEditableRecipe: (name: string) => void;
-}
-
-export type RecipeEditingProps = OwnProps & StateProps & DispatchProps;
-
-const mapStateToProps = (state: StoreState, ownProps: OwnProps): OwnProps & StateProps => {
-    const isRecipesLoaded = selectors.isRecipesLoaded(state);
-    return {
-        isRecipesLoaded,
-        ...ownProps,
-    };
-};
-
-const mapDispatchToProps = (dispatch: Dispatch): DispatchProps => {
-    return {
-        resetEditableRecipe: name => {
-            resetEditableRecipe(dispatch, store.getState(), name);
+export const RecipeEditing: React.FC<{ recipeName: string }> = ({ recipeName }) => {
+    const dispatch = useAppDispatch();
+    const resetEditableRecipe = React.useCallback(
+        (name) => {
+            dispatch(resetEditableRecipeOperation(name));
         },
-    };
-};
+        [dispatch]
+    );
 
-export const RecipeEditing: React.FC<RecipeEditingProps> = props => {
+    const isRecipesLoaded = useAppSelector((state) => selectors.isRecipesLoaded(state));
+
     React.useEffect(() => {
-        props.resetEditableRecipe(props.recipeName);
-    }, [props.isRecipesLoaded, props.recipeName]);
+        resetEditableRecipe(recipeName);
+    }, [isRecipesLoaded, recipeName]);
 
-    if (props.isRecipesLoaded) {
+    if (isRecipesLoaded) {
         return (
             <div>
                 <div className="recipeform-header">
-                    {props.recipeName === "uusi" ? "Lisää Resepti" : "Muokkaa reseptiä"}
+                    {recipeName === "uusi" ? "Lisää Resepti" : "Muokkaa reseptiä"}
                 </div>
                 <div className="recipeform">
-                    <ConnectedBasicInfoForm />
-                    <ConnectedIngredientListForm />
-                    <ConnectedInstructionListForm />
+                    <BasicInfoForm />
+                    <IngredientListForm />
+                    <InstructionListForm />
                 </div>
                 <button
                     className="submitbutton submit"
                     onClick={() => {
-                        onSubmit(props.recipeName);
+                        onSubmit(recipeName);
                     }}
                 >
-                    {props.recipeName === "uusi" ? "Lisää" : "Tallenna"}
+                    {recipeName === "uusi" ? "Lisää" : "Tallenna"}
                 </button>
                 <button
                     className="submitbutton reset"
-                    onClick={() => props.resetEditableRecipe(props.recipeName)}
+                    onClick={() => resetEditableRecipe(recipeName)}
                 >
                     Peru muutokset
                 </button>
-                {props.recipeName !== "uusi" && (
+                {recipeName !== "uusi" && (
                     <button
                         className="submitbutton delete"
-                        onClick={() => onDeleteRecipe(props.recipeName)}
+                        onClick={() => onDeleteRecipe(recipeName)}
                     >
                         Poista Resepti
                     </button>
@@ -90,16 +68,11 @@ export const RecipeEditing: React.FC<RecipeEditingProps> = props => {
     }
 };
 
-export const ConnectedRecipeEditing = connect(
-    mapStateToProps,
-    mapDispatchToProps
-)(RecipeEditing);
-
 export const MoveButtons: React.FC<{
     index: number;
     moveUpFunction: (index: number) => void;
     moveDownFunction: (index: number) => void;
-}> = props => (
+}> = (props) => (
     <div className="movebuttons-container">
         <div className="icon movebutton moveup" onClick={() => props.moveUpFunction(props.index)}>
             <ArrowIcon />
@@ -113,7 +86,7 @@ export const MoveButtons: React.FC<{
     </div>
 );
 
-export const RemoveButton: React.FC<{ removeFunction: any }> = props => (
+export const RemoveButton: React.FC<{ removeFunction: any }> = (props) => (
     <div className="icon-container icon-remove" onClick={props.removeFunction}>
         X
     </div>

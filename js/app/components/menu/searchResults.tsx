@@ -1,41 +1,22 @@
 import * as React from "react";
 import { Link } from "react-router-dom";
-import { connect } from "react-redux";
-import { selectors, StoreState } from "../../state";
+import { selectors, useAppSelector } from "../../state";
 
-interface OwnProps {
-    toggleExpanded: () => void;
-}
-
-interface StateProps {
-    searchValue: string;
-    recipeNames: string[];
-}
-
-type SearchProps = StateProps;
-
-const mapStateToProps = (state: StoreState): SearchProps => {
-    const searchValue = selectors.getSearchValue(state);
-    const recipeNames = selectors.getAllRecipeNames(state);
-    return {
-        searchValue,
-        recipeNames,
-    };
-};
-
-export const SearchResults: React.FC<StateProps & OwnProps> = props => {
-    if (props.searchValue === "") {
+export const SearchResults: React.FC<{ toggleExpanded: () => void }> = ({ toggleExpanded }) => {
+    const searchValue = useAppSelector((state) => selectors.getSearchValue(state));
+    const recipeNames = useAppSelector((state) => selectors.getAllRecipeNames(state));
+    if (searchValue === "") {
         return null;
     } else {
         return (
             <ul className="search__results-list">
-                {props.recipeNames
-                    .filter(recipe => {
-                        return recipe.toLowerCase().includes(props.searchValue.toLowerCase());
+                {recipeNames
+                    .filter((recipe) => {
+                        return recipe.toLowerCase().includes(searchValue.toLowerCase());
                     })
-                    .map(result => (
+                    .map((result) => (
                         <li className="search__result-item" key={result}>
-                            <Link to={`/resepti/${result}`} onClick={props.toggleExpanded}>
+                            <Link to={`/resepti/${result}`} onClick={toggleExpanded}>
                                 {result}
                             </Link>
                         </li>
@@ -44,8 +25,3 @@ export const SearchResults: React.FC<StateProps & OwnProps> = props => {
         );
     }
 };
-
-export const ConnectedSearchResults = connect(
-    mapStateToProps,
-    undefined
-)(SearchResults);

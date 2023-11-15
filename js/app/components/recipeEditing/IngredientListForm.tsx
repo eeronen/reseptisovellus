@@ -4,92 +4,90 @@ import { MoveButtons, RemoveButton } from "./recipeEditing";
 import { ValidatedInput } from "./validatedInput";
 import { noSpecialChars } from "./FormValidators";
 import { classNames } from "../../utils";
-import { selectors, actions, store, StoreState } from "../../state";
-import { IngredientFieldType } from "../../state/actions";
-import { connect } from "react-redux";
-import { FIELD_TYPES } from "../../state/editState/actionTypes";
-import { Dispatch } from "redux";
+import { selectors, store, useAppDispatch, useAppSelector } from "../../state";
+import { FIELD_TYPES, selectedFieldActions } from "../../state/editState/selectedField";
+import { editRecipeActions } from "../../state/editState/currentRecipe";
 
-interface StateProps {
-    ingredients: Ingredient[];
-    editableIndex: number | undefined;
-}
+export const IngredientListForm: React.FC<{}> = () => {
+    const dispatch = useAppDispatch();
+    const ingredients = useAppSelector((state) => selectors.getEditableRecipe(state).ingredients);
+    const editableIndex = useAppSelector((state) =>
+        selectors.getEditableField(state, FIELD_TYPES.INGREDIENTS)
+    );
 
-interface DispatchProps {
-    addIngredient: () => void;
-    addSubtitle: () => void;
-    setIngredient: (index: number, field: IngredientFieldType, value: string) => void;
-    moveIngredientUp: (index: number) => void;
-    moveIngredientDown: (index: number) => void;
-    setEditableIndex: (index: number) => void;
-    removeIngredient: (index: number) => void;
-}
-
-export type IngredientListFormProps = StateProps & DispatchProps;
-
-const mapStateToProps = (state: StoreState): StateProps => {
-    const recipe = selectors.getEditableRecipe(state);
-    const editableIndex = selectors.getEditableField(state, FIELD_TYPES.INGREDIENTS);
-    return {
-        ingredients: recipe.ingredients,
-        editableIndex,
-    };
-};
-
-const mapDispatchToProps = (dispatch: Dispatch): DispatchProps => {
-    return {
-        addIngredient: () => dispatch(actions.addIngredient()),
-        addSubtitle: () => dispatch(actions.addSubtitle()),
-        setIngredient: (index, field, value) =>
-            dispatch(actions.setIngredient(index, field, value)),
-        moveIngredientUp: index => {
-            dispatch(actions.moveIngredientUp(index));
-            dispatch(actions.setEditableField(Math.max(0, index - 1), FIELD_TYPES.INGREDIENTS));
+    const addIngredient = React.useCallback(
+        () => dispatch(editRecipeActions.addIngredient()),
+        [dispatch]
+    );
+    const addSubtitle = React.useCallback(
+        () => dispatch(editRecipeActions.addSubtitle()),
+        [dispatch]
+    );
+    const setIngredient = React.useCallback(
+        (index, field, value) => dispatch(editRecipeActions.setIngredient({ index, field, value })),
+        [dispatch]
+    );
+    const moveIngredientUp = React.useCallback(
+        (index) => {
+            dispatch(editRecipeActions.moveIngredientUp(index));
+            dispatch(
+                selectedFieldActions.setEditableField({
+                    index: Math.max(0, index - 1),
+                    field: FIELD_TYPES.INGREDIENTS,
+                })
+            );
         },
-        moveIngredientDown: index => {
-            dispatch(actions.moveIngredientDown(index));
+        [dispatch]
+    );
+    const moveIngredientDown = React.useCallback(
+        (index) => {
+            dispatch(editRecipeActions.moveIngredientDown(index));
             const ingredientsLenght = selectors.getEditableRecipe(store.getState()).ingredients
                 .length;
             dispatch(
-                actions.setEditableField(
-                    Math.min(ingredientsLenght - 1, index + 1),
-                    FIELD_TYPES.INGREDIENTS
-                )
+                selectedFieldActions.setEditableField({
+                    index: Math.min(ingredientsLenght - 1, index + 1),
+                    field: FIELD_TYPES.INGREDIENTS,
+                })
             );
         },
-        setEditableIndex: index =>
-            dispatch(actions.setEditableField(index, FIELD_TYPES.INGREDIENTS)),
-        removeIngredient: index => dispatch(actions.removeIngredient(index)),
-    };
-};
-export const IngredientListForm: React.FC<IngredientListFormProps> = props => {
+        [dispatch]
+    );
+    const setEditableIndex = React.useCallback(
+        (index) =>
+            dispatch(
+                selectedFieldActions.setEditableField({ index, field: FIELD_TYPES.INGREDIENTS })
+            ),
+        [dispatch]
+    );
+    const removeIngredient = React.useCallback(
+        (index) => dispatch(editRecipeActions.removeIngredient(index)),
+        [dispatch]
+    );
+
     return (
         <div className="recipeform-group ingredientlist">
             <div className="recipeform-group__header">Ainekset:</div>
             <IngredientLabels />
-            {props.ingredients.map((ingredient, index) => (
+            {ingredients.map((ingredient, index) => (
                 <IngredientListItem
                     ingredient={ingredient}
                     index={index}
-                    valueChangeHandler={props.setIngredient}
-                    removeIngredient={props.removeIngredient}
-                    moveIngredientUp={props.moveIngredientUp}
-                    moveIngredientDown={props.moveIngredientDown}
-                    addIngredient={props.addIngredient}
-                    rowSelected={props.setEditableIndex}
-                    selectedRow={props.editableIndex}
+                    valueChangeHandler={setIngredient}
+                    removeIngredient={removeIngredient}
+                    moveIngredientUp={moveIngredientUp}
+                    moveIngredientDown={moveIngredientDown}
+                    addIngredient={addIngredient}
+                    rowSelected={setEditableIndex}
+                    selectedRow={editableIndex}
                     key={index}
                 />
             ))}
             <div className="recipeform__ingredient-buttons">
-                <button className="recipeform-add-button" type="button" onClick={props.addSubtitle}>
+                <button className="recipeform-add-button" type="button" onClick={addSubtitle}>
                     Lisää alaotsikko
                 </button>
-                <button
-                    className="recipeform-add-button"
-                    type="button"
-                    onClick={props.addIngredient}
-                >
+                <button className="recipeform-add-button" type="button" onClick={addIngredient}>
                     Lisää aines
                 </button>
             </div>
@@ -97,24 +95,19 @@ export const IngredientListForm: React.FC<IngredientListFormProps> = props => {
     );
 };
 
-export const ConnectedIngredientListForm = connect(
-    mapStateToProps,
-    mapDispatchToProps
-)(IngredientListForm);
-
 export interface IngredientListProps {
     ingredient: Ingredient;
     index: number;
-    valueChangeHandler: (index: number, field: IngredientFieldType, value: string) => void;
+    valueChangeHandler: (index: number, field: string, value: string) => void;
     removeIngredient: (index: number) => void;
     moveIngredientUp: (index: number) => void;
     moveIngredientDown: (index: number) => void;
     addIngredient: () => void;
-    rowSelected: (index: number | undefined) => void;
+    rowSelected: (index: number) => void;
     selectedRow: number | undefined;
 }
 
-const IngredientListItem: React.FC<IngredientListProps> = props => {
+const IngredientListItem: React.FC<IngredientListProps> = (props) => {
     const isSelected = props.index === props.selectedRow;
 
     if (props.ingredient.subtitle !== undefined) {
@@ -132,7 +125,7 @@ const IngredientListItem: React.FC<IngredientListProps> = props => {
                     field="subtitle"
                     value={props.ingredient.subtitle}
                     valueChangeHandler={props.valueChangeHandler}
-                    onKeyDown={event => {
+                    onKeyDown={(event) => {
                         if (event.key === "Enter") {
                             props.addIngredient();
                         }
@@ -170,7 +163,7 @@ const IngredientListItem: React.FC<IngredientListProps> = props => {
                     field="name"
                     value={props.ingredient.name}
                     valueChangeHandler={props.valueChangeHandler}
-                    onKeyDown={event => {
+                    onKeyDown={(event) => {
                         if (event.key === "Enter") {
                             props.addIngredient();
                         }
@@ -182,14 +175,16 @@ const IngredientListItem: React.FC<IngredientListProps> = props => {
     }
 };
 
-export const IngredientFormRow: React.FC<{
-    isSelected: boolean;
-    index: number;
-    rowSelected: (index: number) => void;
-    moveIngredientUp: (index: number) => void;
-    moveIngredientDown: (index: number) => void;
-    removeIngredient: (index: number) => void;
-}> = props => {
+export const IngredientFormRow: React.FC<
+    React.PropsWithChildren<{
+        isSelected: boolean;
+        index: number;
+        rowSelected: (index: number) => void;
+        moveIngredientUp: (index: number) => void;
+        moveIngredientDown: (index: number) => void;
+        removeIngredient: (index: number) => void;
+    }>
+> = (props) => {
     const ingredientClasses = classNames({
         "ingredient-block": true,
         "ingredient-block--selected": props.isSelected,
@@ -226,22 +221,22 @@ const IngredientLabels: React.FC<{}> = () => (
     </div>
 );
 
-const IngredientLabel: React.FC<{}> = props => (
+const IngredientLabel: React.FC<React.PropsWithChildren<{}>> = (props) => (
     <div className="ingredient-label">{props.children}</div>
 );
 
 const IngredientInput: React.FC<{
     index: number;
     field: string;
-    value: string | number;
+    value?: string | number;
     onKeyDown?: (event: React.KeyboardEvent<HTMLInputElement>) => void;
     placeholder: string;
     valueChangeHandler: (index: number, field: string, value: string) => void;
-}> = props => (
+}> = (props) => (
     <div className="recipeform-block">
         <ValidatedInput
             className="recipeform__input"
-            onChange={event =>
+            onChange={(event) =>
                 props.valueChangeHandler(
                     props.index,
                     props.field,

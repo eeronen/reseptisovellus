@@ -5,7 +5,7 @@ interface ValidatedInputProps {
     className?: string;
     name?: string;
     type?: string;
-    value: string | number;
+    value?: string | number;
     onChange: (
         event: React.ChangeEvent<HTMLInputElement> | React.KeyboardEvent<HTMLInputElement>
     ) => void;
@@ -14,8 +14,8 @@ interface ValidatedInputProps {
     placeholder?: string;
 }
 
-export const ValidatedInput: React.FC<ValidatedInputProps> = props => {
-    const { validators, className, ...inputProps } = props;
+export const ValidatedInput: React.FC<ValidatedInputProps> = (props) => {
+    const { validators, className = "", ...inputProps } = props;
 
     const errors = getValidationErrors(validators, props.value);
     const validatedClassName = className.concat(" ", errors ? "invalid" : "valid");
@@ -30,12 +30,12 @@ export const ValidatedInput: React.FC<ValidatedInputProps> = props => {
 
 export const getValidationErrors = (
     validators: ((input: string | number) => ValidationResult)[],
-    input: string | number
+    input?: string | number
 ) => {
     const errors = validators
-        .map(validator => validator(input))
-        .filter(result => !result.isValid)
-        .map(result => result.message);
+        .map((validator) => validator(input || ""))
+        .filter((result) => !result.isValid)
+        .map((result) => result.message);
     if (errors.length > 0) {
         return errors.join(". ");
     } else {

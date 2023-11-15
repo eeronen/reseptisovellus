@@ -22,11 +22,11 @@ export function makeReducer<InitialStateType>(
     };
 }
 
-export const makeGlobalizeFunction = <Global, Local>(
-    getLocalState: (globalState: Global) => Local
-) => <SelectorArgs, Result>(selector: (localState: Local, args?: SelectorArgs) => Result) => (
-    globalState: Global,
-    args?: SelectorArgs
-) => {
-    return selector(getLocalState(globalState), args);
-};
+export const makeGlobalizeFunction =
+    <Global, Local>(getLocalState: (globalState: Global) => Local) =>
+    <Result, SelectorArgs = undefined>(
+        selector: (localState: Local, args?: SelectorArgs) => Result
+    ) =>
+    (globalState: Global, args?: SelectorArgs) => {
+        return selector(getLocalState(globalState), args);
+    };

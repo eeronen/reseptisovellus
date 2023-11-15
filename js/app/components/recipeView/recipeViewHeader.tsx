@@ -1,7 +1,6 @@
 import * as React from "react";
 
-import { selectors, actions, StoreState } from "../../state";
-import { connect } from "react-redux";
+import { selectors, useAppDispatch, useAppSelector } from "../../state";
 import { FavoriteControl } from "./favoriteControl";
 //@ts-ignore
 import * as Bookmark from "../../../assets/icon-bookmark.inline.svg";
@@ -12,71 +11,47 @@ import * as EditIcon from "../../../assets/icon-edit.inline.svg";
 //@ts-ignore
 import * as PhotoIcon from "../../../assets/icon-plus.inline.svg";
 
-import { Dispatch } from "redux";
 import { environment } from "../../../environments/environment";
 import { Modal, showErrorDialog } from "../../commonComponents/modalDialog";
 import { Link } from "react-router-dom";
+import { appActions } from "../../state/appState";
 
-interface OwnProps {
-    recipeName: string;
-}
+export const RecipeViewHeader: React.FC<{ recipeName: string }> = ({ recipeName }) => {
+    const dispatch = useAppDispatch();
 
-interface StateProps {
-    isTabbed: boolean;
-    isLoggedIn: boolean;
-    picture: string | null;
-}
+    const addTab = React.useCallback(() => {
+        dispatch(appActions.addTab(recipeName));
+    }, [dispatch, recipeName]);
+    const removeTab = React.useCallback(() => {
+        dispatch(appActions.removeTab(recipeName));
+    }, [dispatch, recipeName]);
 
-interface DispatchProps {
-    addTab: () => void;
-    removeTab: () => void;
-}
+    const isTabbed = useAppSelector((state) => selectors.getTabs(state).includes(recipeName));
+    const picture = useAppSelector((state) => selectors.getPictureForRecipe(state, recipeName));
+    const isLoggedIn = useAppSelector((state) => selectors.isLoggedIn(state));
 
-type RecipeViewHeaderProps = OwnProps & StateProps & DispatchProps;
-
-const mapStateToProps = (state: StoreState, ownProps: OwnProps): StateProps => {
-    const tabs = selectors.getTabs(state);
-    const picture = selectors.getPictureForRecipe(state, ownProps.recipeName);
-    return {
-        isTabbed: tabs.includes(ownProps.recipeName),
-        isLoggedIn: selectors.isLoggedIn(state),
-        picture,
-    };
-};
-
-const mapDispatchToProps = (dispatch: Dispatch, ownProps: OwnProps): DispatchProps => {
-    const recipeName = ownProps.recipeName;
-    return {
-        addTab: () => {
-            dispatch(actions.addTab(recipeName));
-        },
-        removeTab: () => {
-            dispatch(actions.removeTab(recipeName));
-        },
-    };
-};
-
-const RecipeViewHeader: React.FC<RecipeViewHeaderProps> = props => (
-    <div className="recipe-details__header">
-        {props.picture && <RecipePicture source={props.picture} />}
-        <div className="recipe-details__title-block">
-            <div className="recipe-details__name">{props.recipeName}</div>
-            <div className="recipe-details__buttons">
-                <FavoriteControl recipeName={props.recipeName} />
-                <div
-                    className="icon recipe-details__icon"
-                    onClick={props.isTabbed ? props.removeTab : props.addTab}
-                >
-                    {props.isTabbed ? <Bookmark /> : <UncheckedBookmark />}
+    return (
+        <div className="recipe-details__header">
+            {picture && <RecipePicture source={picture} />}
+            <div className="recipe-details__title-block">
+                <div className="recipe-details__name">{recipeName}</div>
+                <div className="recipe-details__buttons">
+                    <FavoriteControl recipeName={recipeName} />
+                    <div
+                        className="icon recipe-details__icon"
+                        onClick={isTabbed ? removeTab : addTab}
+                    >
+                        {isTabbed ? <Bookmark /> : <UncheckedBookmark />}
+                    </div>
+                    {isLoggedIn && <EditRecipeIcon recipeName={recipeName} />}
+                    {isLoggedIn && <PictureUploadIcon recipeName={recipeName} />}
                 </div>
-                {props.isLoggedIn && <EditRecipeIcon recipeName={props.recipeName} />}
-                {props.isLoggedIn && <PictureUploadIcon recipeName={props.recipeName} />}
             </div>
         </div>
-    </div>
-);
+    );
+};
 
-const EditRecipeIcon: React.FC<{ recipeName: string }> = props => {
+const EditRecipeIcon: React.FC<{ recipeName: string }> = (props) => {
     return (
         <Link to={"/reseptin-muokkaus/" + props.recipeName}>
             <div className="icon recipe-details__icon">
@@ -86,7 +61,7 @@ const EditRecipeIcon: React.FC<{ recipeName: string }> = props => {
     );
 };
 
-const PictureUploadIcon: React.FC<{ recipeName: string }> = props => (
+const PictureUploadIcon: React.FC<{ recipeName: string }> = (props) => (
     <>
         <div
             className="icon recipe-details__icon"
@@ -103,7 +78,7 @@ const PictureUploadIcon: React.FC<{ recipeName: string }> = props => (
     </>
 );
 
-const PictureUploadInput: React.FC<{ recipeName: string }> = props => {
+const PictureUploadInput: React.FC<{ recipeName: string }> = (props) => {
     const [progress, setProgress] = React.useState(0);
     return (
         <>
@@ -113,7 +88,10 @@ const PictureUploadInput: React.FC<{ recipeName: string }> = props => {
                 type="file"
                 name="recipeImage"
                 accept="image/*"
-                onChange={event => {
+                onChange={(event) => {
+                    if (event.currentTarget.files === null) {
+                        return;
+                    }
                     const blob = event.currentTarget.files[0];
                     const formData = new FormData();
                     formData.append("recipeImage", blob);
@@ -142,7 +120,7 @@ const PictureUploadInput: React.FC<{ recipeName: string }> = props => {
                         environment.apiUrl + "/uploads/upload_photo.php?name=" + props.recipeName,
                         true
                     );
-                    xmlhttp.upload.onprogress = e => {
+                    xmlhttp.upload.onprogress = (e) => {
                         if (e.lengthComputable) {
                             setProgress((e.loaded / e.total) * 100);
                         }
@@ -164,11 +142,6 @@ const PictureUploadInput: React.FC<{ recipeName: string }> = props => {
     );
 };
 
-const RecipePicture: React.FC<{ source: string }> = props => (
+const RecipePicture: React.FC<{ source: string }> = (props) => (
     <img src={`/api/uploads/${props.source}`} className="recipe-details__picture" />
 );
-
-export const ConnectedRecipeViewHeader = connect(
-    mapStateToProps,
-    mapDispatchToProps
-)(RecipeViewHeader);

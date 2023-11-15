@@ -3,64 +3,51 @@ import { CATEGORIES } from "../../constants";
 import { noSpecialChars, notEmpty, isNumeric, isPositive } from "./FormValidators";
 import { ValidatedInput } from "./validatedInput";
 import { getEditableRecipe } from "../../state/selectors";
-import { store, actions, StoreState } from "../../state";
-import { connect } from "react-redux";
+import { useAppDispatch, useAppSelector } from "../../state";
 import { handleInputChange } from "../../utils";
+import { editRecipeActions } from "../../state/editState/currentRecipe";
 
-interface StateProps {
-    name: string;
-    category: string;
-    cookingTime: number;
-    portions: number;
-}
+export const BasicInfoForm: React.FC<{}> = () => {
+    const dispatch = useAppDispatch();
+    const recipe = useAppSelector((state) => getEditableRecipe(state));
 
-interface DispatchProps {
-    setName: (event: React.KeyboardEvent<HTMLInputElement>) => void;
-    setCategory: (event: React.ChangeEvent<HTMLSelectElement>) => void;
-    setCookingTime: (event: React.KeyboardEvent<HTMLInputElement>) => void;
-    setPortions: (event: React.KeyboardEvent<HTMLInputElement>) => void;
-}
-
-const mapStateToProps = (state: StoreState): StateProps => {
-    const recipe = getEditableRecipe(state);
-    return {
-        name: recipe.name,
-        category: recipe.category,
-        cookingTime: recipe.cookingTime,
-        portions: recipe.portions,
-    };
-};
-
-const mapDispatchToProps = (): DispatchProps => {
-    return {
-        setName: event =>
-            handleInputChange(event, name => store.dispatch(actions.setRecipeName(name as string))),
-        setCategory: event =>
-            handleInputChange(event, category =>
-                store.dispatch(actions.setCategory(category as string))
+    const setName = React.useCallback(
+        (event) =>
+            handleInputChange(event, (name) =>
+                dispatch(editRecipeActions.setRecipeName(name as string))
             ),
-        setCookingTime: event =>
-            handleInputChange(event, cookingTime =>
-                store.dispatch(actions.setCoookingTime(cookingTime as number))
+        [dispatch]
+    );
+    const setCategory = React.useCallback(
+        (event) =>
+            handleInputChange(event, (category) =>
+                dispatch(editRecipeActions.setCategory(category as string))
             ),
-        setPortions: event =>
-            handleInputChange(event, portions =>
-                store.dispatch(actions.setPortions(portions as number))
+        [dispatch]
+    );
+    const setCookingTime = React.useCallback(
+        (event) =>
+            handleInputChange(event, (cookingTime) =>
+                dispatch(editRecipeActions.setCookingTime(cookingTime as number))
             ),
-    };
-};
+        [dispatch]
+    );
+    const setPortions = React.useCallback(
+        (event) =>
+            handleInputChange(event, (portions) =>
+                dispatch(editRecipeActions.setPortions(portions as number))
+            ),
+        [dispatch]
+    );
 
-export type BasicInfoFormProps = StateProps & DispatchProps;
-
-export const BasicInfoForm: React.FC<BasicInfoFormProps> = props => {
     return (
         <div className="recipeform-group recipeform_basic-info">
             <label className="recipeform-block">
                 Reseptin nimi:
                 <ValidatedInput
                     className={"recipeform__input"}
-                    value={props.name}
-                    onChange={props.setName}
+                    value={recipe.name}
+                    onChange={setName}
                     validators={[noSpecialChars, notEmpty]}
                 />
             </label>
@@ -69,8 +56,8 @@ export const BasicInfoForm: React.FC<BasicInfoFormProps> = props => {
                 Kategoria:
                 <select
                     className="recipeform__input category-options"
-                    value={props.category}
-                    onChange={props.setCategory}
+                    value={recipe.category}
+                    onChange={setCategory}
                 >
                     <CategoryOptions />
                 </select>
@@ -81,8 +68,8 @@ export const BasicInfoForm: React.FC<BasicInfoFormProps> = props => {
                 <ValidatedInput
                     className="recipeform__input"
                     type="number"
-                    value={props.cookingTime}
-                    onChange={props.setCookingTime}
+                    value={recipe.cookingTime}
+                    onChange={setCookingTime}
                     validators={[notEmpty, isNumeric, isPositive]}
                 />
             </label>
@@ -92,8 +79,8 @@ export const BasicInfoForm: React.FC<BasicInfoFormProps> = props => {
                 <ValidatedInput
                     className="recipeform__input"
                     type="number"
-                    value={props.portions}
-                    onChange={props.setPortions}
+                    value={recipe.portions}
+                    onChange={setPortions}
                     validators={[notEmpty, isNumeric, isPositive]}
                 />
             </label>
@@ -101,13 +88,8 @@ export const BasicInfoForm: React.FC<BasicInfoFormProps> = props => {
     );
 };
 
-export const ConnectedBasicInfoForm = connect(
-    mapStateToProps,
-    mapDispatchToProps
-)(BasicInfoForm);
-
 function CategoryOptions(): any {
-    return CATEGORIES.map(category => {
+    return CATEGORIES.map((category) => {
         return <option key={category}>{category}</option>;
     });
 }

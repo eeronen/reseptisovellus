@@ -7,7 +7,7 @@
     "outDir": "build",
     "jsx": "react",
     "moduleResolution": "node",
-    "noImplicitAny": true,
+    "noImplicitAny":false,
     "noUnusedLocals": true
   },
   "include": [

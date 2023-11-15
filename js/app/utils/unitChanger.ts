@@ -10,6 +10,7 @@ type Unit = {
 export const enum MeasureType {
     VOLUME,
     WEIGHT,
+    UNDEFINED,
 }
 
 const UNITS: Unit[] = [
@@ -63,8 +64,14 @@ const UNITS: Unit[] = [
     },
 ];
 
-export function getAsOtherUnit(startUnit: string, quantity: number, endUnit: string): number {
-    if (startUnit === endUnit) {
+export function getAsOtherUnit(
+    startUnit: string | undefined,
+    quantity: number | undefined,
+    endUnit: string | undefined
+): number {
+    if (quantity === undefined) {
+        return 0;
+    } else if (startUnit === endUnit || startUnit === undefined || endUnit === undefined) {
         return quantity;
     } else {
         const base = getAsBaseUnit(startUnit, quantity);
@@ -79,10 +86,11 @@ export function getAsBaseUnit(
     const startUnit = getUnitByName(unitName);
     if (startUnit) {
         const baseUnit = getBaseUnitOf(startUnit.name);
-        return { unit: baseUnit.name, quantity: quantity * startUnit.multiplierToBase };
-    } else {
-        return { unit: unitName, quantity: quantity };
+        if (baseUnit !== undefined) {
+            return { unit: baseUnit.name, quantity: quantity * startUnit.multiplierToBase };
+        }
     }
+    return { unit: unitName, quantity: quantity };
 }
 
 function getBaseAsOtherUnit(quantity: number, unitName: string): number {
@@ -94,23 +102,36 @@ function getBaseAsOtherUnit(quantity: number, unitName: string): number {
     }
 }
 
-export function getBaseUnitOf(unitName: string): Unit {
+export function getBaseUnitOf(unitName: string): Unit | undefined {
     const startUnit = getUnitByName(unitName);
-    return getBaseUnits().find(unit => unit.measure === startUnit.measure);
+    if (startUnit === undefined) {
+        return {
+            name: "undefined",
+            isBase: false,
+            measure: MeasureType.UNDEFINED,
+            multiplierToBase: 1,
+        };
+    }
+    return getBaseUnits().find((unit) => unit.measure === startUnit.measure);
 }
 
 function getUnitByName(unitName: string): Unit | undefined {
-    return UNITS.find(unit => unit.name === unitName);
+    return UNITS.find((unit) => unit.name === unitName);
 }
 
 function getBaseUnits(): Unit[] {
-    return UNITS.filter(unit => unit.isBase);
+    return UNITS.filter((unit) => unit.isBase);
 }
 
-export function getPossibleUnits(unitName: string) {
+export function getPossibleUnits(unitName?: string) {
+    if (unitName === undefined) {
+        return [];
+    }
     const currentUnit = getUnitByName(unitName);
     if (currentUnit) {
-        return UNITS.filter(unit => unit.measure === currentUnit.measure).map(unit => unit.name);
+        return UNITS.filter((unit) => unit.measure === currentUnit.measure).map(
+            (unit) => unit.name
+        );
     } else {
         return [];
     }

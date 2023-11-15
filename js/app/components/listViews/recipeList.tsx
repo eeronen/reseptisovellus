@@ -1,56 +1,31 @@
 import * as React from "react";
 import { Link } from "react-router-dom";
 import { LoadingSpinner } from "../../commonComponents/loadSpinner";
-import { ConnectedRecipeFiltering } from "../../components/filtering/recipeFiltering";
-import { selectors, StoreState } from "../../state";
-import { connect } from "react-redux";
+import { RecipeFiltering } from "../../components/filtering/recipeFiltering";
+import { selectors, useAppSelector } from "../../state";
 
-interface OwnProps {
+export const RecipeList: React.FC<{
     category: string;
-}
-
-interface StateProps {
-    recipes: string[];
-    isLoaded: boolean;
-}
-
-interface DispatchProps {}
-
-type RecipeListProps = OwnProps & StateProps & DispatchProps;
-
-function mapStateToProps(state: StoreState, ownProps: OwnProps): StateProps & OwnProps {
-    const recipes = selectors.getRecipesWithCategory(state, ownProps.category);
-    const isLoaded = selectors.isRecipesLoaded(state);
-    return {
-        recipes,
-        isLoaded,
-        ...ownProps,
-    };
-}
-
-export const RecipeList: React.FC<RecipeListProps> = props => {
-    if (props.category === "Kaikki") {
-        return <ConnectedRecipeFiltering />;
-    } else if (!props.isLoaded) {
+}> = ({ category }) => {
+    const recipes = useAppSelector((state) => selectors.getRecipesWithCategory(state, category));
+    const isLoaded = useAppSelector((state) => selectors.isRecipesLoaded(state));
+    if (category === "Kaikki") {
+        return <RecipeFiltering />;
+    } else if (!isLoaded) {
         return <LoadingSpinner />;
     } else {
         return (
             <div>
-                <div className="recipe-list__header">{props.category}</div>
+                <div className="recipe-list__header">{category}</div>
                 <ul className="recipe-list">
-                    <RecipeListItems recipes={props.recipes} />
+                    <RecipeListItems recipes={recipes} />
                 </ul>
             </div>
         );
     }
 };
 
-export const ConnectedRecipeList = connect(
-    mapStateToProps,
-    undefined
-)(RecipeList);
-
-export const RecipeListItems: React.FC<{ recipes: string[] }> = props => (
+export const RecipeListItems: React.FC<{ recipes: string[] }> = (props) => (
     <>
         {props.recipes.map((recipe, i) => (
             <li className="recipelist-item" key={i}>

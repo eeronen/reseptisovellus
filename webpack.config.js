@@ -7,7 +7,7 @@ module.exports = {
     devtool: "source-map",
     entry: path.join(__dirname, "js", "index.js"),
     output: {
-        filename: "[hash].bundle.js",
+        filename: "[contenthash].bundle.js",
         path: path.join(__dirname, "build"),
     },
     module: {
@@ -35,7 +35,7 @@ module.exports = {
                     {
                         loader: "file-loader",
                         options: {
-                            name: path.join("assets", "[hash].[ext]"),
+                            name: path.join("assets", "[contenthash].[ext]"),
                         },
                     },
                 ],
@@ -47,7 +47,7 @@ module.exports = {
         ],
     },
     plugins: [
-        new MiniCssExtractPlugin({ filename: "[hash].styles.css" }),
+        new MiniCssExtractPlugin({ filename: "[contenthash].styles.css" }),
         new CopyWebpackPlugin({
             patterns: [
                 path.join("js", "manifest.json"),

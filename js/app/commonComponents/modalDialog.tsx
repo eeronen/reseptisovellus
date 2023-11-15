@@ -78,17 +78,17 @@ const ModalDialog: React.FC<{
     );
 };
 
-export const Modal: React.FC<{
+export const Modal: React.FC<React.PropsWithChildren<{
     header?: string;
     primaryButton?: { action: () => void; text: string };
-}> = props => {
+}>> = props => {
     const modalRoot = document.getElementById("modal-root");
     const el = document.createElement("div");
-    modalRoot.appendChild(el);
+    modalRoot!.appendChild(el);
 
     React.useEffect(() => {
         return () => {
-            modalRoot.removeChild(el);
+            modalRoot!.removeChild(el);
         };
     }, []);
 

@@ -1,6 +1,17 @@
-import * as actions from "./actions";
-import * as actionTypes from "./actionTypes";
+import { Recipe } from "../../recipe";
+import { PayloadAction, createSlice } from "@reduxjs/toolkit";
 
-export { recipesReducer } from "./reducer";
-export const recipesActions = actions;
-export const recipesActionTypes = actionTypes;
+const initialState = null as Recipe[] | null;
+
+const recipesSlice = createSlice({
+    name: "recipes",
+    initialState,
+    reducers: {
+        setAllRecipes: (_, action: PayloadAction<Recipe[]>) => {
+            return action.payload;
+        },
+    },
+});
+
+export const recipesReducer = recipesSlice.reducer;
+export const recipesActions = recipesSlice.actions;

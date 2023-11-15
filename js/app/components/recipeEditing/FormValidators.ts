@@ -34,18 +34,28 @@ function makeValidationResult(isValid: boolean, errorMessage: string): Validatio
     };
 }
 
-export function noSpecialChars(name: string): ValidationResult {
-    return makeValidationResult(!/("|'|`|´|;)/.test(name), "Ei saa sisältää erikoismerkkejä");
+export function noSpecialChars(name: string | number): ValidationResult {
+    return makeValidationResult(
+        !/("|'|`|´|;)/.test(name.toString()),
+        "Ei saa sisältää erikoismerkkejä"
+    );
 }
 
-export function notEmpty(name: string): ValidationResult {
-    return makeValidationResult(String(name).length > 0, "Kenttää ei voi jättää tyhjäksi");
+export function notEmpty(name: string | number): ValidationResult {
+    return makeValidationResult(
+        String(name.toString()).length > 0,
+        "Kenttää ei voi jättää tyhjäksi"
+    );
 }
 
-export function isNumeric(input: string): ValidationResult {
-    return makeValidationResult(/^-?[\d\,\.]*$/.test(input), "Arvon tulee olla numero");
+export function isNumeric(input: string | number): ValidationResult {
+    return makeValidationResult(/^-?[\d\,\.]*$/.test(input.toString()), "Arvon tulee olla numero");
 }
 
-export function isPositive(input: number): ValidationResult {
-    return makeValidationResult(input >= 0, "Arvo ei voi olla alle 0");
+export function isPositive(input: number | string): ValidationResult {
+    const inputAsNumber = Number(input);
+    if (isNaN(Number(inputAsNumber))) {
+        return makeValidationResult(false, "Arvon pitää olla numero");
+    }
+    return makeValidationResult(inputAsNumber >= 0, "Arvo ei voi olla alle 0");
 }

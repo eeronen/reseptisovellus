@@ -2,7 +2,7 @@ import { SUBSTITUTES, IGNORED_WORDS } from "./filteringConstants";
 import { Recipe } from "../../../recipe";
 
 export const reduceIngredients = (allIngredients: string[]): string[] => {
-    const strippedIngredients = allIngredients.map(ingredient =>
+    const strippedIngredients = allIngredients.map((ingredient) =>
         stripIngredientName(findSubstitute(ingredient))
     );
     return removeDuplicateValues(strippedIngredients);
@@ -39,13 +39,13 @@ export const stripIngredientName = (word: string): string => {
 };
 
 export const filterRecipes = (filters: string[], recipes: Recipe[]): string[] => {
-    const availableRecipes = recipes.filter(recipe => {
+    const availableRecipes = recipes.filter((recipe) => {
         const ingredients = recipe.ingredients
-            .map(ingredient => ingredient.name)
-            .filter(ingredientName => !!ingredientName)
-            .map(ingredientName => findSubstitute(stripIngredientName(ingredientName)));
+            .map((ingredient) => ingredient.name)
+            .filter((ingredientName) => !!ingredientName)
+            .map((ingredientName) => findSubstitute(stripIngredientName(ingredientName as string)));
 
-        return filters.every(filter => ingredients.indexOf(filter) !== -1);
+        return filters.every((filter) => ingredients.indexOf(filter) !== -1);
     });
-    return availableRecipes.map(recipe => recipe.name);
+    return availableRecipes.map((recipe) => recipe.name);
 };

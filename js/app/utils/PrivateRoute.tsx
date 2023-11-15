@@ -1,19 +1,20 @@
 import * as React from "react";
 import { login, checkAuthentication } from "../services/authService";
-import { store, actions, StoreState, selectors } from "../state";
-import { connect } from "react-redux";
+import { selectors, useAppDispatch, useAppSelector } from "../state";
+import { appActions } from "../state/appState";
 
-interface OwnProps {
-    element: React.ReactElement;
-}
+export const PrivateRoute: React.FC<{ element: React.ReactElement }> = ({ element }) => {
+    const dispatch = useAppDispatch();
 
-interface StateProps {
-    isLoggedIn: boolean;
-}
+    const updateLoginStatus = React.useCallback(async () => {
+        try {
+            const isValid = await checkAuthentication();
+            dispatch(appActions.setLoggedIn(isValid));
+        } catch (error) {
+            dispatch(appActions.setLoggedIn(false));
+        }
+    }, [dispatch]);
 
-type Props = OwnProps & StateProps;
-
-export const PrivateRoute: React.FC<Props> = (props) => {
     const [isLoaded, setIsLoaded] = React.useState(false);
     React.useEffect(() => {
         updateLoginStatus().finally(() => {
@@ -21,9 +22,11 @@ export const PrivateRoute: React.FC<Props> = (props) => {
         });
     }, []);
 
+    const isLoggedIn = useAppSelector((state) => selectors.isLoggedIn(state));
+
     if (isLoaded) {
-        if (props.isLoggedIn) {
-            return props.element;
+        if (isLoggedIn) {
+            return element;
         } else {
             return <LoginPage />;
         }
@@ -32,62 +35,52 @@ export const PrivateRoute: React.FC<Props> = (props) => {
     }
 };
 
-const updateLoginStatus = async () => {
-    try {
-        const isValid = await checkAuthentication();
-        store.dispatch(actions.setLoggedIn(isValid));
-    } catch (error) {
-        store.dispatch(actions.setLoggedIn(false));
-    }
-};
-
-const LoginPage: React.FC<{}> = (props) => {
+const LoginPage: React.FC<{}> = () => {
+    const dispatch = useAppDispatch();
     const [isFirstTry, setIsFirstTry] = React.useState(true);
+    const [password, setPassword] = React.useState("");
+
+    const handleLogin = React.useCallback(async () => {
+        try {
+            await login(password);
+            dispatch(appActions.setLoggedIn(true));
+        } catch (error) {
+            dispatch(appActions.setLoggedIn(false));
+            setIsFirstTry(false);
+        }
+    }, [dispatch, password]);
+
+    const onInputKeyDown = React.useCallback(
+        (event: React.KeyboardEvent<HTMLInputElement>) => {
+            if (event.key === "Enter") {
+                handleLogin();
+            }
+        },
+        [handleLogin]
+    );
+
+    const onInputChange = React.useCallback((event: React.ChangeEvent<HTMLInputElement>) => {
+        setPassword(event.target.value);
+    }, []);
 
     return (
         <div className="content">
             <div className="login-header">Anna salasana reseptien muokkaukseen</div>
             <div className="login-page__content">
                 <input
-                    id="password-input"
                     type="password"
                     className={isFirstTry ? "password-input" : "password-input incorrect-password"}
-                    onKeyPress={(event) => {
-                        if (event.key === "Enter") {
-                            handleLogin(() => setIsFirstTry(false));
-                        }
-                    }}
+                    onKeyDown={onInputKeyDown}
+                    value={password}
+                    onChange={onInputChange}
                 />
                 {isFirstTry ? null : (
                     <div className="login-incorrect-password-text">Virheellinen salasana</div>
                 )}
-                <button
-                    className="submitbutton login"
-                    onClick={() => handleLogin(() => setIsFirstTry(false))}
-                >
+                <button className="submitbutton login" onClick={handleLogin}>
                     Kirjaudu
                 </button>
             </div>
         </div>
     );
 };
-
-const handleLogin = async (onFail: () => void) => {
-    const password = (document.getElementById("password-input") as HTMLInputElement).value;
-    try {
-        await login(password);
-        store.dispatch(actions.setLoggedIn(true));
-    } catch (error) {
-        store.dispatch(actions.setLoggedIn(false));
-        onFail();
-    }
-};
-
-const mapStateToProps = (state: StoreState, ownProps: OwnProps): StateProps => {
-    const isLoggedIn = selectors.isLoggedIn(state);
-    return {
-        isLoggedIn,
-    };
-};
-
-export const ConnectedPrivateRoute = connect(mapStateToProps, undefined)(PrivateRoute);

@@ -2,13 +2,13 @@ import { combineReducers } from "redux";
 import { editStateReducer } from "./editState";
 import { viewStateReducer } from "./viewState";
 import { recipesReducer } from "./recipes";
-import { appStateReducer } from "./appState/reducer";
+import { appReducer } from "./appState";
 
-export const applicationState = combineReducers({
+export const applicationReducer = combineReducers({
     editState: editStateReducer,
     viewState: viewStateReducer,
     recipes: recipesReducer,
-    appState: appStateReducer,
+    appState: appReducer,
 });
 
-export type StoreState = ReturnType<typeof applicationState>;
+export type StoreState = ReturnType<typeof applicationReducer>;

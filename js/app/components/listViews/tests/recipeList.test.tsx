@@ -5,7 +5,7 @@ import { expect } from "chai";
 import { LoadingSpinner } from "../../../commonComponents/loadSpinner";
 import { Link } from "react-router-dom";
 import { RecipeList, RecipeListItems } from "../recipeList";
-import { ConnectedRecipeFiltering } from "../../filtering/recipeFiltering";
+import { RecipeFiltering } from "../../filtering/recipeFiltering";
 
 describe("recipeList", () => {
     it("Should render correctly", () => {
@@ -20,7 +20,7 @@ describe("recipeList", () => {
         const wrapper = shallow(
             <RecipeList category="Kaikki" recipes={["foo", "bar"]} isLoaded={true} />
         );
-        expect(wrapper.find(ConnectedRecipeFiltering)).to.have.lengthOf(1);
+        expect(wrapper.find(RecipeFiltering)).to.have.lengthOf(1);
     });
 
     it("Should have links", () => {

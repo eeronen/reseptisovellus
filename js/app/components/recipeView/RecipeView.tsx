@@ -1,5 +1,5 @@
 import * as React from "react";
-import { Recipe } from "../../recipe";
+import { NEW_RECIPE } from "../../recipe";
 import { PortionControl } from "./portions";
 
 import { selectors, useAppDispatch, useAppSelector } from "../../state";
@@ -28,7 +28,7 @@ export const RecipeView: React.FC<{ recipeName: string }> = ({ recipeName }) => 
     }, [dispatch]);
 
     const recipe = useAppSelector(
-        (state) => selectors.getRecipeByName(state, recipeName) || new Recipe()
+        (state) => selectors.getRecipeByName(state, recipeName) || NEW_RECIPE
     );
     const portionMultiplier = useAppSelector((state) => selectors.getPortionsMultiplier(state));
     const recipesLoaded = useAppSelector((state) => selectors.isRecipesLoaded(state));

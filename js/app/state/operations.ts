@@ -1,5 +1,5 @@
 import { AppDispatch, GetState, selectors } from ".";
-import { Recipe } from "../recipe";
+import { NEW_RECIPE } from "../recipe";
 import { editRecipeActions } from "./editState/currentRecipe";
 import { getRecipeByName } from "./selectors";
 import { viewStateAction } from "./viewState";
@@ -22,7 +22,7 @@ export const setPortionsMultiplierWithPortionsNumber =
 export const resetEditableRecipe =
     (recipeName: string) => (dispatch: AppDispatch, getState: GetState) => {
         if (recipeName === "uusi") {
-            dispatch(editRecipeActions.initializeEditableRecipe(new Recipe()));
+            dispatch(editRecipeActions.initializeEditableRecipe(NEW_RECIPE));
         } else {
             dispatch(
                 editRecipeActions.initializeEditableRecipe(

@@ -3,7 +3,7 @@
  * Created under Creative Commons licence
  */
 
-export class Recipe {
+export interface Recipe {
     name: string;
     category: string;
     portions: number;
@@ -12,42 +12,42 @@ export class Recipe {
     instructions: string[];
     description: string;
     picture: string | null;
-
-    constructor() {
-        this.name = "";
-        this.category = "Muut";
-        this.portions = 0;
-        this.cookingTime = 0;
-        this.ingredients = [];
-        this.instructions = [];
-        this.description = "";
-        this.picture = null;
-    }
 }
 
-export class Ingredient {
+export const NEW_RECIPE: Recipe = {
+    name: "",
+    category: "Muut",
+    portions: 0,
+    cookingTime: 0,
+    ingredients: [],
+    instructions: [],
+    description: "",
+    picture: null,
+};
+
+export interface Ingredient {
     name?: string;
     quantity?: number;
     unit?: string;
     subtitle?: string;
     prefix?: string;
     postfix?: string;
-
-    constructor(isIngredient: Boolean) {
-        if (!isIngredient) {
-            this.subtitle = "";
-        } else {
-            this.name = "";
-            this.quantity = 0;
-            this.unit = "";
-        }
-    }
 }
 
+export const NEW_SUBTITLE: Ingredient = {
+    subtitle: "",
+};
+
+export const NEW_INGREDIENT: Ingredient = {
+    name: "",
+    quantity: 0,
+    unit: "",
+};
+
 export function newSubtitle() {
-    return new Ingredient(false);
+    return { ...NEW_SUBTITLE };
 }
 
 export function newIngredient() {
-    return new Ingredient(true);
+    return { ...NEW_INGREDIENT };
 }

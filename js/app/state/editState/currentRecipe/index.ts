@@ -1,14 +1,30 @@
 import { PayloadAction, createSlice } from "@reduxjs/toolkit";
 import { Recipe, newIngredient, newSubtitle } from "../../../recipe";
 
-const initialState: Recipe = new Recipe();
+const initialState: Recipe = {
+    name: "",
+    category: "",
+    cookingTime: 0,
+    description: "",
+    ingredients: [],
+    instructions: [],
+    picture: null,
+    portions: 0,
+};
 
 const editRecipeSlice = createSlice({
     initialState,
     name: "editRecipe",
     reducers: {
-        initializeEditableRecipe: (_, action: PayloadAction<Recipe>) => {
-            return action.payload;
+        initializeEditableRecipe: (state, action: PayloadAction<Recipe>) => {
+            state.name = action.payload.name;
+            state.category = action.payload.category;
+            state.cookingTime = action.payload.cookingTime;
+            state.description = action.payload.description;
+            state.ingredients = action.payload.ingredients;
+            state.instructions = action.payload.instructions;
+            state.picture = action.payload.picture;
+            state.portions = action.payload.portions;
         },
         setRecipeName: (state, action: PayloadAction<string>) => {
             state.name = action.payload;

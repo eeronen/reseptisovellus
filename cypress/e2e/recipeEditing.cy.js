@@ -1,8 +1,8 @@
-import { BASE_URL } from "../support";
+import { BASE_URL } from "../support/e2e";
 
 const ingredientItemClass = ".ingredient-block";
-const inputContainer = title => cy.get(".recipeform-block").contains(title);
-const inputField = title => inputContainer(title).find(".recipeform__input");
+const inputContainer = (title) => cy.get(".recipeform-block").contains(title);
+const inputField = (title) => inputContainer(title).find(".recipeform__input");
 
 const cookingTimeContainer = () => inputContainer("Valmistusaika");
 const cookingTimeField = () => inputField("Valmistusaika");
@@ -13,41 +13,28 @@ const portionsField = () => inputField("Annokset");
 const addIngredientButton = () => cy.contains("Lisää aines");
 const addSubtitleButton = () => cy.contains("Lisää alaotsikko");
 
-const shouldHaveXIngredients = x => cy.get(ingredientItemClass).should("have.lengthOf", x);
-const ingredientBlock = n => cy.get(ingredientItemClass).eq(n);
-const ingredientNameInput = n =>
-    ingredientBlock(n)
-        .find("input")
-        .eq(2);
-const ingredientQuantityInput = n =>
-    ingredientBlock(n)
-        .find("input")
-        .eq(0);
-const ingredientUnitInput = n =>
-    ingredientBlock(n)
-        .find("input")
-        .eq(1);
-const removeNthIngredient = n =>
-    ingredientBlock(n)
-        .find(".icon-remove")
-        .click();
-const subtitleInput = n =>
-    ingredientBlock(n)
-        .find("input")
-        .eq(0);
+const shouldHaveXIngredients = (x) => cy.get(ingredientItemClass).should("have.lengthOf", x);
+const ingredientBlock = (n) => cy.get(ingredientItemClass).eq(n);
+const ingredientNameInput = (n) => ingredientBlock(n).find("input").eq(2);
+const ingredientQuantityInput = (n) => ingredientBlock(n).find("input").eq(0);
+const ingredientUnitInput = (n) => ingredientBlock(n).find("input").eq(1);
+const removeNthIngredient = (n) => ingredientBlock(n).find(".icon-remove").click();
+const subtitleInput = (n) => ingredientBlock(n).find("input").eq(0);
 
 const getInstructionBlock = () => cy.get(".instruction-block");
-const shoudContainNInstructions = n => getInstructionBlock().should("have.lengthOf", n);
-const getNthInstruction = n => getInstructionBlock().eq(n);
-const getInstructionInput = n => getNthInstruction(n).find("input");
+const shoudContainNInstructions = (n) => getInstructionBlock().should("have.lengthOf", n);
+const getNthInstruction = (n) => getInstructionBlock().eq(n);
+const getInstructionInput = (n) => getNthInstruction(n).find("input");
 const addInstruction = () => cy.contains("Lisää työvaihe").click();
 
 const RECIPENAME = "testRecipe";
 
 describe("Recipe editing", () => {
+    beforeEach(() => {
+        cy.visit(`${BASE_URL}#/reseptin-muokkaus/uusi`);
+    });
     describe("Basic info", () => {
         it("Should display errors for empty name", () => {
-            cy.visit(`${BASE_URL}#/reseptin-muokkaus/uusi`);
             inputContainer("Reseptin nimi:").contains("Kenttää ei voi jättää tyhjäksi");
             inputField("Reseptin nimi:").type(RECIPENAME);
             inputContainer("Reseptin nimi:")
@@ -66,12 +53,8 @@ describe("Recipe editing", () => {
             cookingTimeField().type("-1");
             cookingTimeContainer().contains("Arvo ei voi olla alle 0");
 
-            cookingTimeField()
-                .clear()
-                .type("1");
-            cookingTimeContainer()
-                .contains("ei voi")
-                .should("not.exist");
+            cookingTimeField().clear().type("1");
+            cookingTimeContainer().contains("ei voi").should("not.exist");
         });
 
         it("Should not allow incorrect portions", () => {
@@ -81,12 +64,8 @@ describe("Recipe editing", () => {
             portionsField().type("-1");
             portionsContainer().contains("Arvo ei voi olla alle 0");
 
-            portionsField()
-                .clear()
-                .type("1");
-            portionsContainer()
-                .contains("ei voi")
-                .should("not.exist");
+            portionsField().clear().type("1");
+            portionsContainer().contains("ei voi").should("not.exist");
         });
     });
 
@@ -100,6 +79,7 @@ describe("Recipe editing", () => {
 
         it("Should add ingredient", () => {
             addIngredientButton().click();
+            addIngredientButton().click();
             shouldHaveXIngredients(2);
             ingredientBlock(1);
             ingredientQuantityInput(1).type("1");
@@ -109,21 +89,24 @@ describe("Recipe editing", () => {
 
         it("Should reorder ingredients", () => {
             addIngredientButton().click();
-            shouldHaveXIngredients(3);
-            ingredientNameInput(2).should("have.value", "");
-            ingredientNameInput(2).click();
-            ingredientBlock(2)
-                .find(".moveup")
-                .click();
-            ingredientNameInput(2).should("have.value", "ingredient1");
+            addIngredientButton().click();
+            ingredientNameInput(0).type("ingredient0");
+            ingredientNameInput(1).type("ingredient1");
 
-            ingredientBlock(1)
-                .find(".movedown")
-                .click();
+            shouldHaveXIngredients(2);
+            ingredientNameInput(1).click();
+            ingredientBlock(1).find(".moveup").click();
+            ingredientNameInput(1).should("have.value", "ingredient0");
+
+            ingredientBlock(0).find(".movedown").click();
             ingredientNameInput(1).should("have.value", "ingredient1");
         });
 
         it("Should remove ingredients", () => {
+            addIngredientButton().click();
+            addIngredientButton().click();
+            addIngredientButton().click();
+
             shouldHaveXIngredients(3);
             ingredientNameInput(1).click();
             removeNthIngredient(1);
@@ -148,42 +131,42 @@ describe("Recipe editing", () => {
         });
 
         it("Should move instructions", () => {
-            getNthInstruction(1)
-                .click()
-                .find(".moveup")
-                .click();
+            addInstruction();
+            addInstruction();
+            getInstructionInput(0).type("instruction1");
+            getInstructionInput(1).type("instruction2");
+
+            getNthInstruction(1).click().find(".moveup").click();
             getInstructionInput(0).should("have.value", "instruction2");
             getInstructionInput(1).should("have.value", "instruction1");
 
-            getNthInstruction(0)
-                .click()
-                .find(".movedown")
-                .click();
+            getNthInstruction(0).click().find(".movedown").click();
             getInstructionInput(1).should("have.value", "instruction2");
             getInstructionInput(0).should("have.value", "instruction1");
         });
 
         it("Should remove instructions", () => {
+            addInstruction();
+            addInstruction();
+
             shoudContainNInstructions(2);
-            getNthInstruction(1)
-                .click()
-                .find(".icon-remove")
-                .click();
+            getNthInstruction(1).click().find(".icon-remove").click();
             shoudContainNInstructions(1);
-            getNthInstruction(0)
-                .click()
-                .find(".icon-remove")
-                .click();
+            getNthInstruction(0).click().find(".icon-remove").click();
             getInstructionBlock().should("not.exist");
         });
     });
 
     describe("Add recipe", () => {
         before(() => {
+            cy.visit(`${BASE_URL}#/reseptin-muokkaus/uusi`);
+
+            inputField("Reseptin nimi:").type(RECIPENAME);
+            inputField("Valmistusaika tunteina:").type(1);
+            inputField("Annokset:").type(1);
+
             addIngredientButton().click();
-            ingredientQuantityInput(0)
-                .clear()
-                .type("1");
+            ingredientQuantityInput(0).clear().type("1");
             ingredientUnitInput(0).type("ml");
             ingredientNameInput(0).type("ingredient1");
 
@@ -196,7 +179,7 @@ describe("Recipe editing", () => {
         });
 
         it("Should add new recipe", () => {
-            cy.route("POST", "/api/post_recipe.php", "OK");
+            cy.intercept("POST", "/api/post_recipe.php", "OK");
 
             cy.get(".submitbutton.submit").click();
             cy.contains("Resepti lisätty");
@@ -205,40 +188,32 @@ describe("Recipe editing", () => {
     });
 
     describe("Edit Recipe", () => {
+        beforeEach(() => {
+            cy.visit(`${BASE_URL}#/hallitse`);
+        });
         it("Should display error for wrong password", () => {
-            cy.route({
-                method: "POST",
-                url: "/api/check_token.php",
-                status: 401,
+            cy.intercept("POST", "/api/check_token.php", {
+                statusCode: 401,
                 response: "",
             });
-            cy.route({
-                method: "POST",
-                url: "/api/login.php",
-                status: 401,
+            cy.intercept("POST", "/api/login.php", {
+                statusCode: 401,
                 response: "",
             });
             cy.visit(`${BASE_URL}#/hallitse`);
             cy.contains("Anna salasana reseptien muokkaukseen");
-            cy.get("input").type("wrongpassword");
+            cy.get("input.password-input").type("wrongpassword");
             cy.contains("Kirjaudu").click();
             cy.contains("Virheellinen salasana");
         });
 
         it("Should open recipe for editing", () => {
-            cy.route({
-                method: "POST",
-                url: "/api/login.php",
-                status: 200,
+            cy.intercept("POST", "/api/login.php", {
+                statusCode: 200,
                 response: "ok",
             });
-            cy.route({
-                method: "POST",
-                url: "/api/check_token.php*",
-                status: 200,
-                response: "valid",
-            });
-            cy.get("input").type("testpassword");
+            cy.intercept("POST", "/api/check_token.php*", { statusCode: 200, response: "valid" });
+            cy.get("input.password-input").type("testpassword");
             cy.contains("Kirjaudu").click();
             cy.contains("recipe1").click();
 
@@ -250,6 +225,14 @@ describe("Recipe editing", () => {
         });
 
         it("Should cancel edits", () => {
+            cy.intercept("POST", "/api/login.php", {
+                statusCode: 200,
+                response: "ok",
+            });
+            cy.intercept("POST", "/api/check_token.php*", { statusCode: 200, response: "valid" });
+            cy.get("input.password-input").type("testpassword");
+            cy.contains("Kirjaudu").click();
+            cy.contains("recipe1").click();
             addIngredientButton().click();
             addSubtitleButton().click();
             addInstruction();
@@ -263,16 +246,20 @@ describe("Recipe editing", () => {
         });
 
         it("Should delete recipe", () => {
-            cy.route({
-                method: "DELETE",
-                url: "/api/delete_recipe.php*",
-                status: 200,
+            cy.intercept("POST", "/api/login.php", {
+                statusCode: 200,
                 response: "ok",
             });
+            cy.intercept("POST", "/api/check_token.php*", { statusCode: 200, response: "valid" });
+
+            cy.intercept("DELETE", "/api/delete_recipe.php*", { statusCode: 200, response: "ok" });
+            cy.get("input.password-input").type("testpassword");
+            cy.contains("Kirjaudu").click();
+            cy.contains("recipe1").click();
             cy.contains("Poista Resepti").click();
             cy.contains("Resepti poistettu onnistuneesti.");
             cy.contains("Ok").click();
-            cy.contains("Reseptivihko");
+            cy.contains("Omat suosikit");
         });
     });
 });

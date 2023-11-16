@@ -1,38 +1,31 @@
-import { BASE_URL } from "../support";
+import { BASE_URL } from "../support/e2e";
 
 const searchIcon = () => cy.get(".search__icon");
 const searchInput = () => cy.get(".search__input");
-const menuIcon = () => cy.get(".navigation-bar__menu-icon");
-const navigationLink = () => cy.get(".navigation-bar__link");
 
 describe("Menu", () => {
-    it("Should display all items", () => {
+    beforeEach(() => {
         cy.visit(BASE_URL);
-        menuIcon().should("exist");
-        searchIcon().should("exist");
     });
-
-    it("Should expand and collapse", () => {
-        navigationLink().should("not.be.visible");
-        menuIcon().click();
+    it("Should display all items", () => {
+        searchIcon().should("exist");
         cy.contains("Etusivu");
         cy.contains("Reseptit");
         cy.contains("Uusi resepti");
         cy.contains("Hallitse reseptejä");
-
-        menuIcon().click();
-        navigationLink().should("not.be.visible");
     });
 
     it("Search should be expandable", () => {
+        cy.visit(BASE_URL);
         searchIcon().click();
         searchInput().should("exist");
-        cy.contains("Omat suosikit").click();
+        cy.contains("Sulje").click();
         searchIcon().should("exist");
-        searchInput().should("not.exist");
+        searchInput().should("not.be.visible");
     });
 
     it("Should do search and display matching links", () => {
+        cy.visit(BASE_URL);
         searchIcon().click();
         searchInput().type("1");
         cy.contains("recipe1").click();
@@ -40,8 +33,8 @@ describe("Menu", () => {
     });
 
     it("Should navigate with menu", () => {
-        menuIcon().click();
-        cy.contains("Etusivu").click();
-        cy.contains("Reseptivihko");
+        cy.visit(BASE_URL);
+        cy.contains("Reseptit").click();
+        cy.contains("Kategoriat");
     });
 });

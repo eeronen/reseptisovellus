@@ -28,8 +28,5 @@
  * Set up fake server
  */
 beforeEach(() => {
-    cy.server({
-        force404: true,
-    });
-    cy.route("/api/get_recipes.php", "fixture:recipes.json");
+    cy.intercept("/api/get_recipes.php", { fixture: "recipes.json" });
 });

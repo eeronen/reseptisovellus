@@ -1,4 +1,4 @@
-import { BASE_URL } from "../support";
+import { BASE_URL } from "../support/e2e";
 
 const portionNumber = () => cy.get(".portion-control__portion-number");
 const quantityInput = () => cy.get(".ingredient-list__ingredient-quantity--input");
@@ -6,8 +6,10 @@ const favoriteButton = () => cy.get(".recipe-favorite-control");
 const frontpageFavorites = () => cy.get(".landing-page-favorites__container");
 
 describe("Recipe view", () => {
-    it("Should display all items", () => {
+    beforeEach(() => {
         cy.visit(`${BASE_URL}#/resepti/recipe1`);
+    });
+    it("Should display all items", () => {
         cy.contains("recipe1");
         cy.contains("Annokset");
         cy.contains("ingredient");

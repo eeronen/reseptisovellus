@@ -109,6 +109,7 @@ ul {
     &__container {
         display: flex;
         align-items: center;
+        user-select: none;
     }
 
     &__portions-label {

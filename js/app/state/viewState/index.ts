@@ -38,9 +38,7 @@ const viewStateSlice = createSlice({
         },
         setUnit: (state, action: PayloadAction<{ index: number; unit: string }>) => {
             const { index, unit } = action.payload;
-            if (index < state.selectedUnits.length) {
-                state.selectedUnits[index] = unit;
-            }
+            state.selectedUnits[index] = unit;
         },
         resetUnits: (state) => {
             for (let i = 0; i < state.selectedUnits.length; i++) {

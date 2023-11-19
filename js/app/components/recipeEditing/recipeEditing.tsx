@@ -28,6 +28,14 @@ export const RecipeEditing: React.FC<{ recipeName: string }> = ({ recipeName }) 
         resetEditableRecipe(recipeName);
     }, [isRecipesLoaded, recipeName]);
 
+    const submitRecipe = React.useCallback(() => {
+        onSubmit(recipeName);
+    }, [recipeName]);
+
+    const resetRecipe = React.useCallback(() => resetEditableRecipe(recipeName), [recipeName]);
+
+    const deleteRecipe = React.useCallback(() => onDeleteRecipe(recipeName), [recipeName]);
+
     if (isRecipesLoaded) {
         return (
             <div>
@@ -39,25 +47,14 @@ export const RecipeEditing: React.FC<{ recipeName: string }> = ({ recipeName }) 
                     <IngredientListForm />
                     <InstructionListForm />
                 </div>
-                <button
-                    className="submitbutton submit"
-                    onClick={() => {
-                        onSubmit(recipeName);
-                    }}
-                >
+                <button className="submitbutton submit" onClick={submitRecipe}>
                     {recipeName === "uusi" ? "Lisää" : "Tallenna"}
                 </button>
-                <button
-                    className="submitbutton reset"
-                    onClick={() => resetEditableRecipe(recipeName)}
-                >
+                <button className="submitbutton reset" onClick={resetRecipe}>
                     Peru muutokset
                 </button>
                 {recipeName !== "uusi" && (
-                    <button
-                        className="submitbutton delete"
-                        onClick={() => onDeleteRecipe(recipeName)}
-                    >
+                    <button className="submitbutton delete" onClick={deleteRecipe}>
                         Poista Resepti
                     </button>
                 )}
@@ -72,21 +69,25 @@ export const MoveButtons: React.FC<{
     index: number;
     moveUpFunction: (index: number) => void;
     moveDownFunction: (index: number) => void;
-}> = (props) => (
-    <div className="movebuttons-container">
-        <div className="icon movebutton moveup" onClick={() => props.moveUpFunction(props.index)}>
-            <ArrowIcon />
+}> = ({ index, moveDownFunction, moveUpFunction }) => {
+    const onMoveUpClick = React.useCallback(() => moveUpFunction(index), [moveUpFunction, index]);
+    const onMoveDownClick = React.useCallback(
+        () => moveDownFunction(index),
+        [moveDownFunction, index]
+    );
+    return (
+        <div className="movebuttons-container">
+            <div className="icon movebutton moveup" onClick={onMoveUpClick}>
+                <ArrowIcon />
+            </div>
+            <div className="icon movebutton movedown" onClick={onMoveDownClick}>
+                <ArrowIcon />
+            </div>
         </div>
-        <div
-            className="icon movebutton movedown"
-            onClick={() => props.moveDownFunction(props.index)}
-        >
-            <ArrowIcon />
-        </div>
-    </div>
-);
+    );
+};
 
-export const RemoveButton: React.FC<{ removeFunction: any }> = (props) => (
+export const RemoveButton: React.FC<{ removeFunction: () => void }> = (props) => (
     <div className="icon-container icon-remove" onClick={props.removeFunction}>
         X
     </div>

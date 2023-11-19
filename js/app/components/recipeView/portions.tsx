@@ -1,17 +1,40 @@
 import * as React from "react";
 import { RoundToOneDecimal } from "../../utils/maths";
+import { selectors, useAppDispatch, useAppSelector } from "../../state";
+import { NEW_RECIPE } from "../../recipe";
+import { setPortionsMultiplierWithPortionsNumber } from "../../state/operations";
 
-export const PortionControl: React.FC<{ portions: number; updatePortions: Function }> = props => {
-    const handlePlusClick = () => {
-        Number.isInteger(props.portions)
-            ? props.updatePortions(props.portions + 1)
-            : props.updatePortions(Math.ceil(props.portions));
-    };
-    const handleMinusClick = () => {
-        Number.isInteger(props.portions)
-            ? props.updatePortions(props.portions - 1)
-            : props.updatePortions(Math.floor(props.portions));
-    };
+export const PortionControl: React.FC<{ recipeName: string }> = ({ recipeName }) => {
+    const dispatch = useAppDispatch();
+
+    const portions = useAppSelector((state) => {
+        const originalPortions = (selectors.getRecipeByName(state, recipeName) || NEW_RECIPE)
+            .portions;
+        const portionMultiplier = selectors.getPortionsMultiplier(state);
+        return originalPortions * portionMultiplier;
+    });
+
+    const handlePlusClick = React.useCallback(() => {
+        let newPortions = portions;
+        if (Number.isInteger(portions)) {
+            newPortions++;
+        } else {
+            newPortions = Math.ceil(newPortions);
+        }
+
+        dispatch(setPortionsMultiplierWithPortionsNumber(recipeName, newPortions));
+    }, [dispatch, portions]);
+
+    const handleMinusClick = React.useCallback(() => {
+        let newPortions = portions;
+        if (Number.isInteger(portions)) {
+            newPortions--;
+        } else {
+            newPortions = Math.floor(newPortions);
+        }
+
+        dispatch(setPortionsMultiplierWithPortionsNumber(recipeName, newPortions));
+    }, [dispatch, portions]);
 
     return (
         <div className="portion-control__container">
@@ -20,7 +43,7 @@ export const PortionControl: React.FC<{ portions: number; updatePortions: Functi
                 -
             </div>
             <div className="portion-control__change-portions portion-control__portion-number">
-                {RoundToOneDecimal(props.portions)}
+                {RoundToOneDecimal(portions)}
             </div>
             <div onClick={handlePlusClick} className="portion-control__change-portions plus">
                 +

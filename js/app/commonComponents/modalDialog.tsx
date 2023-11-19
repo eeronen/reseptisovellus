@@ -1,26 +1,26 @@
 import * as React from "react";
 import * as ReactDOM from "react-dom";
+import { createRoot } from "react-dom/client";
 
 interface IGenericDialog {
     header?: string;
     message?: string;
 }
 
+export const modalRoot = createRoot(document.getElementById("modal-root") as HTMLElement);
+
 export const showErrorDialog = (error: IGenericDialog) => {
     const errorHeader = error.header || "Otsikko";
     const errorMessage = error.message || "Tuntematon virhe";
 
-    ReactDOM.render(
-        <ErrorDialog header={errorHeader} message={errorMessage} />,
-        document.getElementById("modal-root")
-    );
+    modalRoot.render(<ErrorDialog header={errorHeader} message={errorMessage} />);
 };
 
 export const hideDialog = () => {
-    ReactDOM.render(null, document.getElementById("modal-root"));
+    modalRoot.render(null);
 };
 
-const ErrorDialog: React.FC<{ header: string; message: string }> = props => {
+const ErrorDialog: React.FC<{ header: string; message: string }> = (props) => {
     return (
         <div className="modal-dialog__background">
             <div className="error-dialog">
@@ -46,9 +46,8 @@ export const showModalDialog = (props: IModalDialog) => {
     const messageText = props.message || "";
     const primaryAction = props.primaryAction || (() => {});
 
-    ReactDOM.render(
-        <ModalDialog header={headerText} message={messageText} primaryAction={primaryAction} />,
-        document.getElementById("modal-root")
+    modalRoot.render(
+        <ModalDialog header={headerText} message={messageText} primaryAction={primaryAction} />
     );
 };
 
@@ -56,7 +55,7 @@ const ModalDialog: React.FC<{
     header: string;
     message: string;
     primaryAction: () => void;
-}> = props => {
+}> = (props) => {
     const onPrimaryClick = () => {
         props.primaryAction();
         hideDialog();
@@ -78,10 +77,12 @@ const ModalDialog: React.FC<{
     );
 };
 
-export const Modal: React.FC<React.PropsWithChildren<{
-    header?: string;
-    primaryButton?: { action: () => void; text: string };
-}>> = props => {
+export const Modal: React.FC<
+    React.PropsWithChildren<{
+        header?: string;
+        primaryButton?: { action: () => void; text: string };
+    }>
+> = (props) => {
     const modalRoot = document.getElementById("modal-root");
     const el = document.createElement("div");
     modalRoot!.appendChild(el);

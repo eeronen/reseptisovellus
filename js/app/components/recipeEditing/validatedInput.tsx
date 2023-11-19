@@ -6,9 +6,7 @@ interface ValidatedInputProps {
     name?: string;
     type?: string;
     value?: string | number;
-    onChange: (
-        event: React.ChangeEvent<HTMLInputElement> | React.KeyboardEvent<HTMLInputElement>
-    ) => void;
+    onChange: (event: React.ChangeEvent<HTMLInputElement>) => void;
     validators: ((input: string | number) => ValidationResult)[];
     onKeyDown?: (event: React.KeyboardEvent<HTMLInputElement>) => void;
     placeholder?: string;

@@ -1,13 +1,10 @@
 import * as React from "react";
-import * as ReactDOM from "react-dom";
 import { IngredientList } from "./ingredients";
 import { InstructionList } from "./instructions";
+import { modalRoot } from "../../commonComponents/modalDialog";
 
 export const showEmbeddedRecipe = (recipeName: string) => {
-    ReactDOM.render(
-        <EmbeddedRecipe recipeName={recipeName} />,
-        document.getElementById("modal-root")
-    );
+    modalRoot.render(<EmbeddedRecipe recipeName={recipeName} />);
 };
 
 export const EmbeddedRecipe: React.FC<{ recipeName: string }> = ({ recipeName }) => (

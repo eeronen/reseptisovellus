@@ -16,4 +16,4 @@
 // Import commands.js using ES2015 syntax:
 import "./commands";
 
-export const BASE_URL = "http://localhost:8080/";
+export const BASE_URL = "http://localhost/";
